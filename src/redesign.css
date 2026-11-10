@@ -1,0 +1,465 @@
+/* =========================================================
+   Signal — The Calibration Desk · structural layer
+   Layout, composition and component recomposition.
+   Token world lives in index.css; this file re-arranges
+   the instrument, it does not re-paint it.
+   ========================================================= */
+
+/* ---------- 0. Shared instrument heroes (Data / Method / Harnesses / Compare / Lens) ---------- */
+.page-hero {
+  padding-top: clamp(22px, 2.6vw, 36px);
+  padding-bottom: clamp(18px, 2vw, 28px);
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: clamp(20px, 2.4vw, 34px);
+}
+.page-hero h1 {
+  margin-top: 14px;
+  font-size: clamp(38px, 4.6vw, 66px);
+  line-height: 0.96;
+  font-weight: 730;
+  letter-spacing: -0.033em;
+}
+.page-hero h1 em {
+  font-style: normal;
+  color: inherit;
+  background-image: linear-gradient(transparent 60%, rgba(242, 194, 48, 0.85) 60%, rgba(242, 194, 48, 0.85) 93%, transparent 93%);
+}
+.page-hero__deck {
+  margin-top: 14px;
+  max-width: 60ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* =========================================================
+   1. Leaderboard — the ranking is the hero
+   ========================================================= */
+.leaderboard-hero {
+  padding-top: clamp(14px, 1.7vw, 24px);
+  padding-bottom: clamp(16px, 1.9vw, 26px);
+  border-bottom: 1px solid var(--line-strong);
+  grid-template-columns: minmax(0, 7fr) minmax(330px, 5fr);
+  gap: clamp(20px, 2.6vw, 44px);
+  align-items: end;
+}
+.hero-copy h1 {
+  font-size: clamp(42px, 4.8vw, 68px);
+  line-height: 0.94;
+  font-weight: 730;
+}
+.hero-deck { margin-top: 10px; font-size: 14px; max-width: 50ch; }
+.hero-meta { margin-top: 12px; padding-top: 10px; }
+.hero-actions { margin-top: 12px; }
+
+.board-section { padding-top: clamp(18px, 2vw, 30px); }
+.board-heading h2 {
+  font-size: clamp(26px, 2.7vw, 40px);
+  line-height: 1;
+  font-weight: 730;
+  letter-spacing: -0.03em;
+}
+.board-heading h2 span {
+  background-image: linear-gradient(transparent 62%, rgba(242, 194, 48, 0.85) 62%, rgba(242, 194, 48, 0.85) 93%, transparent 93%);
+}
+
+/* Quick picks → instrument readout strip (hairline dividers, no card chrome) */
+.quick-picks {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.quick-card {
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0 !important;
+  background: transparent;
+  padding: 12px 14px 13px;
+  transition: background 140ms ease;
+}
+.quick-card:last-child { border-right: 0; }
+.quick-card__value {
+  font-family: var(--font-display);
+  font-weight: 730;
+  font-size: clamp(22px, 2.1vw, 30px);
+  letter-spacing: -0.03em;
+  margin: 8px 0 2px;
+}
+.quick-card--accent {
+  background: var(--night) !important;
+  border-left: 0 !important;
+  color: var(--night-ink);
+}
+.quick-card--accent .quick-card__label { color: var(--night-muted); }
+.quick-card--accent .quick-card__model { color: var(--night-ink); }
+.quick-card--accent .quick-card__value { color: var(--signal); }
+.quick-card--accent .quick-card__detail { color: var(--night-muted); }
+
+/* Rail → ink spec card via scoped variable inversion */
+.profile-rail {
+  --paper: var(--night-2);
+  --paper-raised: var(--night-2);
+  --paper-sunk: var(--night);
+  --paper-deep: #262e3a;
+  --ink: var(--night-ink);
+  --ink-2: #ccd2db;
+  --ink-3: #9aa3b0;
+  --ink-4: #6f7784;
+  --line: rgba(242, 243, 239, 0.14);
+  --line-strong: rgba(242, 243, 239, 0.34);
+  background: var(--night);
+  border: 1px solid rgba(242, 243, 239, 0.16);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 12px;
+  color: var(--night-ink);
+}
+.profile-rail .rail-benchmark-cta {
+  background: rgba(242, 243, 239, 0.05);
+  border: 1px solid rgba(242, 243, 239, 0.18);
+  border-radius: var(--radius-sm);
+  color: var(--night-ink);
+}
+.profile-rail .rail-benchmark-cta small { color: var(--night-muted); }
+.profile-rail .rail-benchmark-cta__icon { color: var(--signal); }
+.profile-rail select,
+.profile-rail input[type="text"],
+.profile-rail input[type="number"] {
+  background: var(--night-2);
+  color: var(--night-ink);
+  border-color: rgba(242, 243, 239, 0.22);
+}
+.profile-rail .profile-controls__intro,
+.profile-rail .field__description { color: var(--night-muted); }
+.profile-rail .eyebrow { color: var(--signal); }
+
+/* Filters → control deck */
+.board-filters {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  gap: 8px;
+}
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+
+/* Table — command density and podium dominance */
+.leaderboard-table thead th { padding: 10px 12px; }
+.leaderboard-table tbody td { padding: 11px 12px; }
+.rank-number { font-family: var(--font-mono); font-weight: 500; font-size: 13px; }
+.rank-number--first {
+  background: var(--signal);
+  color: #131820;
+  border-radius: var(--radius-xs);
+  padding: 2px 7px;
+  font-weight: 600;
+}
+.leaderboard-table tbody tr.is-podium .model-cell__name { font-weight: 700; font-size: 15px; }
+.model-cell__name { font-size: 14px; }
+.col-score, .leaderboard-table .score-cell { font-variant-numeric: tabular-nums; }
+
+/* =========================================================
+   2. Lens — the steering wheel, integrated with the board
+   ========================================================= */
+.lens-hero h1 { max-width: 13ch; }
+.lens-mode-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+  max-width: 780px;
+}
+.lens-mode-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+.lens-mode-card svg:last-child { color: var(--ink-4); transition: transform 140ms ease; }
+.lens-mode-card b { display: block; font-size: 13.5px; letter-spacing: -0.01em; }
+.lens-mode-card small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.4; color: var(--ink-3); }
+.lens-mode-card:hover { border-color: var(--ink); }
+.lens-mode-card.is-active {
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--night-ink);
+  box-shadow: var(--shadow-md);
+}
+.lens-mode-card.is-active small { color: var(--night-muted); }
+.lens-mode-card.is-active svg:last-child { color: var(--signal); transform: translateX(3px); }
+.lens-mode-card.is-active svg:first-child { color: var(--signal); }
+.lens-mode-card:disabled { opacity: 0.55; cursor: not-allowed; }
+.lens-page__note {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  border-left: 2px solid var(--signal);
+  padding-left: 10px;
+}
+
+/* =========================================================
+   3. Model page — evidence-first receipt
+   ========================================================= */
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.model-rank-card {
+  --paper: var(--night-2);
+  --paper-raised: var(--night-2);
+  --paper-sunk: var(--night);
+  --ink: var(--night-ink);
+  --ink-2: #ccd2db;
+  --ink-3: #9aa3b0;
+  --line: rgba(242, 243, 239, 0.14);
+  --line-strong: rgba(242, 243, 239, 0.34);
+  background: var(--night);
+  border: 1px solid rgba(242, 243, 239, 0.16);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  color: var(--night-ink);
+  padding: 18px;
+}
+.model-rank-card .eyebrow { color: var(--signal); }
+.model-rank__number {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--signal);
+}
+.model-stat-strip {
+  margin-top: clamp(16px, 2vw, 24px);
+  display: flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.model-stat-strip > div { flex: 1 1 0; padding: 12px 16px; min-width: 0; }
+.model-stat-strip > div + div { border-left: 1px solid var(--line); }
+.model-stat-strip strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(19px, 2vw, 26px);
+  letter-spacing: -0.03em;
+  margin: 4px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-kicker {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* =========================================================
+   4. Compare — head-to-head instrument
+   ========================================================= */
+.head-to-head__vs {
+  background: var(--signal);
+  color: #131820;
+  border: 1px solid #d9ac1d;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 6px 10px;
+  align-self: center;
+}
+.head-to-head__fighters {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  padding: clamp(14px, 1.6vw, 22px);
+  position: relative;
+}
+.head-to-head__score { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.head-to-head__verdict {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.compare-radar-section {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  padding: clamp(16px, 2vw, 26px);
+}
+
+/* =========================================================
+   5. Data — the evidence room · 6. Method · 7. Harnesses
+   ========================================================= */
+.source-grid { gap: 10px; }
+.source-card {
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.source-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.data-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.data-stats { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.catalog-table thead th,
+.coverage-matrix thead th {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.export-card--accent {
+  background: var(--night);
+  color: var(--night-ink);
+  border-color: rgba(242, 243, 239, 0.16);
+}
+.export-card--accent .export-card__title,
+.export-card--accent p { color: var(--night-ink); }
+
+.method-score-card {
+  background: var(--night);
+  color: var(--night-ink);
+  border: 1px solid rgba(242, 243, 239, 0.16);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  --ink: var(--night-ink);
+  --ink-2: #ccd2db;
+  --ink-3: #9aa3b0;
+  --line: rgba(242, 243, 239, 0.14);
+  --line-strong: rgba(242, 243, 239, 0.34);
+}
+.method-score-card .eyebrow,
+.method-score-card .stat-kicker { color: var(--signal); }
+.formula-block {
+  background: var(--paper-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+}
+.method-step__n {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  padding: 2px 6px;
+}
+
+.harness-hero__card {
+  background: var(--night);
+  color: var(--night-ink);
+  border: 1px solid rgba(242, 243, 239, 0.16);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  --ink: var(--night-ink);
+  --ink-2: #ccd2db;
+  --ink-3: #9aa3b0;
+  --line: rgba(242, 243, 239, 0.14);
+  --line-strong: rgba(242, 243, 239, 0.34);
+}
+.harness-hero__card .eyebrow,
+.harness-hero__card .stat-kicker { color: var(--signal); }
+.harness-table thead th {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.harness-bar__track { background: var(--paper-sunk); border-radius: var(--radius-xs); overflow: hidden; }
+.harness-bar__fill,
+.harness-bar__track > span { transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* =========================================================
+   6. Mobile — re-prioritized IA at 390 (not a squeeze)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .quick-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick-card:nth-child(2) { border-right: 0; }
+  .quick-card:nth-child(1), .quick-card:nth-child(2) { border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 768px) {
+  .page-hero h1 { font-size: clamp(36px, 9.4vw, 54px); }
+  .lens-mode-cards { grid-template-columns: 1fr; }
+  .model-stat-strip { flex-wrap: wrap; }
+  .model-stat-strip > div { flex: 1 1 40%; border-top: 1px solid var(--line); }
+  .model-stat-strip > div + div { border-left: 0; }
+  .model-stat-strip > div:nth-child(even) { border-left: 1px solid var(--line); }
+}
+
+@media (max-width: 640px) {
+  /* verdict first: rank receipt above identity on phones */
+  .model-hero__grid { display: flex; flex-direction: column; }
+  .model-rank-card { order: -1; }
+  .hero-copy h1 { font-size: clamp(38px, 12.4vw, 54px); line-height: 0.96; }
+  .hero-deck { font-size: 13.5px; }
+  .hero-meta { gap: 4px 14px; }
+  .hero-meta__source { margin-left: 0; width: 100%; }
+  .leaderboard-hero { border-bottom-width: 1px; }
+  .board-filters { padding: 8px; }
+  .filter-count { display: none; }
+  .quick-picks { grid-template-columns: 1fr 1fr; }
+}
+
+/* =========================================================
+   7. Interaction & motion — quiet, compositor-only
+   ========================================================= */
+.source-card,
+.quick-card,
+.lens-mode-card,
+.model-rank-card,
+.export-card {
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+.model-cell__name { transition: color 140ms ease; }
+.model-cell__name:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--signal); text-underline-offset: 3px; }
+.leaderboard-table tbody tr { transition: background 120ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .source-card:hover, .export-card:hover { transform: none; }
+  .harness-bar__fill, .harness-bar__track > span { transition: none; }
+}
