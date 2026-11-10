@@ -1,73 +1,71 @@
-# DESIGN.md
+# DESIGN.md — Signal, the Calibration Desk
 
-> This file documents the **incumbent** visual system for the redesign. It is evidence and an
-> anti-reference, not the target. The redesign may replace it.
+Supersedes the warm-editorial-almanac incumbent. Product truth (data, scoring, routes, charts'
+measures, caveats) is unchanged; this file documents the replacement visual world.
 
-## World
+## Thesis
 
-Warm editorial almanac: cream paper, near-black ink, acid-lime accent, serif display, sans body, mono
-metadata, thin rules, small caps eyebrows, dense tables, chart-as-argument.
+Signal is a measured instrument on a calibration bench. Cool graphite slate, one safety-yellow
+signal accent reserved for decisive action and live state, grotesk display type, mono data, a
+graph-paper ground. Distinctive through discipline, not decoration.
 
-## Tokens
+## Color
 
-- Paper `#f2efe5`, raised `#faf8f0`, sunk `#e8e3d5`, deep `#ded7c5`.
-- Ink `#1a1b15`, ink-2 `#45463a`, ink-3 `#737366`, ink-4 `#98978a`.
-- Line `#d3ccba`.
-- Acid `#d2f34a`, olive `#5f7738`, teal `#2d7267`, rust `#af5b32`, amber `#ad7628`.
-- Dark: paper `#13140e`, raised `#1c1e15`, ink `#f0ecd9`, acid `#d2f34a`.
+Light: ground `#ECEEE8` (56px graph-paper grid at 8% ink) · raised `#F7F8F4` · sunk `#E1E4DC` ·
+deep `#D2D6CB` · ink `#131820` · ink-2 `#39404C` · ink-3 `#5F6773` · ink-4 `#969DA7` ·
+line `#D8DBD0` · strong `#B4B8AC`.
+Dark: ground `#10151C` · raised `#171E27` · sunk `#0B1016` · deep `#232C38` · ink `#E9ECF1` ·
+line `#272F3B` · strong `#3A4554`.
+Signal: `#F2C230` — fills, state, focus (dark), never small text on light paper. Text accent on
+paper is ink; rust `#C14A21` marks the single emphasised phrase in a page hero.
+Data hues: petrol `#1F6F5C` (capability) · ochre `#C07A12` (human) · steel `#3E5C82` (practical) ·
+rust/amber/violet/pink for chart series; `--acid` aliases to `--signal` for continuity.
 
 ## Type
 
-- Display: Instrument Serif 400.
-- Body/UI: Manrope Variable.
-- Metadata: JetBrains Mono Variable.
-- Many small sizes, wide tracking on labels, serif display with italic emphasis.
+- Display/UI/body: **Archivo Variable** (wght 400–800). Sentence case. h1 `clamp(52px, 6.5vw, 96px)`,
+  line-height 0.95, tracking −0.035em, weight 730. `h1 em` = non-italic with a signal-yellow underline
+  band (60% vertical). No serif anywhere — the editorial serif is retired.
+- Data/metadata: **IBM Plex Mono** (400/500/600), tabular figures; mono eyebrow labels at 10px /
+  0.14em tracking, sentence case preferred over stacked small caps.
+- Scale floor: body 15px; mono metadata never below 10px; table headers 10px mono uppercase on ink.
+
+## Form
+
+Radius 2px (chips/inputs) · 3px (sm) · 4px (cards/modules) · 6px (lg). Borders 1px line, 1.5px strong
+for emphasis. Shadows nearly absent; one `--shadow-md` for the raised lens module. Surfaces: page →
+raised cards → ink modules (masthead, lens module, board table head, verdict blocks). Texture is the
+graph-paper ground only; no gradients-as-glow except the lens module's signal-tinted radial.
 
 ## Layout
 
-- Page shell `min(1440px, 100% - 72px)`.
-- Leaderboard hero 1.48fr / 0.52fr.
-- Board with a sticky right rail.
-- Lens page 1fr / 320px.
-- 4-column source cards.
-- Dense tables with hairline rules.
-- Mobile breakpoints at 1180, 900, 640, 520.
-
-## Components
-
-- Buttons: dark/acid/ghost, small mono labels, 2px radii.
-- Chips: outlined, mono, small caps.
-- Tables: hairline rows, hover tint, right-aligned numerics.
-- Cards: paper-raised, thin border, little shadow.
-- Inputs: thin border, paper surface, small mono labels.
-- Modal: full-height lens studio with sticky header/footer.
-- Charts: SVG, thin strokes, acid/olive/teal/rust/amber, mono labels, editorial captions.
+Shell `min(1440px, 100% − 72px)`. 64px ink masthead in both themes (brand, primary nav, snapshot
+tag `10 NOV 2026`, theme toggle, Lens Studio signal-yellow button). Leaderboard first screen = two
+equal instruments: h1 + deck + actions (left) and the Balanced lens module (right, ink). Board table:
+ink header row, mono uppercase heads, zebra `ink-a04`, hover `ink-a08`, score in bold mono. Rail
+restyled as spec card. Charts framed as readout panels.
 
 ## Motion
 
-- Quiet, 140-220ms transitions.
-- Hover lifts, underline draws, chart reveals.
-- Reduced-motion support exists.
-- No large orchestrated page-load sequence.
+140ms ease background/color/border/transform on interactive chips and buttons; 1px active nudge.
+Nothing animates on data change. `prefers-reduced-motion` collapses all transitions.
 
-## What to preserve
+## Accessibility
 
-- The receipt and provenance story.
-- The lens as a first-class instrument.
-- The density of the board.
-- The chart-as-argument intent.
-- Light and dark mode.
-- The calm, editorial tone.
+WCAG 2.2 AA text pairs (signal never used as small text color); ink masthead nav uses `#C9CDD4` on
+`#131820` (≥ 7:1). `:focus-visible` = 2px outline (ink on light, signal on dark) with 2px offset on
+every interactive element. 56px-friendly tap targets; rows ≥ 44px on mobile. No horizontal overflow at
+1440/1024/768/390. Missing stays missing; LMArena and DesignArena stay separate; Modeled is Modeled.
 
-## What to replace
+## Components
 
-- The specific cream/serif/terracotta/acid-lime formula if it no longer serves the brief.
-- The hierarchy and page rhythm.
-- The component language and type scale.
-- The mobile information architecture.
-- The chart styling and labeling.
-- The motion language.
+Masthead · snapshot tag · lens button · filter chips (active = ink fill; dark theme = signal fill) ·
+table panel/ink thead/zebra · lens module/ink panel · signal-underline hero emphasis · evidence
+strips (source · date · coverage) · chart readout frames · compare tray · mobile nav drawer.
 
-## Redesign rule
+## Waivers from anti-slop detectors
 
-The incumbent is not a template. The redesign must be a new world, not a reskin.
+- Graph-paper ground: functional "measurement grid" metaphor at 8% ink, not decorative chrome.
+- Left accent borders in ledger/provenance rows (11 warnings): semantic color coding of evidence
+  classes; removing them would damage scanability of the receipt.
+- Arrow glyphs on source/CTA links: consistent external-link affordance, not ornament.
