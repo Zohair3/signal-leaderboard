@@ -1,0 +1,16 @@
+{
+  "name": "Signal — a leaderboard that shows its work",
+  "short_name": "Signal",
+  "description": "A transparent, customizable AI model leaderboard. Cohort percentiles, human preference, provider spread, honest time and cost.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171120",
+  "theme_color": "#171120",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

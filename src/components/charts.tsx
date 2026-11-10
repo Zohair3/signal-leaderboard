@@ -29,6 +29,7 @@ const INK_3 = 'var(--ink-3)'
 const LINE = 'var(--line)'
 const GRID = 'var(--grid)'
 const ACID = 'var(--acid)'
+const LEADER = 'var(--chart-leader)'
 const PAPER = 'var(--paper-raised)'
 
 interface ActiveChartPoint {
@@ -1299,6 +1300,10 @@ export function VolumeChart({
                 const isTop = entry.index === 0
                 const opacity = active && !isActive ? 0.42 : 1
                 const measure = entry.scores.map((score) => Math.round(score)).join('/')
+                const visibleLabel = truncateText(
+                  modelChartLabel(entry.result.model),
+                  showAll ? 12 : 18,
+                )
 
                 return (
                   <g
@@ -1307,7 +1312,7 @@ export function VolumeChart({
                     opacity={opacity}
                     tabIndex={0}
                     role="button"
-                    aria-label={`${entry.result.model.name}, volume rank ${entry.index + 1}, volume ${entry.volume.toFixed(0)}, capability ${Math.round(entry.scores[0])}, cost ${Math.round(entry.scores[1])}, time ${Math.round(entry.scores[2])}`}
+                    aria-label={`${visibleLabel}, vol ${entry.volume.toFixed(0)} · ${measure}. ${entry.result.model.name}, ${ordinal(entry.index + 1)} volume rank, capability ${Math.round(entry.scores[0])}, cost ${Math.round(entry.scores[1])}, time ${Math.round(entry.scores[2])}`}
                     onMouseEnter={() => setActive(entry.result.model.slug)}
                     onMouseLeave={() => setActive(null)}
                     onFocus={() => setActive(entry.result.model.slug)}
@@ -1330,26 +1335,26 @@ export function VolumeChart({
                     <polygon
                       points={`${front.x},${front.y} ${left.x},${left.y} ${topLeft.x},${topLeft.y} ${topFront.x},${topFront.y}`}
                       fill="var(--chart-cube-side)"
-                      stroke={isTop ? ACID : 'var(--chart-cube-stroke)'}
+                      stroke={isTop ? LEADER : 'var(--chart-cube-stroke)'}
                       strokeWidth={isTop ? 1.2 : 0.7}
                     />
                     <polygon
                       points={`${front.x},${front.y} ${right.x},${right.y} ${topRight.x},${topRight.y} ${topFront.x},${topFront.y}`}
                       fill="var(--chart-cube-front)"
-                      stroke={isTop ? ACID : 'var(--chart-cube-stroke)'}
+                      stroke={isTop ? LEADER : 'var(--chart-cube-stroke)'}
                       strokeWidth={isTop ? 1.2 : 0.7}
                     />
                     <polygon
                       points={`${topFront.x},${topFront.y} ${topRight.x},${topRight.y} ${topBack.x},${topBack.y} ${topLeft.x},${topLeft.y}`}
                       fill="var(--chart-cube-top)"
-                      stroke={isTop ? ACID : 'var(--chart-cube-stroke)'}
+                      stroke={isTop ? LEADER : 'var(--chart-cube-stroke)'}
                       strokeWidth={isTop ? 1.4 : 0.8}
                     />
                     {isActive && (
                       <polygon
                         points={`${topFront.x},${topFront.y} ${topRight.x},${topRight.y} ${topBack.x},${topBack.y} ${topLeft.x},${topLeft.y}`}
                         fill="none"
-                        stroke={ACID}
+                        stroke={LEADER}
                         strokeWidth={2.4}
                       />
                     )}
@@ -1359,7 +1364,7 @@ export function VolumeChart({
                       textAnchor="middle"
                       className="volume-label"
                     >
-                      {truncateText(modelChartLabel(entry.result.model), showAll ? 12 : 18)}
+                      {visibleLabel}
                     </text>
                     <text
                       x={cx}

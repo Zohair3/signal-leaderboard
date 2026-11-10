@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
@@ -14,6 +14,7 @@ import {
   type Profile,
 } from './lib/profiles'
 import { useHashRoute, usePersistentState, navigate } from './lib/hooks'
+import { trackEvent } from './lib/analytics'
 import { DIMENSIONS } from './lib/benchmarks'
 import { MODELS, MODEL_BY_SLUG } from './lib/models'
 import { computeScores } from './lib/scoring'
@@ -145,7 +146,7 @@ function App() {
   )
   const [theme, setTheme] = usePersistentState<Theme>(
     'signal:theme:v1',
-    'light',
+    'dark',
     isTheme,
   )
   const routeCompare =
@@ -181,6 +182,46 @@ function App() {
   }, [storedProfile])
 
   const scoreSet = useMemo(() => computeScores(MODELS, profile), [profile])
+  const lastPreset = useRef(profile.preset)
+
+  useEffect(() => {
+    if (lastPreset.current === profile.preset) return
+    lastPreset.current = profile.preset
+    trackEvent('lens_preset', { preset: profile.preset ?? 'custom' })
+  }, [profile.preset])
+
+  useEffect(() => {
+    trackEvent('route_view', {
+      route: route.name,
+      path: window.location.hash || '/',
+    })
+  }, [route])
+
+  useEffect(() => {
+    const fired = new Set<number>()
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        if (max <= 0) return
+        const percent = Math.min(100, Math.round((window.scrollY / max) * 100))
+        for (const depth of [25, 50, 75, 100]) {
+          if (percent >= depth && !fired.has(depth)) {
+            fired.add(depth)
+            trackEvent('scroll_depth', { depth, route: route.name })
+          }
+        }
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [route])
 
   const openStudio = (startIn: StudioStart = 'auto') => {
     setStudioStartIn(startIn)
@@ -201,8 +242,10 @@ function App() {
     if (!MODEL_BY_SLUG[slug]) return
     if (compare.includes(slug)) {
       updateCompare(compare.filter((candidate) => candidate !== slug))
+      trackEvent('compare_toggle', { slug, action: 'remove' })
     } else if (compare.length < 4) {
       updateCompare([...compare, slug])
+      trackEvent('compare_toggle', { slug, action: 'add' })
     }
   }
 
@@ -210,7 +253,7 @@ function App() {
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#141026' : '#f7f3ff')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#171120' : '#f4f8ff')
   }, [theme])
 
   useEffect(() => {
@@ -322,7 +365,11 @@ function App() {
         profile={profile}
         theme={theme}
         onOpenProfile={() => openStudio()}
-        onToggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        onToggleTheme={() => {
+          const next = theme === 'light' ? 'dark' : 'light'
+          setTheme(next)
+          trackEvent('theme_toggle', { theme: next })
+        }}
       />
       <main id="main" className="site-main">
         {page}

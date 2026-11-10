@@ -89,7 +89,12 @@ export function Header({
           >
             {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
           </button>
-          <button type="button" className="lens-button" onClick={onOpenProfile}>
+          <button
+            type="button"
+            className="lens-button"
+            onClick={onOpenProfile}
+            aria-label={`Lens studio ${profile.name}`}
+          >
             <SlidersHorizontal size={14} strokeWidth={1.8} />
             <span className="lens-button__label">Lens studio</span>
             <span className="lens-button__name">{profile.name}</span>

@@ -36,6 +36,7 @@ import {
   formatUsd,
 } from '../lib/format'
 import { navigate } from '../lib/hooks'
+import { trackEvent } from '../lib/analytics'
 import { SNAPSHOT } from '../lib/models'
 import {
   modelAvailability,
@@ -71,6 +72,7 @@ import {
   CheckMark,
   ScoreBar,
   WeightChip,
+  XIcon,
 } from '../components/ui'
 import { ProfileControls, ProfileSummary } from '../components/ProfileStudio'
 
@@ -211,7 +213,6 @@ function QuickPicks({
             <a
               className="quick-card__model"
               href={`#/model/${card.result.model.slug}`}
-              aria-label={`Open ${card.result.model.name}`}
             >
               <CreatorGlyph creator={card.result.model.creator} size="sm" />
               <span>{card.result.model.name}</span>
@@ -471,6 +472,42 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
         A rank is a claim about what matters. The same model can be first here and fifteenth on
         another board; that is the point, not a contradiction.
       </p>
+    </section>
+  )
+}
+
+function FoundersSection() {
+  return (
+    <section className="founders-section page-shell" aria-labelledby="founders-title">
+      <div className="founders-section__head">
+        <SectionLabel index="06">The people behind Signal</SectionLabel>
+        <h2 id="founders-title">Built by AI_Luffy.</h2>
+        <p>
+          Signal is an independent project. Follow the builder and the work on X — the lens, the
+          leaderboard, the evidence and the interface.
+        </p>
+      </div>
+      <a
+        className="founder-card"
+        href="https://x.com/KlockSmith009"
+        target="_blank"
+        rel="me noopener noreferrer"
+        onClick={() => trackEvent('founder_x_click', { handle: 'KlockSmith009' })}
+      >
+        <span className="founder-card__role">Founder &amp; builder</span>
+        <span className="founder-card__name">AI_Luffy</span>
+        <span className="founder-card__handle">
+          <XIcon size={18} />
+          @KlockSmith009
+        </span>
+        <span className="founder-card__copy">
+          Co-founded Signal and built the lens, the leaderboard, the evidence and the interface.
+        </span>
+        <span className="founder-card__cta">
+          Follow on X
+          <ArrowUpRight size={13} />
+        </span>
+      </a>
     </section>
   )
 }
@@ -796,6 +833,11 @@ export function Leaderboard({
                   placeholder="Search models, labs or licenses…"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
+                  onBlur={() => {
+                    if (query.trim()) {
+                      trackEvent('search_used', { length: query.trim().length })
+                    }
+                  }}
                   aria-label="Search models"
                 />
                 {query && (
@@ -824,7 +866,11 @@ export function Leaderboard({
                 <button
                   type="button"
                   className={`filter-chip${profile.openOnly ? ' is-active' : ''}`}
-                  onClick={() => onProfileChange({ ...profile, openOnly: !profile.openOnly })}
+                  onClick={() => {
+                    const next = !profile.openOnly
+                    onProfileChange({ ...profile, openOnly: next })
+                    trackEvent('filter_open_weights', { active: next })
+                  }}
                   aria-pressed={profile.openOnly}
                 >
                   Open weights
@@ -832,7 +878,11 @@ export function Leaderboard({
                 <button
                   type="button"
                   className={`filter-chip${humanOnly ? ' is-active' : ''}`}
-                  onClick={() => setHumanOnly((current) => !current)}
+                  onClick={() => {
+                    const next = !humanOnly
+                    setHumanOnly(next)
+                    trackEvent('filter_human_rated', { active: next })
+                  }}
                   aria-pressed={humanOnly}
                 >
                   Human-rated
@@ -840,7 +890,11 @@ export function Leaderboard({
                 <button
                   type="button"
                   className={`filter-chip${strongOnly ? ' is-active' : ''}`}
-                  onClick={() => setStrongOnly((current) => !current)}
+                  onClick={() => {
+                    const next = !strongOnly
+                    setStrongOnly(next)
+                    trackEvent('filter_strong_evidence', { active: next })
+                  }}
                   aria-pressed={strongOnly}
                 >
                   Strong evidence
@@ -1111,7 +1165,10 @@ export function Leaderboard({
                   role="tab"
                   aria-selected={chartTab === tab.id}
                   className={`chart-tab${chartTab === tab.id ? ' is-active' : ''}`}
-                  onClick={() => setChartTab(tab.id)}
+                  onClick={() => {
+                    setChartTab(tab.id)
+                    trackEvent('chart_tab', { tab: tab.id })
+                  }}
                 >
                   <Icon size={14} strokeWidth={1.7} />
                   {tab.label}
@@ -1185,7 +1242,7 @@ export function Leaderboard({
 
       <section className="transparency-strip page-shell">
         <div>
-          <SectionLabel index="04" tone="acid">No black box</SectionLabel>
+          <SectionLabel index="05" tone="acid">No black box</SectionLabel>
           <h2>
             A rank is a claim.
             <br />
@@ -1264,6 +1321,8 @@ export function Leaderboard({
           </div>
         </div>
       </section>
+
+      <FoundersSection />
     </>
   )
 }

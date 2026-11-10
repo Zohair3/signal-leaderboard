@@ -9,11 +9,11 @@
       name="description"
       content="Signal is an independent, tunable AI model leaderboard that fuses Artificial Analysis benchmarks with LMArena human preference. Every score shows its formula, sources and gaps."
     />
-    <meta name="theme-color" content="#f7f3ff" />
+    <meta name="theme-color" content="#171120" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="https://signal-leaderboard.vercel.app/" />
     <link rel="me" href="https://x.com/KlockSmith009" />
-    <meta name="author" content="KlockSmith009" />
+    <meta name="author" content="AI_Luffy" />
     <meta property="og:title" content="Signal — a leaderboard that shows its work" />
     <meta
       property="og:description"
@@ -37,18 +37,57 @@
     <meta name="twitter:image:alt" content="Signal — a leaderboard that shows its work" />
     <meta name="twitter:creator" content="@KlockSmith009" />
     <meta name="twitter:site" content="@KlockSmith009" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="application-name" content="Signal" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://signal-leaderboard.vercel.app/#website",
+            "url": "https://signal-leaderboard.vercel.app/",
+            "name": "Signal",
+            "description": "A transparent, customizable AI model leaderboard. Cohort percentiles, human preference, provider spread, honest time and cost.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://signal-leaderboard.vercel.app/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://signal-leaderboard.vercel.app/#person",
+            "name": "AI_Luffy",
+            "alternateName": "KlockSmith009",
+            "url": "https://x.com/KlockSmith009",
+            "sameAs": ["https://x.com/KlockSmith009"]
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Signal",
+            "url": "https://signal-leaderboard.vercel.app/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "A transparent, tunable AI model leaderboard with cohort percentiles, human preference, cost and task-time evidence.",
+            "author": { "@id": "https://signal-leaderboard.vercel.app/#person" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        ]
+      }
+    </script>
     <script>
       (function () {
         try {
           var stored = window.localStorage.getItem('signal:theme:v1');
-          var theme = stored ? JSON.parse(stored) : 'light';
-          if (theme !== 'dark' && theme !== 'light') theme = 'light';
+          var theme = stored ? JSON.parse(stored) : 'dark';
+          if (theme !== 'dark' && theme !== 'light') theme = 'dark';
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#141026' : '#f7f3ff');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#171120' : '#f4f8ff');
         } catch (error) {
-          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.theme = 'dark';
         }
       })();
     </script>
