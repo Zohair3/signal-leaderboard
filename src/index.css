@@ -6623,9 +6623,9 @@ img {
 
 .method-formula--large span {
   padding: 4px 8px;
-  border-color: rgba(241, 237, 220, 0.22);
+  border-color: rgba(242, 243, 239, 0.22);
   background: var(--night-2);
-  color: var(--acid);
+  color: #8fd0c2;
 }
 
 .method-formula--large i {
@@ -6648,16 +6648,16 @@ img {
 }
 
 .method-score-card__rows span {
-  font-family: var(--font-serif);
-  font-size: 19px;
+  font-family: var(--font-mono);
+  font-size: 17px;
   line-height: 1;
-  color: var(--acid);
+  color: #8fd0c2;
 }
 
 .method-score-card__rows p {
   font-size: 9px;
   line-height: 1.55;
-  color: rgba(241, 237, 220, 0.62);
+  color: rgba(234, 233, 229, 0.62);
 }
 
 .method-score-card__live {
