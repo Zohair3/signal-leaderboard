@@ -1,0 +1,185 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
+
+export type Route =
+  | { name: 'leaderboard' }
+  | { name: 'lens'; mode?: 'benchmarks' }
+  | { name: 'compare'; slugs: string[] }
+  | { name: 'model'; slug: string }
+  | { name: 'harnesses' }
+  | { name: 'method'; section?: string }
+  | { name: 'data' }
+
+function parseRoute(hash: string): Route {
+  const clean = hash.replace(/^#\/?/, '')
+  const [pathPart, queryString] = clean.split('?')
+  const parts = pathPart.split('/').filter(Boolean)
+  const query = new URLSearchParams(queryString ?? '')
+
+  if (parts[0] === 'model' && parts[1]) {
+    return { name: 'model', slug: decodeURIComponent(parts[1]) }
+  }
+  if (parts[0] === 'compare') {
+    const slugs = (query.get('models') ?? '')
+      .split(',')
+      .map((slug) => slug.trim())
+      .filter(Boolean)
+    return { name: 'compare', slugs }
+  }
+  if (parts[0] === 'method') {
+    const section = query.get('section')
+    return section ? { name: 'method', section } : { name: 'method' }
+  }
+  if (parts[0] === 'harnesses') return { name: 'harnesses' }
+  if (parts[0] === 'data') return { name: 'data' }
+  if (parts[0] === 'lens') {
+    return query.get('mode') === 'benchmarks'
+      ? { name: 'lens', mode: 'benchmarks' }
+      : { name: 'lens' }
+  }
+  return { name: 'leaderboard' }
+}
+
+export function routeHref(route: Route): string {
+  switch (route.name) {
+    case 'model':
+      return `#/model/${encodeURIComponent(route.slug)}`
+    case 'compare':
+      return route.slugs.length ? `#/compare?models=${route.slugs.join(',')}` : '#/compare'
+    case 'method':
+      return route.section
+        ? `#/method?section=${encodeURIComponent(route.section)}`
+        : '#/method'
+    case 'harnesses':
+      return '#/harnesses'
+    case 'data':
+      return '#/data'
+    case 'lens':
+      return route.mode === 'benchmarks' ? '#/lens?mode=benchmarks' : '#/lens'
+    default:
+      return '#/'
+  }
+}
+
+export function navigate(route: Route) {
+  const href = routeHref(route)
+  if (window.location.hash === href) {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    return
+  }
+  window.location.hash = href
+}
+
+export function useHashRoute(): [Route, (route: Route) => void] {
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash))
+  const previousName = useRef(route.name)
+
+  useEffect(() => {
+    const onChange = () => {
+      const next = parseRoute(window.location.hash)
+      setRoute(next)
+    }
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (route.name !== previousName.current) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      previousName.current = route.name
+    }
+  }, [route.name])
+
+  const go = useCallback((next: Route) => {
+    navigate(next)
+  }, [])
+
+  return [route, go]
+}
+
+export function usePersistentState<T>(
+  key: string,
+  initial: T,
+  validate?: (value: unknown) => value is T,
+): [T, Dispatch<SetStateAction<T>>] {
+  const [value, setValue] = useState<T>(() => {
+    try {
+      const stored = window.localStorage.getItem(key)
+      if (!stored) return initial
+      const parsed: unknown = JSON.parse(stored)
+      if (validate && !validate(parsed)) return initial
+      return parsed as T
+    } catch {
+      return initial
+    }
+  })
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value))
+    } catch {
+      // Local storage can be unavailable in private browsing. The app still works.
+    }
+  }, [key, value])
+
+  return [value, setValue]
+}
+
+export function useEscape(handler: () => void, active: boolean) {
+  useEffect(() => {
+    if (!active) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') handler()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [handler, active])
+}
+
+export function useLockBody(active: boolean) {
+  useEffect(() => {
+    if (!active) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [active])
+}
+
+export function useCopy() {
+  const [copied, setCopied] = useState<string | null>(null)
+  const copy = useCallback(async (text: string, label = 'Copied') => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(label)
+      window.setTimeout(() => setCopied(null), 1800)
+    } catch {
+      setCopied('Copy failed')
+      window.setTimeout(() => setCopied(null), 1800)
+    }
+  }, [])
+  return { copied, copy }
+}
+
+export function useSimulatedValue(target: number, duration = 500): number {
+  const [value, setValue] = useState(target)
+  const previous = useRef(target)
+
+  useEffect(() => {
+    const start = previous.current
+    const startTime = performance.now()
+    let frame = 0
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / duration)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setValue(start + (target - start) * eased)
+      if (progress < 1) frame = requestAnimationFrame(tick)
+      else previous.current = target
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [target, duration])
+
+  return value
+}

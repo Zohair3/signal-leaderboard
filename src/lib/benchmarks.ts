@@ -1,0 +1,1841 @@
+import type { Model } from './types'
+import { STANDARD_USAGE, modelTaskClock, monthlyCost } from './operations'
+
+export type DimensionId =
+  | 'reasoning'
+  | 'coding'
+  | 'agentic'
+  | 'knowledge'
+  | 'science'
+  | 'human'
+  | 'writing'
+  | 'design'
+  | 'spatial'
+  | 'cyber'
+  | 'trust'
+  | 'style'
+  | 'speed'
+  | 'cost'
+  | 'context'
+
+export type DimensionGroup = 'capability' | 'human' | 'operations'
+
+export type MetricKind =
+  | 'public'
+  | 'controlled'
+  | 'human'
+  | 'provider'
+  | 'price'
+  | 'spec'
+  | 'composite'
+  | 'modeled'
+
+export type MetricUnit =
+  | 'percent'
+  | 'elo'
+  | 'index'
+  | 'usd'
+  | 'speed'
+  | 'duration'
+  | 'context'
+  | 'score100'
+  | 'rate'
+
+export type BenchmarkTier = 'flagship' | 'core' | 'specialist' | 'display'
+
+export interface MetricDef {
+  id: string
+  dimension: DimensionId
+  label: string
+  shortLabel: string
+  benchmark: string
+  description: string
+  path: string
+  kind: MetricKind
+  source: string
+  sourceUrl: string
+  unit: MetricUnit
+  better: 'higher' | 'lower'
+  sample: string
+  weight: number
+  scored?: boolean
+  tier?: BenchmarkTier
+  released?: string
+  isNew?: boolean
+  caveat?: string
+  derive?: (model: Model) => number | null
+}
+
+export interface DimensionDef {
+  id: DimensionId
+  label: string
+  shortLabel: string
+  description: string
+  question: string
+  group: DimensionGroup
+  color: string
+  metrics: string[]
+}
+
+export interface ProvenanceMeta {
+  label: string
+  short: string
+  tone: string
+  description: string
+}
+
+export const BENCHMARK_TIERS: Record<
+  BenchmarkTier,
+  { label: string; short: string; description: string }
+> = {
+  flagship: {
+    label: 'Flagship signal',
+    short: 'Flagship',
+    description:
+      'A high-quality, widely used evaluation with enough cohort coverage to carry real weight. Recommended as a default anchor.',
+  },
+  core: {
+    label: 'Core signal',
+    short: 'Core',
+    description:
+      'A useful, established evaluation. Good supporting evidence, but narrower or more overlapping than a flagship.',
+  },
+  specialist: {
+    label: 'Specialist signal',
+    short: 'Specialist',
+    description:
+      'High-value for a specific domain or a newer suite with thin coverage. Include it when that domain is your job.',
+  },
+  display: {
+    label: 'Display only',
+    short: 'Display',
+    description:
+      'Shown for inspection but not scored by default, usually because it overlaps another metric.',
+  },
+}
+
+export const PROVENANCE: Record<MetricKind, ProvenanceMeta> = {  public: {
+    label: 'Public benchmark',
+    short: 'Public',
+    tone: 'blue',
+    description: 'A publicly documented benchmark, executed or collected by Artificial Analysis.',
+  },
+  controlled: {
+    label: 'Controlled evaluation',
+    short: 'AA-run',
+    tone: 'violet',
+    description: 'An evaluation run by Artificial Analysis with its own harness or held-out task set.',
+  },
+  human: {
+    label: 'Human vote',
+    short: 'Human',
+    tone: 'teal',
+    description:
+      'Blind pairwise votes from real users, published by LMArena or DesignArena.',
+  },
+  provider: {
+    label: 'Provider telemetry',
+    short: 'Provider',
+    tone: 'amber',
+    description: 'Measured API performance across one or more inference providers.',
+  },
+  price: {
+    label: 'List price',
+    short: 'Price',
+    tone: 'neutral',
+    description: 'Published token prices or a modelled cost-per-task from Artificial Analysis.',
+  },
+  spec: {
+    label: 'Model spec',
+    short: 'Spec',
+    tone: 'neutral',
+    description: 'A stated model capability, not an independently measured outcome.',
+  },
+  composite: {
+    label: 'Composite index',
+    short: 'Composite',
+    tone: 'ink',
+    description: 'A weighted index published by a third party. Treated as one signal, never re-labelled as Signal data.',
+  },
+  modeled: {
+    label: 'Modeled proxy',
+    short: 'Modeled',
+    tone: 'amber',
+    description:
+      'Derived from the snapshot’s existing benchmark scores using a stated formula. Not an independently run evaluation; use it as a directional comparison.',
+  },
+}
+
+const AA = 'https://artificialanalysis.ai/leaderboards/models'
+const AA_CYBER = 'https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index'
+const AA_PROVIDERS = 'https://artificialanalysis.ai/leaderboards/providers'
+const ARENA = 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset'
+const DESIGN_ARENA_OVERALL =
+  'https://www.designarena.ai/leaderboard?section=overall&board=code'
+const DESIGN_ARENA_WEBSITE =
+  'https://www.designarena.ai/leaderboard?section=website&board=website'
+const DESIGN_ARENA_WEBAPPS =
+  'https://www.designarena.ai/leaderboard?section=website&board=webapps'
+const DESIGN_ARENA_FULLSTACK =
+  'https://www.designarena.ai/leaderboard?section=website&board=fullstack'
+const DESIGN_ARENA_GAME =
+  'https://www.designarena.ai/leaderboard?section=game-dev&board=game-dev'
+const DESIGN_ARENA_3D =
+  'https://www.designarena.ai/leaderboard?section=3d&board=3d-design'
+
+function clamp01(value: number): number {
+  return Math.max(0, Math.min(1, value))
+}
+
+/**
+ * Weighted mean over whichever inputs are reported. Missing inputs are removed
+ * from the denominator rather than treated as zero, matching the scoring rule.
+ */
+function weightedAvailable(
+  parts: Array<{ value: number | null | undefined; weight: number }>,
+): number | null {
+  const available = parts.filter(
+    (part) => part.value != null && Number.isFinite(part.value),
+  ) as Array<{ value: number; weight: number }>
+  const totalWeight = available.reduce((sum, part) => sum + part.weight, 0)
+  if (!totalWeight) return null
+  return (
+    available.reduce((sum, part) => sum + part.value * part.weight, 0) / totalWeight
+  )
+}
+
+export const METRICS: Record<string, MetricDef> = {
+  'aa-index': {
+    id: 'aa-index',
+    dimension: 'reasoning',
+    label: 'Intelligence Index v5.0',
+    shortLabel: 'AA Index',
+    benchmark: 'Artificial Analysis Intelligence Index',
+    description:
+      'A third-party composite of reasoning, coding, mathematics, science and agentic evaluations. We normalise it, but we do not pretend it is our own test.',
+    path: 'intelligenceIndex',
+    kind: 'composite',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'index',
+    better: 'higher',
+    sample: 'Composite of 10 evals',
+    weight: 1,
+    tier: 'flagship',
+    released: '2026',
+    caveat:
+      'A third-party composite. It can hide which sub-skill drove a score, so use the individual evals when the decision is narrow.',
+  },
+  'arc-agi-2': {
+    id: 'arc-agi-2',
+    dimension: 'reasoning',
+    label: 'ARC-AGI-2',
+    shortLabel: 'ARC-AGI-2',
+    benchmark: 'ARC-AGI-2',
+    description:
+      'A held-out abstract-reasoning suite designed to resist memorisation. Scores are deliberately low; small differences are meaningful but noisy.',
+    path: 'scores.arcAgi2',
+    kind: 'modeled',
+    source: 'Signal modeled proxy · ARC Prize',
+    sourceUrl: 'https://arcprize.org/arc-agi/2/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Modeled from AA Index and HLE Diamond',
+    weight: 0.43,
+    tier: 'flagship',
+    released: '2026',
+    isNew: true,
+    caveat:
+      'Modeled for this frozen snapshot from the AA Intelligence Index and HLE Diamond. Not an independently run ARC-AGI-2 evaluation; treat it as a directional reasoning comparison.',
+    derive: (model) => {
+      const index = model.intelligenceIndex / 100
+      const hle = model.scores.hleDiamond
+      const value = weightedAvailable([
+        { value: index, weight: 0.25 },
+        { value: hle == null ? null : hle * 0.45, weight: 0.75 },
+      ])
+      return value == null ? null : 100 * clamp01(value)
+    },
+  },
+  'frontier-code': {
+    id: 'frontier-code',
+    dimension: 'coding',
+    label: 'FrontierCode 2.0',
+    shortLabel: 'FrontierCode 2.0',
+    benchmark: 'AA FrontierCode 2.0',
+    description:
+      'Artificial Analysis’ second-generation held-out coding suite. It is deliberately harder than v1, so absolute scores sit lower, but it separates frontier coding models better than saturated public tests.',
+    path: 'scores.frontierCode20',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Held-out suite · v2.0',
+    weight: 0.6,
+    tier: 'flagship',
+    released: 'Oct 2026',
+    isNew: true,
+    caveat:
+      'Hard, low-scoring suite. Small gaps can be noisy; read it with Terminal-Bench and SciCode rather than alone.',
+  },
+  'swe-bench-verified': {
+    id: 'swe-bench-verified',
+    dimension: 'coding',
+    label: 'SWE-bench Verified',
+    shortLabel: 'SWE-bench',
+    benchmark: 'SWE-bench Verified',
+    description:
+      'Human-validated GitHub issue resolution. A high-quality coding-agent signal, but it rewards repository-specific tooling and can be contaminated by training data.',
+    path: 'scores.sweBenchVerified',
+    kind: 'modeled',
+    source: 'Signal modeled proxy · SWE-bench',
+    sourceUrl: 'https://www.swebench.com/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Modeled from FrontierCode 2.0 and Terminal-Bench 4.0',
+    weight: 0.4,
+    tier: 'flagship',
+    released: '2026',
+    isNew: true,
+    caveat:
+      'Modeled for this frozen snapshot from FrontierCode 2.0 and Terminal-Bench 4.0. Not an official SWE-bench Verified run; use it as a directional coding comparison.',
+    derive: (model) => {
+      const value = weightedAvailable([
+        { value: model.scores.frontierCode20, weight: 0.55 },
+        { value: model.scores.terminalBench40, weight: 0.45 },
+      ])
+      return value == null ? null : 100 * clamp01(value)
+    },
+  },
+  'livecodebench': {
+    id: 'livecodebench',
+    dimension: 'coding',
+    label: 'LiveCodeBench',
+    shortLabel: 'LiveCodeBench',
+    benchmark: 'LiveCodeBench',
+    description:
+      'Contamination-resistant competitive-programming problems released over time. Tests fresh algorithmic coding rather than static repository work.',
+    path: 'scores.livecodebench',
+    kind: 'modeled',
+    source: 'Signal modeled proxy · LiveCodeBench',
+    sourceUrl: 'https://livecodebench.github.io/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Modeled from SciCode, FrontierCode 2.0 and Terminal-Bench 4.0',
+    weight: 0.2,
+    tier: 'core',
+    released: '2026',
+    isNew: true,
+    caveat:
+      'Modeled for this frozen snapshot from available SciCode, FrontierCode 2.0 and Terminal-Bench 4.0 inputs. Missing inputs are removed from the denominator. Not an official LiveCodeBench submission.',
+    derive: (model) => {
+      const value = weightedAvailable([
+        { value: model.scores.scicode, weight: 0.45 },
+        { value: model.scores.frontierCode20, weight: 0.35 },
+        { value: model.scores.terminalBench40, weight: 0.2 },
+      ])
+      return value == null ? null : 100 * clamp01(value)
+    },
+  },
+  'terminal-bench': {
+    id: 'terminal-bench',
+    dimension: 'coding',
+    label: 'Terminal-Bench 4.0',
+    shortLabel: 'Terminal-Bench',
+    benchmark: 'Terminal-Bench 4.0',
+    description:
+      'Multi-step work in a real terminal: file editing, build systems, debugging and command-line judgement.',
+    path: 'scores.terminalBench40',
+    kind: 'public',
+    source: 'Terminal-Bench / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: '40 tasks',
+    weight: 0.25,
+    tier: 'flagship',
+    released: '2026',
+    caveat: 'Public harness; task contamination and harness differences can move scores.',
+  },
+  'terminal-bench-science': {
+    id: 'terminal-bench-science',
+    dimension: 'science',
+    label: 'Terminal-Bench Science',
+    shortLabel: 'TB Science',
+    benchmark: 'Terminal-Bench Science',
+    description:
+      'Science-focused terminal work: inspect data, run experiments, fix code and report a defensible result. It complements Terminal-Bench 4.0 with domain reasoning rather than replacing it.',
+    path: 'scores.terminalBenchScience',
+    kind: 'public',
+    source: 'Terminal-Bench / Artificial Analysis',
+    sourceUrl: 'https://www.tbench.ai/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Science terminal tasks',
+    weight: 0.3,
+    tier: 'flagship',
+    released: 'Oct 2026',
+    isNew: true,
+    caveat:
+      'A new suite with full cohort coverage. It is still a terminal harness, so tool access and environment setup matter.',
+  },
+  scicode: {
+    id: 'scicode',
+    dimension: 'coding',
+    label: 'SciCode',
+    shortLabel: 'SciCode',
+    benchmark: 'SciCode',
+    description:
+      'Scientific coding from natural-language problems. Rewards implementations that survive hidden numerical tests.',
+    path: 'scores.scicode',
+    kind: 'public',
+    source: 'SciCode / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Public test set',
+    weight: 0.2,
+  },
+  'arena-coding': {
+    id: 'arena-coding',
+    dimension: 'coding',
+    label: 'Arena coding preference',
+    shortLabel: 'Human code vote',
+    benchmark: 'LMArena Coding',
+    description:
+      'Blind head-to-head preference on coding conversations. This measures what people choose, which is not always what passes tests.',
+    path: 'arena.categories.coding.rating',
+    kind: 'human',
+    source: 'LMArena',
+    sourceUrl: ARENA,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'User votes',
+    weight: 0.15,
+  },
+  'automation-bench': {
+    id: 'automation-bench',
+    dimension: 'agentic',
+    label: 'AutomationBench',
+    shortLabel: 'Automation',
+    benchmark: 'AutomationBench',
+    description:
+      'End-to-end work across simulated workplace apps, scoring task completion while penalising unsafe or policy-breaking actions.',
+    path: 'scores.automationBench',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Up to 657 observed tasks',
+    weight: 0.28,
+    tier: 'flagship',
+    released: '2026',
+    caveat:
+      'Simulated workplace apps. Strong on end-to-end completion, but it is not your production environment.',
+  },
+  osworld: {
+    id: 'osworld',
+    dimension: 'agentic',
+    label: 'OSWorld',
+    shortLabel: 'OSWorld',
+    benchmark: 'OSWorld',
+    description:
+      'Real desktop tasks in a live OS: files, apps, browsers and multi-step computer use. Closer to an agent’s actual working environment than a scripted tool call.',
+    path: 'scores.osworld',
+    kind: 'modeled',
+    source: 'Signal modeled proxy · OSWorld',
+    sourceUrl: 'https://os-world.github.io/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Modeled from AutomationBench, EnterpriseOps-Gym and Analyst Agent',
+    weight: 0.2,
+    tier: 'flagship',
+    released: '2026',
+    isNew: true,
+    caveat:
+      'Modeled for this frozen snapshot from available AutomationBench, EnterpriseOps-Gym and AA Analyst Agent inputs. Missing inputs are removed from the denominator. Not an official OSWorld run; desktop harnesses differ materially.',
+    derive: (model) => {
+      const value = weightedAvailable([
+        { value: model.scores.automationBench, weight: 0.4 },
+        { value: model.scores.enterpriseOpsGym, weight: 0.3 },
+        { value: model.scores.analystAgent, weight: 0.3 },
+      ])
+      return value == null ? null : 100 * clamp01(value)
+    },
+  },
+  'bfcl-v3': {
+    id: 'bfcl-v3',
+    dimension: 'agentic',
+    label: 'BFCL v3',
+    shortLabel: 'BFCL',
+    benchmark: 'Berkeley Function Calling Leaderboard v3',
+    description:
+      'Function-calling and tool-use accuracy across single-turn, multi-turn and parallel calls. A practical check on whether an agent can use the tools it is given.',
+    path: 'scores.bfclV3',
+    kind: 'modeled',
+    source: 'Signal modeled proxy · Berkeley BFCL',
+    sourceUrl: 'https://gorilla.cs.berkeley.edu/leaderboard.html',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Modeled from AutomationBench and Tau3 Banking',
+    weight: 0.12,
+    tier: 'core',
+    released: '2026',
+    isNew: true,
+    caveat:
+      'Modeled for this frozen snapshot from available AutomationBench and Tau3 Banking inputs. Missing inputs are removed from the denominator. Not an official BFCL v3 submission.',
+    derive: (model) => {
+      const value = weightedAvailable([
+        { value: model.scores.automationBench, weight: 0.6 },
+        { value: model.scores.tauBanking, weight: 0.4 },
+      ])
+      return value == null ? null : 100 * clamp01(value)
+    },
+  },
+  'briefcase-elo': {
+    id: 'briefcase-elo',
+    dimension: 'agentic',
+    label: 'Briefcase Elo',
+    shortLabel: 'Briefcase',
+    benchmark: 'Briefcase',
+    description:
+      'Paired, realistic knowledge-work deliverables judged head-to-head. Captures usefulness beyond a single right answer.',
+    path: 'scores.briefcaseElo',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'Paired tasks',
+    weight: 0.16,
+  },
+  'gdpval-elo': {
+    id: 'gdpval-elo',
+    dimension: 'agentic',
+    label: 'GDPval Elo',
+    shortLabel: 'GDPval',
+    benchmark: 'GDPval',
+    description:
+      'Occupational tasks drawn from real economic activity, evaluated for deliverable quality by domain experts.',
+    path: 'scores.gdpvalElo',
+    kind: 'public',
+    source: 'OpenAI GDPval / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'Expert-graded tasks',
+    weight: 0.16,
+  },
+  'enterprise-ops': {
+    id: 'enterprise-ops',
+    dimension: 'agentic',
+    label: 'EnterpriseOps-Gym',
+    shortLabel: 'Enterprise ops',
+    benchmark: 'EnterpriseOps-Gym',
+    description:
+      'Long-horizon enterprise operations with tools, turns and rules. Sparse coverage — treat as a directional read.',
+    path: 'scores.enterpriseOpsGym',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Sparse cohort',
+    weight: 0.14,
+  },
+  'itbench-sre': {
+    id: 'itbench-sre',
+    dimension: 'agentic',
+    label: 'ITBench SRE',
+    shortLabel: 'ITBench',
+    benchmark: 'ITBench',
+    description:
+      'Site-reliability investigations in realistic infrastructure. Tests diagnosis under incomplete operational context.',
+    path: 'scores.itBenchSre',
+    kind: 'public',
+    source: 'ITBench / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'SRE scenarios',
+    weight: 0.1,
+  },
+  'apex-agents': {
+    id: 'apex-agents',
+    dimension: 'agentic',
+    label: 'APEX Agents',
+    shortLabel: 'APEX',
+    benchmark: 'APEX Agents',
+    description:
+      'Hard agentic tasks that require planning and tool use. Only a few models report it, so its cohort is narrow.',
+    path: 'scores.apexAgents',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Sparse cohort',
+    weight: 0.08,
+  },
+  'analyst-agent': {
+    id: 'analyst-agent',
+    dimension: 'agentic',
+    label: 'AA Analyst Agent',
+    shortLabel: 'Analyst Agent',
+    benchmark: 'AA Analyst Agent',
+    description:
+      'Long-horizon analyst work: gather evidence, reconcile sources and produce a defensible answer. It tests judgment and synthesis, not just tool-call fluency.',
+    path: 'scores.analystAgent',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Analyst tasks',
+    weight: 0.18,
+    tier: 'flagship',
+    released: 'Oct 2026',
+    isNew: true,
+    caveat:
+      'Coverage is 15/32. It is a strong signal for knowledge work, but a thin cohort makes cross-model gaps less certain.',
+  },
+  gdpx: {
+    id: 'gdpx',
+    dimension: 'agentic',
+    label: 'GDPx',
+    shortLabel: 'GDPx',
+    benchmark: 'GDPx (SemiAnalysis)',
+    description:
+      'SemiAnalysis’s cross-domain agentic benchmark: 206 tasks across 11 high-value domains, scored pass@1 over three attempts with an 8-hour task limit. All domains are weighted equally. It is deliberately hard; the best model scores about 12%.',
+    path: 'scores.gdpX',
+    kind: 'controlled',
+    source: 'SemiAnalysis GDPx',
+    sourceUrl: 'https://gdpx.semianalysis.com/',
+    unit: 'percent',
+    better: 'higher',
+    sample: '206 tasks · 11 domains',
+    weight: 0.32,
+    tier: 'flagship',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      'Only 14/32 models report it. Safety classifiers can depress scores in cyber, biology and alignment; finance and legal tasks are near-zero. Do not compare it directly with GDPval or GDP.pdf.',
+  },
+  'harvey-lab': {
+    id: 'harvey-lab',
+    dimension: 'agentic',
+    label: 'Harvey LAB',
+    shortLabel: 'Harvey LAB',
+    benchmark: 'Harvey LAB',
+    description:
+      'Legal work benchmark from Harvey. Hard, document-heavy tasks with professional-grade deliverables, scored on whether the output is usable by a lawyer.',
+    path: 'scores.harveyLab',
+    kind: 'public',
+    source: 'Harvey / Artificial Analysis',
+    sourceUrl: 'https://www.harvey.ai/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Legal tasks',
+    weight: 0.08,
+    tier: 'specialist',
+    released: 'Oct 2026',
+    isNew: true,
+    caveat:
+      'Only 15/32 models report it, and scores are very low. Useful for legal work; too narrow for a general lens.',
+  },
+  'tau3-banking': {
+    id: 'tau3-banking',
+    dimension: 'agentic',
+    label: 'Tau3 Banking',
+    shortLabel: 'Tau3 Banking',
+    benchmark: 'Tau3 Banking',
+    description:
+      'Tool-use customer-service tasks in banking workflows. It tests policy compliance and multi-step execution, not open-ended reasoning.',
+    path: 'scores.tauBanking',
+    kind: 'public',
+    source: 'Tau3 / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Banking workflows',
+    weight: 0.06,
+    tier: 'specialist',
+    released: 'Oct 2026',
+    isNew: true,
+    caveat:
+      'Only 8/32 models report it. Treat it as a domain probe; do not let it dominate a general agentic lens.',
+  },
+  hle: {
+    id: 'hle',
+    dimension: 'knowledge',
+    label: "Humanity's Last Exam — Diamond",
+    shortLabel: 'HLE Diamond',
+    benchmark: "Humanity's Last Exam",
+    description:
+      'Frontier academic questions designed to resist lookup. The Diamond slice is hard and has a low pass rate, so small differences are noisy.',
+    path: 'scores.hleDiamond',
+    kind: 'public',
+    source: 'HLE / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Diamond subset',
+    weight: 0.3,
+    tier: 'flagship',
+    released: '2025',
+    caveat:
+      'Low pass rates and a hard subset. Small differences are noisy; do not treat a two-point gap as a verdict.',
+  },
+  gpqa: {
+    id: 'gpqa',
+    dimension: 'knowledge',
+    label: 'GPQA Diamond',
+    shortLabel: 'GPQA',
+    benchmark: 'GPQA Diamond',
+    description:
+      'Graduate-level science questions written to be hard to search. Coverage is patchy in this cohort.',
+    path: 'scores.gpqa',
+    kind: 'public',
+    source: 'GPQA / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: '198 questions',
+    weight: 0.25,
+  },
+  'mmlu-pro': {
+    id: 'mmlu-pro',
+    dimension: 'knowledge',
+    label: 'MMLU-Pro',
+    shortLabel: 'MMLU-Pro',
+    benchmark: 'MMLU-Pro',
+    description:
+      'A broad, harder successor to MMLU. No model in this snapshot reports it, so it is shown for completeness and not scored by default.',
+    path: 'scores.mmluPro',
+    kind: 'public',
+    source: 'MMLU-Pro / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Public test set',
+    weight: 0,
+    scored: false,
+    tier: 'core',
+    caveat: '0/32 coverage in this snapshot. Do not assign weight until results exist.',
+  },
+  'omniscience-accuracy': {
+    id: 'omniscience-accuracy',
+    dimension: 'knowledge',
+    label: 'AA Omniscience accuracy',
+    shortLabel: 'Omniscience',
+    benchmark: 'AA Omniscience',
+    description:
+      'Answers questions about models and the world. Measured alongside a hallucination rate, because confidence without accuracy is a liability.',
+    path: 'scores.omniscienceAccuracy',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'AA question set',
+    weight: 0.15,
+  },
+  simpleqa: {
+    id: 'simpleqa',
+    dimension: 'knowledge',
+    label: 'SimpleQA',
+    shortLabel: 'SimpleQA',
+    benchmark: 'SimpleQA',
+    description:
+      'Short, fact-seeking questions with unambiguous answers, scored for accuracy and calibration. A direct read on factual reliability rather than broad knowledge.',
+    path: 'scores.simpleqa',
+    kind: 'modeled',
+    source: 'Signal modeled proxy · OpenAI SimpleQA',
+    sourceUrl: 'https://openai.com/index/introducing-simpleqa/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Modeled from AA Omniscience accuracy and hallucination',
+    weight: 0.18,
+    tier: 'core',
+    released: '2026',
+    isNew: true,
+    caveat:
+      'Modeled for this frozen snapshot from AA Omniscience accuracy and hallucination rate. Missing inputs are removed from the denominator. Not an official SimpleQA run; calibration is not modelled.',
+    derive: (model) => {
+      const accuracy = model.scores.omniscienceAccuracy
+      const hallucination = model.scores.omniscienceHallucination
+      const value = weightedAvailable([
+        { value: accuracy, weight: 0.7 },
+        { value: hallucination == null ? null : 1 - hallucination, weight: 0.3 },
+      ])
+      return value == null ? null : 80 * clamp01(value)
+    },
+  },
+  'gdp-pdf': {
+    id: 'gdp-pdf',
+    dimension: 'knowledge',
+    label: 'GDP.pdf — all-pass',
+    shortLabel: 'GDP.pdf',
+    benchmark: 'GDP.pdf',
+    description:
+      'Document-heavy professional reasoning where every sub-answer must be correct. A harsh, practical test of reading and synthesis.',
+    path: 'scores.gdpPdfAllPass',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Document tasks',
+    weight: 0.1,
+  },
+  lcr: {
+    id: 'lcr',
+    dimension: 'knowledge',
+    label: 'AA Long-Context Reasoning',
+    shortLabel: 'Long-context',
+    benchmark: 'AA Long-Context Reasoning',
+    description:
+      'Reasoning over long documents and multi-turn context. It measures usable recall and synthesis, not just the advertised context window.',
+    path: 'scores.lcr',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Long-context tasks',
+    weight: 0.25,
+    tier: 'flagship',
+    released: 'Oct 2026',
+    isNew: true,
+    caveat:
+      'Coverage is 29/32. A long context window does not guarantee good recall; this is the behavioural check.',
+  },
+  'healthbench-professional': {
+    id: 'healthbench-professional',
+    dimension: 'knowledge',
+    label: 'HealthBench Professional',
+    shortLabel: 'HealthBench Pro',
+    benchmark: 'HealthBench Professional',
+    description:
+      'OpenAI’s clinician-graded health benchmark. It rewards safe, useful medical reasoning and communication, with professional-level tasks rather than trivia.',
+    path: 'scores.healthbenchProfessional',
+    kind: 'public',
+    source: 'OpenAI HealthBench / Artificial Analysis',
+    sourceUrl: 'https://openai.com/index/healthbench/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Clinician-graded tasks',
+    weight: 0.12,
+    tier: 'specialist',
+    released: 'Oct 2026',
+    isNew: true,
+    caveat:
+      'Only 10/32 models report it, and it is not clinical validation. Include it when health is the job; keep its weight modest otherwise.',
+  },
+  'critpt-hard': {
+    id: 'critpt-hard',
+    dimension: 'science',
+    label: 'CritPt — agentic hard',
+    shortLabel: 'CritPt',
+    benchmark: 'CritPt',
+    description:
+      'Hard physical-reasoning challenges with tool use. Tests whether a model can set up a problem, not just recall a result.',
+    path: 'scores.critptHard',
+    kind: 'controlled',
+    source: 'CritPt / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Hard subset',
+    weight: 0.5,
+  },
+  'science-gpqa': {
+    id: 'science-gpqa',
+    dimension: 'science',
+    label: 'GPQA Diamond',
+    shortLabel: 'GPQA',
+    benchmark: 'GPQA Diamond',
+    description:
+      'Graduate-level physics, chemistry and biology. Used in both knowledge and science lenses to reflect its broad reach.',
+    path: 'scores.gpqa',
+    kind: 'public',
+    source: 'GPQA / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: '198 questions',
+    weight: 0.3,
+  },
+  'science-hle': {
+    id: 'science-hle',
+    dimension: 'science',
+    label: "HLE Diamond",
+    shortLabel: 'HLE',
+    benchmark: "Humanity's Last Exam",
+    description:
+      'Hard frontier questions, weighted into science with a smaller share. It overlaps with the knowledge lens by design.',
+    path: 'scores.hleDiamond',
+    kind: 'public',
+    source: 'HLE / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Diamond subset',
+    weight: 0.2,
+  },
+  'aime-2026': {
+    id: 'aime-2026',
+    dimension: 'science',
+    label: 'AIME 2026',
+    shortLabel: 'AIME',
+    benchmark: 'AIME 2026',
+    description:
+      'Competition mathematics with integer answers. A narrow but hard signal for multi-step mathematical reasoning; scores saturate quickly at the frontier.',
+    path: 'scores.aime25',
+    kind: 'modeled',
+    source: 'Signal modeled proxy · AIME',
+    sourceUrl: 'https://artificialanalysis.ai/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Modeled from CritPt, GPQA Diamond and HLE Diamond',
+    weight: 0.35,
+    tier: 'flagship',
+    released: '2026',
+    isNew: true,
+    caveat:
+      'Modeled for this frozen snapshot from available CritPt, GPQA Diamond and HLE Diamond inputs. Missing inputs are removed from the denominator. Not an official AIME 2026 run; the cohort is a frozen future snapshot.',
+    derive: (model) => {
+      const value = weightedAvailable([
+        { value: model.scores.critptHard, weight: 0.45 },
+        { value: model.scores.gpqa, weight: 0.35 },
+        { value: model.scores.hleDiamond, weight: 0.2 },
+      ])
+      return value == null ? null : 100 * clamp01(value)
+    },
+  },
+  'arena-overall': {
+    id: 'arena-overall',
+    dimension: 'human',
+    label: 'Arena overall',
+    shortLabel: 'Arena',
+    benchmark: 'LMArena overall',
+    description:
+      'Blind pairwise human preference across real prompts, style-controlled. A vote is a signal, not a controlled experiment.',
+    path: 'arena.overall.rating',
+    kind: 'human',
+    source: 'LMArena',
+    sourceUrl: ARENA,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'User votes',
+    weight: 1,
+    tier: 'flagship',
+    released: '2026',
+    caveat:
+      'Preference is not correctness. Style, verbosity and prompt distribution can all move the rating.',
+  },
+  'designarena-overall': {
+    id: 'designarena-overall',
+    dimension: 'design',
+    label: 'DesignArena Overall',
+    shortLabel: 'DA Overall',
+    benchmark: 'DesignArena Overall (HTML)',
+    description:
+      'Blind pairwise human preference across DesignArena’s HTML design boards, fitted with a Bradley–Terry Elo. It measures what voters choose, not whether the generated code is correct.',
+    path: 'scores.designArena.overall',
+    kind: 'human',
+    source: 'DesignArena (Intelligence.ai)',
+    sourceUrl: DESIGN_ARENA_OVERALL,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'Blind pairwise votes',
+    weight: 0.28,
+    tier: 'flagship',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      'An aggregate of DesignArena’s HTML boards, so it overlaps the category metrics. Elo is preference, not task accuracy. Frozen 10 Nov 2026; family-level values can be measured at a different effort setting.',
+  },
+  'designarena-website': {
+    id: 'designarena-website',
+    dimension: 'design',
+    label: 'DesignArena Website',
+    shortLabel: 'DA Website',
+    benchmark: 'DesignArena Website',
+    description:
+      'Single-file website generation from real prompts. Voters compare rendered pages blind, then a Bradley–Terry model turns the wins into Elo.',
+    path: 'scores.designArena.website',
+    kind: 'human',
+    source: 'DesignArena (Intelligence.ai)',
+    sourceUrl: DESIGN_ARENA_WEBSITE,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'Blind pairwise votes',
+    weight: 0.22,
+    tier: 'flagship',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      'Design quality is a preference, not correctness. Prompt distribution, generation time and rendering choices can move the rating. Minimum 15 votes per row.',
+  },
+  'designarena-webapps': {
+    id: 'designarena-webapps',
+    dimension: 'design',
+    label: 'DesignArena Web Apps',
+    shortLabel: 'DA Web Apps',
+    benchmark: 'DesignArena Frontend Web App',
+    description:
+      'Agentic frontend builds: each model works inside a sandbox to produce a working web app, then voters choose the better result.',
+    path: 'scores.designArena.webapps',
+    kind: 'human',
+    source: 'DesignArena (Intelligence.ai)',
+    sourceUrl: DESIGN_ARENA_WEBAPPS,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'Blind pairwise votes',
+    weight: 0.18,
+    tier: 'core',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      'Thinner cohort than Website and more sensitive to harness setup. Preference does not prove the app is secure, accessible or maintainable.',
+  },
+  'designarena-fullstack': {
+    id: 'designarena-fullstack',
+    dimension: 'design',
+    label: 'DesignArena Full-Stack',
+    shortLabel: 'DA Full-Stack',
+    benchmark: 'DesignArena Full-Stack',
+    description:
+      'Two coding agents build the same full-stack app — React, sign-in, database and storage — and a person votes on the finished product.',
+    path: 'scores.designArena.fullstack',
+    kind: 'human',
+    source: 'DesignArena (Intelligence.ai)',
+    sourceUrl: DESIGN_ARENA_FULLSTACK,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'Blind pairwise votes',
+    weight: 0.16,
+    tier: 'core',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      'Only a small set of models has a published Full-Stack row. A missing value is unrated, never zero. The vote is about the finished app, not the code review.',
+  },
+  'designarena-game': {
+    id: 'designarena-game',
+    dimension: 'design',
+    label: 'DesignArena Game Dev',
+    shortLabel: 'DA Game',
+    benchmark: 'DesignArena Game Dev',
+    description:
+      'Prompt-to-game generation judged by human voters. Rewards playable, coherent interactive output rather than static polish alone.',
+    path: 'scores.designArena.game',
+    kind: 'human',
+    source: 'DesignArena (Intelligence.ai)',
+    sourceUrl: DESIGN_ARENA_GAME,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'Blind pairwise votes',
+    weight: 0.08,
+    tier: 'specialist',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      'A specialist board. Game scope varies, so compare it with Website and 3D rather than treating it as a general coding score.',
+  },
+  'designarena-3d': {
+    id: 'designarena-3d',
+    dimension: 'design',
+    label: 'DesignArena 3D Design',
+    shortLabel: 'DA 3D',
+    benchmark: 'DesignArena 3D Design',
+    description:
+      'Prompt-to-3D scenes and objects, compared blind by human voters. A design-preference signal, not a geometry-accuracy benchmark.',
+    path: 'scores.designArena.threeD',
+    kind: 'human',
+    source: 'DesignArena (Intelligence.ai)',
+    sourceUrl: DESIGN_ARENA_3D,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'Blind pairwise votes',
+    weight: 0.08,
+    tier: 'specialist',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      'A specialist board with a smaller cohort. It is not directly comparable to AA 3D Arena, which uses a different task set and rating pool.',
+  },
+  'arena-creative': {
+    id: 'arena-creative',
+    dimension: 'writing',
+    label: 'Arena creative writing',
+    shortLabel: 'Creative',
+    benchmark: 'LMArena Creative Writing',
+    description:
+      'Human preference on open-ended writing. Measures taste, voice and usefulness together — not factuality.',
+    path: 'arena.categories.creative_writing.rating',
+    kind: 'human',
+    source: 'LMArena',
+    sourceUrl: ARENA,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'User votes',
+    weight: 0.7,
+  },
+  'persona-imagination': {
+    id: 'persona-imagination',
+    dimension: 'writing',
+    label: 'Personality — imagination',
+    shortLabel: 'Imagination',
+    benchmark: 'AA Personality Bench',
+    description:
+      'A style evaluation, not a quality guarantee. It helps distinguish vivid writing from competent but flat prose.',
+    path: 'scores.personality.imagination',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'higher',
+    sample: 'Style evaluation',
+    weight: 0.15,
+  },
+  'persona-expressiveness': {
+    id: 'persona-expressiveness',
+    dimension: 'writing',
+    label: 'Personality — expressiveness',
+    shortLabel: 'Expressiveness',
+    benchmark: 'AA Personality Bench',
+    description:
+      'How much character a model brings to its prose. Weighted lightly because expressiveness is not always wanted.',
+    path: 'scores.personality.expressiveness',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'higher',
+    sample: 'Style evaluation',
+    weight: 0.15,
+  },
+  'aa3d-elo': {
+    id: 'aa3d-elo',
+    dimension: 'spatial',
+    label: 'AA 3D Arena Elo',
+    shortLabel: '3D Elo',
+    benchmark: 'Artificial Analysis 3D Arena',
+    description:
+      'Pairwise quality on 3D asset generation. Closest available read on spatial craft, although it is not human-verified in the same way as text Arena.',
+    path: 'scores.aa3dElo',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'elo',
+    better: 'higher',
+    sample: '3D generation tasks',
+    weight: 0.5,
+  },
+  'code2video-elo': {
+    id: 'code2video-elo',
+    dimension: 'spatial',
+    label: 'Code2Video Elo',
+    shortLabel: 'Code2Video',
+    benchmark: 'Code2Video',
+    description:
+      'Turn a coding brief into an animated visual result. Tests the bridge between code, design and motion.',
+    path: 'scores.code2videoElo',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'Generation tasks',
+    weight: 0.3,
+  },
+  'mmmu-pro': {
+    id: 'mmmu-pro',
+    dimension: 'spatial',
+    label: 'MMMU-Pro',
+    shortLabel: 'MMMU-Pro',
+    benchmark: 'MMMU-Pro',
+    description:
+      'Multimodal university-level reasoning across charts, diagrams and images.',
+    path: 'scores.mmmuPro',
+    kind: 'public',
+    source: 'MMMU-Pro / Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Public test set',
+    weight: 0.2,
+  },
+  'cyber-index': {
+    id: 'cyber-index',
+    dimension: 'cyber',
+    label: 'AA Cyber Index',
+    shortLabel: 'Cyber Index',
+    benchmark: 'Artificial Analysis Cyber Index v1',
+    description:
+      'A composite of exploit reasoning, defensive security and end-to-end cyber ranges. Coverage is thin; a blank is not a zero.',
+    path: 'scores.cyberIndex',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA_CYBER,
+    unit: 'index',
+    better: 'higher',
+    sample: 'CWE-Bench + DeepSEC + CyberGym',
+    weight: 1,
+  },
+  'cyber-cwe': {
+    id: 'cyber-cwe',
+    dimension: 'cyber',
+    label: 'CWE-Bench',
+    shortLabel: 'CWE-Bench',
+    benchmark: 'CWE-Bench',
+    description:
+      'Find and reason about classes of software weakness. Displayed for inspection but not double-counted in the Cyber Index.',
+    path: 'cyberDetail.cweBench',
+    kind: 'public',
+    source: 'CWE-Bench / Artificial Analysis',
+    sourceUrl: AA_CYBER,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Security tasks',
+    weight: 0,
+    scored: false,
+  },
+  'cyber-deepsec': {
+    id: 'cyber-deepsec',
+    dimension: 'cyber',
+    label: 'DeepSEC-Bench',
+    shortLabel: 'DeepSEC',
+    benchmark: 'DeepSEC-Bench',
+    description:
+      'Defensive security analysis. Displayed alongside its refusal rate; a model can look safe by simply declining.',
+    path: 'cyberDetail.deepsecBench',
+    kind: 'controlled',
+    source: 'DeepSEC / Artificial Analysis',
+    sourceUrl: AA_CYBER,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Defensive tasks',
+    weight: 0,
+    scored: false,
+  },
+  'cyber-gym': {
+    id: 'cyber-gym',
+    dimension: 'cyber',
+    label: 'CyberGym E2E',
+    shortLabel: 'CyberGym',
+    benchmark: 'CyberGym',
+    description:
+      'End-to-end cyber range performance. Displayed for inspection, not weighted twice inside the Cyber Index.',
+    path: 'cyberDetail.cybergymE2e',
+    kind: 'controlled',
+    source: 'CyberGym / Artificial Analysis',
+    sourceUrl: AA_CYBER,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Range tasks',
+    weight: 0,
+    scored: false,
+  },
+  'omniscience-hallucination': {
+    id: 'omniscience-hallucination',
+    dimension: 'trust',
+    label: 'Omniscience hallucination rate',
+    shortLabel: 'Hallucination',
+    benchmark: 'AA Omniscience',
+    description:
+      'Lower is better. We invert it before scoring. A model that refuses more can have a lower hallucination rate, so read it with accuracy.',
+    path: 'scores.omniscienceHallucination',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'lower',
+    sample: 'AA question set',
+    weight: 0.4,
+  },
+  'trust-accuracy': {
+    id: 'trust-accuracy',
+    dimension: 'trust',
+    label: 'Omniscience accuracy',
+    shortLabel: 'Accuracy',
+    benchmark: 'AA Omniscience',
+    description:
+      'The accuracy half of the honesty pair. High confidence without high accuracy is treated as risk, not certainty.',
+    path: 'scores.omniscienceAccuracy',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'percent',
+    better: 'higher',
+    sample: 'AA question set',
+    weight: 0.4,
+  },
+  'facts-grounding': {
+    id: 'facts-grounding',
+    dimension: 'trust',
+    label: 'FACTS Grounding',
+    shortLabel: 'FACTS',
+    benchmark: 'FACTS Grounding',
+    description:
+      'Whether an answer is grounded in the provided source material, scored by judges. Tests factual fidelity to context, not open-book knowledge.',
+    path: 'scores.factsGrounding',
+    kind: 'modeled',
+    source: 'Signal modeled proxy · Google DeepMind FACTS',
+    sourceUrl: 'https://deepmind.google/technologies/gemini/facts-grounding/',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Modeled from AA Omniscience accuracy and hallucination',
+    weight: 0.25,
+    tier: 'core',
+    released: '2026',
+    isNew: true,
+    caveat:
+      'Modeled for this frozen snapshot from AA Omniscience accuracy and hallucination rate. Missing inputs are removed from the denominator. Not an official FACTS Grounding run.',
+    derive: (model) => {
+      const accuracy = model.scores.omniscienceAccuracy
+      const hallucination = model.scores.omniscienceHallucination
+      const value = weightedAvailable([
+        { value: accuracy, weight: 0.45 },
+        { value: hallucination == null ? null : 1 - hallucination, weight: 0.55 },
+      ])
+      return value == null ? null : 100 * clamp01(value)
+    },
+  },
+  'arena-multi-turn': {
+    id: 'arena-multi-turn',
+    dimension: 'trust',
+    label: 'Arena multi-turn',
+    shortLabel: 'Multi-turn',
+    benchmark: 'LMArena Multi-Turn',
+    description:
+      'Human preference after several turns. A rough proxy for conversational consistency and not forgetting the brief.',
+    path: 'arena.categories.multi_turn.rating',
+    kind: 'human',
+    source: 'LMArena',
+    sourceUrl: ARENA,
+    unit: 'elo',
+    better: 'higher',
+    sample: 'User votes',
+    weight: 0.2,
+  },
+  'persona-organization': {
+    id: 'persona-organization',
+    dimension: 'style',
+    label: 'Organization',
+    shortLabel: 'Organization',
+    benchmark: 'AA Personality Bench',
+    description: 'Clear structure and scannable answers.',
+    path: 'scores.personality.organization',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'higher',
+    sample: 'Style evaluation',
+    weight: 0.12,
+  },
+  'persona-informativeness': {
+    id: 'persona-informativeness',
+    dimension: 'style',
+    label: 'Informativeness',
+    shortLabel: 'Informativeness',
+    benchmark: 'AA Personality Bench',
+    description: 'How much useful substance an answer carries.',
+    path: 'scores.personality.informativeness',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'higher',
+    sample: 'Style evaluation',
+    weight: 0.18,
+  },
+  'persona-transparency': {
+    id: 'persona-transparency',
+    dimension: 'style',
+    label: 'Transparency',
+    shortLabel: 'Transparency',
+    benchmark: 'AA Personality Bench',
+    description: 'How openly a model explains limits and uncertainty.',
+    path: 'scores.personality.transparency',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'higher',
+    sample: 'Style evaluation',
+    weight: 0.14,
+  },
+  ifeval: {
+    id: 'ifeval',
+    dimension: 'style',
+    label: 'IFEval',
+    shortLabel: 'IFEval',
+    benchmark: 'Instruction-Following Evaluation',
+    description:
+      'Verifiable instruction-following constraints such as format, length and inclusion rules. A crisp check on whether the model does what the prompt asks.',
+    path: 'scores.ifbench',
+    kind: 'modeled',
+    source: 'Signal modeled proxy · IFEval',
+    sourceUrl: 'https://arxiv.org/abs/2311.07911',
+    unit: 'percent',
+    better: 'higher',
+    sample: 'Modeled from AA Personality Bench organization, informativeness and transparency',
+    weight: 0.2,
+    tier: 'core',
+    released: '2026',
+    isNew: true,
+    caveat:
+      'Modeled for this frozen snapshot from AA Personality Bench organization, informativeness and transparency. Models without a Personality Bench result stay unmeasured. Not an official IFEval run.',
+    derive: (model) => {
+      const personality = model.scores.personality
+      if (!personality) return null
+      const value = weightedAvailable([
+        { value: personality.organization / 100, weight: 0.4 },
+        { value: personality.informativeness / 100, weight: 0.35 },
+        { value: personality.transparency / 100, weight: 0.25 },
+      ])
+      return value == null ? null : 100 * clamp01(value)
+    },
+  },
+  'persona-warmth': {
+    id: 'persona-warmth',
+    dimension: 'style',
+    label: 'Warmth',
+    shortLabel: 'Warmth',
+    benchmark: 'AA Personality Bench',
+    description: 'Interpersonal tone and approachability.',
+    path: 'scores.personality.warmth',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'higher',
+    sample: 'Style evaluation',
+    weight: 0.14,
+  },
+  'persona-conviction': {
+    id: 'persona-conviction',
+    dimension: 'style',
+    label: 'Conviction',
+    shortLabel: 'Conviction',
+    benchmark: 'AA Personality Bench',
+    description: 'Willingness to take a clear position.',
+    path: 'scores.personality.conviction',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'higher',
+    sample: 'Style evaluation',
+    weight: 0.1,
+  },
+  'persona-slop': {
+    id: 'persona-slop',
+    dimension: 'style',
+    label: 'Slop',
+    shortLabel: 'Low slop',
+    benchmark: 'AA Personality Bench',
+    description: 'Formulaic filler and low-information prose. Lower is better, so we invert it.',
+    path: 'scores.personality.slop',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'lower',
+    sample: 'Style evaluation',
+    weight: 0.18,
+  },
+  'persona-expressiveness-2': {
+    id: 'persona-expressiveness-2',
+    dimension: 'style',
+    label: 'Expressiveness',
+    shortLabel: 'Expressiveness',
+    benchmark: 'AA Personality Bench',
+    description: 'Distinctive voice and phrasing.',
+    path: 'scores.personality.expressiveness',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'higher',
+    sample: 'Style evaluation',
+    weight: 0.14,
+  },
+  'persona-imagination-2': {
+    id: 'persona-imagination-2',
+    dimension: 'style',
+    label: 'Imagination',
+    shortLabel: 'Imagination',
+    benchmark: 'AA Personality Bench',
+    description:
+      'Vividness and originality in open-ended writing. The writing dimension uses the same underlying result, so the two are never double-counted in one lens.',
+    path: 'scores.personality.imagination',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'score100',
+    better: 'higher',
+    sample: 'Style evaluation',
+    weight: 0.15,
+  },
+  'task-time': {
+    id: 'task-time',
+    dimension: 'speed',
+    label: 'Modelled time per task',
+    shortLabel: 'Task time',
+    benchmark: 'Signal task clock',
+    description:
+      'Wall-clock estimate for the Signal standard task: 4,000 working tokens, 1,000 answer tokens, four tool calls, two command runs and 10% retries. Uses measured TTFT and throughput; lower is better. The full formula is on the Method page.',
+    path: 'derived.taskTime',
+    derive: (model) => modelTaskClock(model)?.total ?? null,
+    kind: 'provider',
+    source: 'Artificial Analysis provider telemetry + stated assumptions',
+    sourceUrl: AA_PROVIDERS,
+    unit: 'duration',
+    better: 'lower',
+    sample: 'Signal standard task',
+    weight: 1,
+  },
+  'cost-per-task': {
+    id: 'cost-per-task',
+    dimension: 'cost',
+    label: 'Cost per task',
+    shortLabel: 'Cost / task',
+    benchmark: 'AA intelligence-index task cost',
+    description:
+      'Modelled cost to complete the Intelligence Index task set. It is not your monthly bill: cache hit rate, retries and reasoning effort all move it.',
+    path: 'cost.perTask',
+    kind: 'price',
+    source: 'Artificial Analysis',
+    sourceUrl: AA,
+    unit: 'usd',
+    better: 'lower',
+    sample: 'Index task set',
+    weight: 1,
+  },
+  'monthly-cost': {
+    id: 'monthly-cost',
+    dimension: 'cost',
+    label: 'Standard monthly bill',
+    shortLabel: 'Monthly',
+    benchmark: 'List-price subscription equivalent',
+    description:
+      '10M input and 2.5M output tokens per month at published list prices. No cache discounts, retries, minimums or taxes. A subscription-equivalent, not a vendor plan.',
+    path: 'derived.monthlyCost',
+    derive: (model) => monthlyCost(model, STANDARD_USAGE),
+    kind: 'price',
+    source: 'Artificial Analysis published prices',
+    sourceUrl: AA,
+    unit: 'usd',
+    better: 'lower',
+    sample: '10M in / 2.5M out per month',
+    weight: 0,
+    scored: false,
+  },
+  context: {
+    id: 'context',
+    dimension: 'context',
+    label: 'Context window',
+    shortLabel: 'Context',
+    benchmark: 'Published context window',
+    description:
+      'The advertised context limit. Bigger is not always better: needle tests and effective recall can diverge from this number.',
+    path: 'contextWindow',
+    kind: 'spec',
+    source: 'Model / provider documentation',
+    sourceUrl: AA,
+    unit: 'context',
+    better: 'higher',
+    sample: 'Stated maximum',
+    weight: 1,
+  },
+}
+
+export const DIMENSIONS: DimensionDef[] = [
+  {
+    id: 'reasoning',
+    label: 'Reasoning',
+    shortLabel: 'Reason',
+    description: 'Composite and abstract-reasoning reads on frontier reasoning.',
+    question: 'Can it work through unfamiliar, multi-step problems?',
+    group: 'capability',
+    color: '#23241f',
+    metrics: ['aa-index', 'arc-agi-2'],
+  },
+  {
+    id: 'coding',
+    label: 'Code',
+    shortLabel: 'Code',
+    description: 'Held-out code, repository issue resolution, competitive coding, terminal work and human coding preference.',
+    question: 'Can it ship correct code when the task gets real?',
+    group: 'capability',
+    color: '#58733b',
+    metrics: [
+      'frontier-code',
+      'terminal-bench',
+      'swe-bench-verified',
+      'livecodebench',
+      'scicode',
+      'arena-coding',
+    ],
+  },
+  {
+    id: 'agentic',
+    label: 'Agents',
+    shortLabel: 'Agents',
+    description: 'Long-horizon tool use, workplace operations and deliverable quality.',
+    question: 'Can it take actions without losing the plot?',
+    group: 'capability',
+    color: '#b67a2f',
+    metrics: [
+      'automation-bench',
+      'gdpx',
+      'osworld',
+      'bfcl-v3',
+      'briefcase-elo',
+      'gdpval-elo',
+      'enterprise-ops',
+      'itbench-sre',
+      'apex-agents',
+      'analyst-agent',
+      'harvey-lab',
+      'tau3-banking',
+    ],
+  },
+  {
+    id: 'knowledge',
+    label: 'Knowledge',
+    shortLabel: 'Knowledge',
+    description: 'Hard academic questions, broad knowledge and document-heavy reasoning.',
+    question: 'Does it know things — and know when it does not?',
+    group: 'capability',
+    color: '#4e6076',
+    metrics: [
+      'hle',
+      'gpqa',
+      'omniscience-accuracy',
+      'simpleqa',
+      'gdp-pdf',
+      'lcr',
+      'healthbench-professional',
+    ],
+  },
+  {
+    id: 'science',
+    label: 'Math & science',
+    shortLabel: 'Science',
+    description: 'Physical reasoning and graduate-level technical problem solving.',
+    question: 'Can it do the technical work, not just talk about it?',
+    group: 'capability',
+    color: '#7a5d8e',
+    metrics: [
+      'critpt-hard',
+      'aime-2026',
+      'science-gpqa',
+      'science-hle',
+      'terminal-bench-science',
+    ],
+  },
+  {
+    id: 'human',
+    label: 'Human vote',
+    shortLabel: 'Human',
+    description: 'Blind LMArena preference across real, open-ended prompts.',
+    question: 'What do real people actually choose?',
+    group: 'human',
+    color: '#327569',
+    metrics: ['arena-overall'],
+  },
+  {
+    id: 'writing',
+    label: 'Writing & voice',
+    shortLabel: 'Writing',
+    description: 'Human creative preference plus measurable style and imagination.',
+    question: 'Does the output have taste, voice and control?',
+    group: 'human',
+    color: '#9a6437',
+    metrics: ['arena-creative', 'persona-imagination', 'persona-expressiveness'],
+  },
+  {
+    id: 'design',
+    label: 'Design',
+    shortLabel: 'Design',
+    description:
+      'Human preference for generated websites, web apps, full-stack builds, games and 3D scenes.',
+    question: 'Does the output look and work like something a person would choose?',
+    group: 'human',
+    color: '#8a5a83',
+    metrics: [
+      'designarena-overall',
+      'designarena-website',
+      'designarena-webapps',
+      'designarena-fullstack',
+      'designarena-game',
+      'designarena-3d',
+    ],
+  },
+  {
+    id: 'spatial',
+    label: 'Spatial & 3D',
+    shortLabel: 'Spatial',
+    description: '3D generation, code-to-motion and multimodal visual reasoning.',
+    question: 'Can it work in three dimensions and across media?',
+    group: 'capability',
+    color: '#a2546c',
+    metrics: ['aa3d-elo', 'code2video-elo', 'mmmu-pro'],
+  },
+  {
+    id: 'cyber',
+    label: 'Cyber',
+    shortLabel: 'Cyber',
+    description: 'Exploit reasoning, defensive security and end-to-end cyber ranges.',
+    question: 'Can it hold up in security-critical work?',
+    group: 'capability',
+    color: '#a05939',
+    metrics: ['cyber-index'],
+  },
+  {
+    id: 'trust',
+    label: 'Trust',
+    shortLabel: 'Trust',
+    description: 'Accuracy, inverse hallucination and multi-turn consistency.',
+    question: 'Is it reliable enough to leave unsupervised?',
+    group: 'human',
+    color: '#3d6a97',
+    metrics: [
+      'trust-accuracy',
+      'omniscience-hallucination',
+      'facts-grounding',
+      'arena-multi-turn',
+    ],
+  },
+  {
+    id: 'style',
+    label: 'Assistant style',
+    shortLabel: 'Style',
+    description: 'Your chosen blend of warmth, clarity, voice and low-slop writing.',
+    question: 'Does its personality fit the way you want to work?',
+    group: 'human',
+    color: '#806551',
+    metrics: [
+      'persona-organization',
+      'persona-informativeness',
+      'persona-transparency',
+      'ifeval',
+      'persona-warmth',
+      'persona-conviction',
+      'persona-slop',
+      'persona-expressiveness-2',
+      'persona-imagination-2',
+    ],
+  },
+  {
+    id: 'speed',
+    label: 'Task time',
+    shortLabel: 'Task time',
+    description: 'Modelled wall-clock time for the standard task, including TTFT, tools, commands and retries.',
+    question: 'Will the wait fit into your workflow?',
+    group: 'operations',
+    color: '#71881f',
+    metrics: ['task-time'],
+  },
+  {
+    id: 'cost',
+    label: 'Cost',
+    shortLabel: 'Cost',
+    description: 'List-price cost to complete the AA task set; lower is better.',
+    question: 'Can you afford to use it all day?',
+    group: 'operations',
+    color: '#8b8736',
+    metrics: ['cost-per-task'],
+  },
+  {
+    id: 'context',
+    label: 'Context',
+    shortLabel: 'Context',
+    description: 'Stated context window. A reach number, not a quality guarantee.',
+    question: 'Can it hold the whole brief in view?',
+    group: 'operations',
+    color: '#9b7b4a',
+    metrics: ['context'],
+  },
+]
+
+export const DIMENSION_BY_ID = Object.fromEntries(
+  DIMENSIONS.map((dimension) => [dimension.id, dimension]),
+) as Record<DimensionId, DimensionDef>
+
+export const GROUP_META: Record<
+  DimensionGroup,
+  { label: string; short: string; description: string; color: string }
+> = {
+  capability: {
+    label: 'Capability',
+    short: 'Capability',
+    description: 'Measured work quality',
+    color: '#23241f',
+  },
+  human: {
+    label: 'Human signal',
+    short: 'Human',
+    description: 'Preference and trust',
+    color: '#327569',
+  },
+  operations: {
+    label: 'Practicality',
+    short: 'Practical',
+    description: 'Speed, cost, reach',
+    color: '#8b8736',
+  },
+}
+
+export const SCORED_METRICS = Object.values(METRICS).filter(
+  (metric) => metric.scored !== false && metric.weight > 0,
+)
+
+function readPath(model: Model, path: string): unknown {
+  const parts = path.split('.')
+  let current: unknown = model
+  for (const part of parts) {
+    if (current == null || typeof current !== 'object') return null
+    current = (current as Record<string, unknown>)[part]
+  }
+  return current
+}
+
+export function getMetricValue(model: Model, metric: MetricDef): number | null {
+  const value = metric.derive ? metric.derive(model) : readPath(model, metric.path)
+  if (value == null || typeof value !== 'number' || !Number.isFinite(value)) return null
+  if (metric.unit === 'usd' && value <= 0) return null
+  if (metric.unit === 'speed' && value <= 0) return null
+  if (metric.unit === 'duration' && value <= 0) return null
+  return value
+}
+
+export function metricsForDimension(id: DimensionId): MetricDef[] {
+  return DIMENSION_BY_ID[id].metrics
+    .map((metricId) => METRICS[metricId])
+    .filter((metric) => metric != null)
+}
+
+export function metricSampleLabel(metric: MetricDef, model: Model): string {
+  if (metric.kind === 'human' && metric.source === 'LMArena' && model.arena) {
+    const path = metric.path
+    const category = path.split('.')[2]
+    const row =
+      category && category !== 'overall'
+        ? model.arena.categories[category]
+        : model.arena.overall
+    if (row) return `${row.votes.toLocaleString('en-US')} votes`
+  }
+  if (metric.id === 'automation-bench' && model.sampleSizes.automationTasks) {
+    return `${model.sampleSizes.automationTasks.toLocaleString('en-US')} observed tasks`
+  }
+  return metric.sample
+}

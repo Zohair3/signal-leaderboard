@@ -1,0 +1,69 @@
+# Signal
+
+**A leaderboard that shows its work.**
+
+Signal is an independent, single-page React prototype that fuses Artificial Analysis benchmark results, LMArena and DesignArena human-preference data, SemiAnalysis GDPx, harness pricing and a set of clearly labelled modeled benchmark proxies into a tunable AI model leaderboard. Every score exposes its inputs: cohort percentiles, weight shares, coverage, missing-data treatment and provenance.
+
+> For the full functional, methodological and visual handoff — including the current screenshots — see [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).
+
+> Signal is an independent analysis prototype. It is not affiliated with, endorsed by, or produced by Artificial Analysis, LMArena or DesignArena.
+
+## What is in the prototype
+
+- **32 frontier models** from the 10 November 2026 snapshot, with 15 scoring dimensions, 67 catalogued signals (62 scored + 5 display-only) and nine clearly labelled modeled proxies.
+- **Latest additions:** Claude Fable 5.2, Claude Mythos 5.2, Muse Ember and Inkling 2 Small. Kimi K3.1 Pro is now marked open-weight after its 5 November weights release.
+- **DesignArena, first-class.** A new Design dimension carries six human-preference boards — Overall, Website, Web Apps, Full-Stack, Game Dev and 3D Design — with scores for 27 models and an explicit preference-not-correctness caveat.
+- **Three-level custom lens plus a direct benchmark mix.** Set category, parameter and benchmark shares, or give any number of scored benchmarks a global share of the total. Every level must total 100%; unresolved totals pause scoring instead of being silently redistributed.
+- **Cohort-percentile scoring.** Raw metrics are oriented, converted to percentiles within the visible cohort, renormalised over reported evidence, then combined with your category, parameter and benchmark weights.
+- **Eight presets plus a guided setup.** Start with a short mode choice, a guided workflow, a preset, or the full fine-tune editor. Every choice is persisted locally.
+- **Benchmark library with informed defaults.** New flagship evaluations are marked, described and weighted more heavily by default, while every benchmark remains individually adjustable.
+- **Seven routes.** Leaderboard, Lens, model detail, compare, harnesses, method and data provenance.
+- **First-class Lens page.** A dedicated `#/lens` route with two large mode cards — Categories & parameters and Benchmark mix — plus a prominent Benchmark lens CTA on the Leaderboard rail and a Weight benchmarks directly link in the lens cover.
+- **Sticky, full-height Leaderboard rail.** The lens column stays visible while the board scrolls and no longer leaves a blank gap beneath its content.
+- **Harnesses and subscriptions.** Compare coding-agent plans, published credits, modeled quotas and BYOK paths, with effective task cost, break-even volume and fit notes for the selected model.
+- **Coding agent stacks.** Published Terminal-Bench 4.0 harness + model + effort results, kept separate from model-only scores.
+- **Charts with a reason to exist.** A lens-driven 3D volume field with adjustable capability/cost/time weights, a smart/cheap/fast ternary map, quality/cost frontier, human-vs-benchmark gap, seeded rank-stability bands, provider-lottery spread, radar fingerprint, dimension winners, Arena category bars, a coverage matrix, a benchmark agreement matrix and a compare head-to-head.
+- **Honest task time.** The method page separates the modelled wall-clock task clock from raw throughput, and exposes first-token latency, reasoning, tool calls, command runs, retries and provider variance.
+- **Missing data stays missing.** Blanks are never imputed. Models without task time or cost are excluded from views that require them, and evidence coverage is shown everywhere it matters.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # local development
+npm run build    # type-check and production build
+npm run preview  # preview the production build
+npm run lint     # oxlint
+```
+
+## Data and provenance
+
+`src/data/models.json` is a merged snapshot of:
+
+- Artificial Analysis Intelligence Index v5.0
+- Artificial Analysis expanded benchmark suite (FrontierCode 2.0, Terminal-Bench Science, Long-Context Reasoning, Analyst Agent and related evaluations)
+- GDPx (SemiAnalysis)
+- OpenAI HealthBench Professional
+- Harvey LAB and Tau3 Banking (domain agentic evaluations)
+- Artificial Analysis Cyber Index v1
+- Artificial Analysis provider and per-model benchmark pages
+- LMArena text leaderboard, style-controlled (CC BY 4.0)
+- DesignArena (Intelligence.ai) Overall, Website, Web Apps, Full-Stack, Game Dev and 3D Design boards
+- Anthropic Claude Fable 5.2 and Mythos 5.2 launch materials
+- Meta Muse Ember launch materials
+- Thinking Machines Inkling 2 Small launch materials
+- Moonshot Kimi K3.1 Pro open-weights release
+
+Nine additional benchmarks — ARC-AGI-2, SWE-bench Verified, LiveCodeBench, OSWorld, BFCL v3, SimpleQA, AIME 2026, FACTS Grounding and IFEval — are **modeled proxies** for this frozen future cohort. Their links point to the official benchmark pages for methodology, but the values are derived from the snapshot’s existing scores with stated formulas in `src/lib/benchmarks.ts`. They are labelled Modeled in the catalogue and every benchmark brief.
+
+Snapshot metadata, source URLs, licenses and coverage counts live in `src/data/snapshot.json`. The merge logic is in `scripts/build-data.cjs`. It expects the raw captures in the local temp directory used during data acquisition; the generated snapshot is committed so the app runs without network access.
+
+Scores describe models as configured in the source snapshots. A model's latency and price can differ by provider, region, load and reasoning configuration. Those differences are part of the interface, not noise to smooth away.
+
+## Structure
+
+- `src/pages/` — Leaderboard, ModelPage, Compare, Method, Data
+- `src/components/charts.tsx` — SVG/CSS chart suite
+- `src/lib/` — scoring, profiles, benchmarks, formatting, routing hooks
+- `src/components/ProfileStudio.tsx` — manual and assistant-driven profile builder
+- `src/index.css` — visual system, responsive layout, light/dark themes

@@ -1,0 +1,349 @@
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowRight, X } from 'lucide-react'
+import { Header } from './components/Header'
+import { Footer } from './components/Footer'
+import { ProfileStudio } from './components/ProfileStudio'
+import { CreatorGlyph } from './components/ui'
+import {
+  DEFAULT_PROFILE,
+  GROUP_ORDER,
+  VOICE_OPTIONS,
+  lensIsValid,
+  normalizeLensShares,
+  sharesToWeights,
+  type Profile,
+} from './lib/profiles'
+import { useHashRoute, usePersistentState, navigate } from './lib/hooks'
+import { DIMENSIONS } from './lib/benchmarks'
+import { MODELS, MODEL_BY_SLUG } from './lib/models'
+import { computeScores } from './lib/scoring'
+import { Leaderboard } from './pages/Leaderboard'
+import { Lens } from './pages/Lens'
+import { ModelPage } from './pages/ModelPage'
+import { Compare } from './pages/Compare'
+import { Harnesses } from './pages/Harnesses'
+import { Method } from './pages/Method'
+import { Data } from './pages/Data'
+import './index.css'
+
+type Theme = 'light' | 'dark'
+type StudioStart = 'auto' | 'guided'
+
+function isTheme(value: unknown): value is Theme {
+  return value === 'light' || value === 'dark'
+}
+
+function isProfile(value: unknown): value is Profile {
+  if (!value || typeof value !== 'object') return false
+  const candidate = value as Partial<Profile>
+  if (candidate.version !== 1) return false
+  if (typeof candidate.name !== 'string') return false
+  if (typeof candidate.coveragePenalty !== 'number') return false
+  if (typeof candidate.openOnly !== 'boolean') return false
+  if (!VOICE_OPTIONS.some((voice) => voice.id === candidate.voice)) return false
+  if (!candidate.weights || typeof candidate.weights !== 'object') return false
+  if (!candidate.shares || typeof candidate.shares !== 'object') return false
+  const shares = candidate.shares as unknown as Record<string, unknown>
+  if (!shares.groups || typeof shares.groups !== 'object') return false
+  if (!shares.dimensions || typeof shares.dimensions !== 'object') return false
+  if (
+    shares.weightMode != null &&
+    shares.weightMode !== 'hierarchy' &&
+    shares.weightMode !== 'benchmarks'
+  ) {
+    return false
+  }
+  if (shares.benchmarkMix != null && typeof shares.benchmarkMix !== 'object') return false
+  const groups = shares.groups as Record<string, unknown>
+  const dimensions = shares.dimensions as Record<string, unknown>
+  if (
+    !GROUP_ORDER.every(
+      (group) => typeof groups[group] === 'number' && Number.isFinite(groups[group]),
+    )
+  ) {
+    return false
+  }
+  // `design` was added after the first saved profiles. Missing values are
+  // migrated by normalizeLensShares; every older dimension must still exist.
+  const requiredDimensions = DIMENSIONS.filter((dimension) => dimension.id !== 'design')
+  if (
+    !requiredDimensions.every(
+      (dimension) =>
+        typeof dimensions[dimension.id] === 'number' &&
+        Number.isFinite(dimensions[dimension.id]),
+    )
+  ) {
+    return false
+  }
+  return requiredDimensions.every(
+    (dimension) => typeof (candidate.weights as Record<string, unknown>)[dimension.id] === 'number',
+  )
+}
+
+function isCompareList(value: unknown): value is string[] {
+  return (
+    Array.isArray(value) &&
+    value.length <= 4 &&
+    value.every(
+      (slug) => typeof slug === 'string' && Object.prototype.hasOwnProperty.call(MODEL_BY_SLUG, slug),
+    ) &&
+    new Set(value).size === value.length
+  )
+}
+
+function CompareDock({
+  slugs,
+  onClear,
+}: {
+  slugs: string[]
+  onClear: () => void
+}) {
+  if (!slugs.length) return null
+  const models = slugs.map((slug) => MODEL_BY_SLUG[slug]).filter(Boolean)
+  return (
+    <div className="compare-dock" role="region" aria-label="Comparison tray">
+      <div className="compare-dock__inner">
+        <button
+          type="button"
+          className="compare-dock__main"
+          onClick={() => navigate({ name: 'compare', slugs })}
+        >
+          <span className="compare-dock__faces">
+            {models.map((model) => (
+              <CreatorGlyph key={model.slug} creator={model.creator} size="sm" />
+            ))}
+          </span>
+          <span className="compare-dock__copy">
+            <strong>Compare {models.length} model{models.length === 1 ? '' : 's'}</strong>
+            <small>{models.map((model) => model.name).join(' · ')}</small>
+          </span>
+          <span className="compare-dock__cta">
+            Open
+            <ArrowRight size={13} />
+          </span>
+        </button>
+        <button
+          type="button"
+          className="compare-dock__clear"
+          onClick={onClear}
+          aria-label="Clear comparison"
+          title="Clear comparison"
+        >
+          <X size={14} />
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function App() {
+  const [route] = useHashRoute()
+  const [storedProfile, setStoredProfile] = usePersistentState<Profile>(
+    'signal:profile:v2',
+    DEFAULT_PROFILE,
+    isProfile,
+  )
+  const [theme, setTheme] = usePersistentState<Theme>(
+    'signal:theme:v1',
+    'light',
+    isTheme,
+  )
+  const routeCompare =
+    route.name === 'compare' && route.slugs.length
+      ? route.slugs.filter((slug) => MODEL_BY_SLUG[slug]).slice(0, 4)
+      : []
+  const [compare, setCompare] = usePersistentState<string[]>(
+    'signal:compare:v1',
+    routeCompare.length ? routeCompare : [],
+    isCompareList,
+  )
+  const [studioOpen, setStudioOpen] = useState(false)
+  const [studioStartIn, setStudioStartIn] = useState<StudioStart>('auto')
+
+  const profile = useMemo<Profile>(() => {
+    const weights = {
+      ...DEFAULT_PROFILE.weights,
+      ...storedProfile.weights,
+    }
+    const voice = storedProfile.voice ?? DEFAULT_PROFILE.voice
+    const shares = normalizeLensShares(storedProfile.shares, weights, voice)
+    const normalizedWeights =
+      shares.weightMode === 'benchmarks' && lensIsValid(shares)
+        ? sharesToWeights(shares)
+        : weights
+    return {
+      ...DEFAULT_PROFILE,
+      ...storedProfile,
+      weights: normalizedWeights,
+      voice,
+      shares,
+    }
+  }, [storedProfile])
+
+  const scoreSet = useMemo(() => computeScores(MODELS, profile), [profile])
+
+  const openStudio = (startIn: StudioStart = 'auto') => {
+    setStudioStartIn(startIn)
+    setStudioOpen(true)
+  }
+
+  const updateCompare = (slugs: string[]) => {
+    const clean = Array.from(new Set(slugs))
+      .filter((slug) => MODEL_BY_SLUG[slug] != null)
+      .slice(0, 4)
+    setCompare(clean)
+    if (route.name === 'compare') {
+      navigate({ name: 'compare', slugs: clean })
+    }
+  }
+
+  const toggleCompare = (slug: string) => {
+    if (!MODEL_BY_SLUG[slug]) return
+    if (compare.includes(slug)) {
+      updateCompare(compare.filter((candidate) => candidate !== slug))
+    } else if (compare.length < 4) {
+      updateCompare([...compare, slug])
+    }
+  }
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#17180f' : '#f3f0e7')
+  }, [theme])
+
+  useEffect(() => {
+    if (route.name === 'compare' && route.slugs.length) {
+      const valid = route.slugs
+        .filter((slug) => MODEL_BY_SLUG[slug] != null)
+        .slice(0, 4)
+      if (isCompareList(valid)) updateCompare(valid)
+    }
+    // Only react to a new comparison URL, not to every local state change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route.name, route.name === 'compare' ? route.slugs.join(',') : ''])
+
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      leaderboard: 'Signal - a leaderboard that shows its work',
+      lens: 'Lens & benchmarks - Signal',
+      compare: 'Compare models - Signal',
+      harnesses: 'Coding harnesses & subscriptions — Signal',
+      method: 'Method & limitations — Signal',
+      data: 'Data & sources — Signal',
+    }
+    const title =
+      route.name === 'model'
+        ? `${scoreSet.bySlug[route.slug]?.model.name ?? 'Model'} — Signal`
+        : titles[route.name]
+    document.title = title
+  }, [route, scoreSet])
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === '/' && !studioOpen) {
+        const target = event.target as HTMLElement | null
+        const tag = target?.tagName?.toLowerCase()
+        if (tag === 'input' || tag === 'textarea' || target?.isContentEditable) return
+        window.setTimeout(() => {
+          const search = document.querySelector<HTMLInputElement>(
+            '#main .filter-search input[type="search"]',
+          )
+          search?.focus()
+        }, 10)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [studioOpen])
+
+  const page =
+    route.name === 'model' ? (
+      <ModelPage
+        slug={route.slug}
+        scoreSet={scoreSet}
+        profile={profile}
+        compare={compare}
+        onToggleCompare={toggleCompare}
+        onOpenStudio={() => openStudio()}
+      />
+    ) : route.name === 'lens' ? (
+      <Lens
+        key={route.mode ?? 'lens'}
+        profile={profile}
+        onChange={setStoredProfile}
+        onOpenStudio={openStudio}
+        initialMode={route.mode}
+      />
+    ) : route.name === 'compare' ? (
+      <Compare
+        scoreSet={scoreSet}
+        profile={profile}
+        compare={compare}
+        onCompareChange={updateCompare}
+        onOpenStudio={() => openStudio()}
+      />
+    ) : route.name === 'harnesses' ? (
+      <Harnesses />
+    ) : route.name === 'method' ? (
+      <Method
+        scoreSet={scoreSet}
+        profile={profile}
+        section={route.section}
+        onOpenStudio={() => openStudio()}
+      />
+    ) : route.name === 'data' ? (
+      <Data
+        scoreSet={scoreSet}
+        profile={profile}
+        onOpenStudio={() => openStudio()}
+      />
+    ) : (
+      <Leaderboard
+        scoreSet={scoreSet}
+        profile={profile}
+        onProfileChange={setStoredProfile}
+        compare={compare}
+        onToggleCompare={toggleCompare}
+        onOpenStudio={openStudio}
+        onOpenAssistant={() => openStudio('guided')}
+      />
+    )
+
+  return (
+    <div className={`app app--${route.name}`}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header
+        route={route}
+        compareCount={compare.length}
+        profile={profile}
+        theme={theme}
+        onOpenProfile={() => openStudio()}
+        onToggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+      />
+      <main id="main" className="site-main">
+        {page}
+      </main>
+      <Footer />
+      {route.name !== 'compare' && compare.length > 0 && (
+        <CompareDock slugs={compare} onClear={() => updateCompare([])} />
+      )}
+      <ProfileStudio
+        open={studioOpen}
+        startIn={studioStartIn}
+        profile={profile}
+        onChange={setStoredProfile}
+        onClose={() => setStudioOpen(false)}
+      />
+      {studioOpen && <span className="sr-only" aria-live="polite">Profile studio open</span>}
+      <span className="sr-only" aria-live="polite">
+        {compare.length ? `${compare.length} models selected for comparison` : ''}
+      </span>
+    </div>
+  )
+}
+
+export default App

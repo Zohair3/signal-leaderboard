@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal — a leaderboard that shows its work</title>
+    <meta
+      name="description"
+      content="Signal is an independent, tunable AI model leaderboard that fuses Artificial Analysis benchmarks with LMArena human preference. Every score shows its formula, sources and gaps."
+    />
+    <meta name="theme-color" content="#f3f0e7" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="Signal — a leaderboard that shows its work" />
+    <meta
+      property="og:description"
+      content="A transparent, customizable AI model leaderboard. Cohort percentiles, human preference, provider spread, honest time and cost — with every assumption exposed."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('signal:theme:v1');
+          var theme = stored ? JSON.parse(stored) : 'light';
+          if (theme !== 'dark' && theme !== 'light') theme = 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#17180f' : '#f3f0e7');
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

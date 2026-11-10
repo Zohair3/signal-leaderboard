@@ -1,0 +1,96 @@
+{
+  "builtAt": "2026-11-10T12:00:00.000Z",
+  "modelCount": 32,
+  "withArena": 22,
+  "withProviders": 4,
+  "openWeights": 14,
+  "sources": [
+    {
+      "name": "Artificial Analysis Intelligence Index v5.0",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "snapshot": "2026-11-03",
+      "license": "Artificial Analysis data terms"
+    },
+    {
+      "name": "Artificial Analysis expanded benchmark suite",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "snapshot": "2026-11-03",
+      "license": "Artificial Analysis data terms"
+    },
+    {
+      "name": "GDPx (SemiAnalysis)",
+      "url": "https://gdpx.semianalysis.com/",
+      "snapshot": "2026-11-03",
+      "license": "SemiAnalysis GDPx terms"
+    },
+    {
+      "name": "Artificial Analysis Cyber Index v1",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "snapshot": "2026-11-03",
+      "license": "Artificial Analysis data terms"
+    },
+    {
+      "name": "Artificial Analysis provider benchmarks",
+      "url": "https://artificialanalysis.ai/leaderboards/providers",
+      "snapshot": "2026-11-03",
+      "license": "Artificial Analysis data terms"
+    },
+    {
+      "name": "Terminal-Bench Science",
+      "url": "https://www.tbench.ai/",
+      "snapshot": "2026-10-31",
+      "license": "Terminal-Bench public benchmark terms"
+    },
+    {
+      "name": "OpenAI HealthBench Professional",
+      "url": "https://openai.com/index/healthbench/",
+      "snapshot": "2026-10-31",
+      "license": "OpenAI HealthBench terms"
+    },
+    {
+      "name": "Arena text leaderboard (style-controlled)",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "snapshot": "2026-10-28",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Anthropic Claude Fable 5.2 and Mythos 5.2",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "snapshot": "2026-11-09",
+      "license": "Anthropic terms"
+    },
+    {
+      "name": "Meta Muse Ember",
+      "url": "https://research.meta.ai/blog/muse-ember",
+      "snapshot": "2026-11-09",
+      "license": "Meta terms"
+    },
+    {
+      "name": "Thinking Machines Inkling 2 Small",
+      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "snapshot": "2026-11-05",
+      "license": "Thinking Machines terms"
+    },
+    {
+      "name": "Moonshot Kimi K3.1 Pro weights",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "snapshot": "2026-11-05",
+      "license": "Moonshot open-weights licence"
+    },
+    {
+      "name": "DesignArena (Intelligence.ai)",
+      "url": "https://www.designarena.ai/leaderboard",
+      "snapshot": "2026-11-10",
+      "license": "DesignArena terms"
+    }
+  ],
+  "coverage": {
+    "arena": 22,
+    "design": 27,
+    "cyber": 14,
+    "spatial": 25,
+    "providers": 4,
+    "cost": 30,
+    "context": 32
+  }
+}
