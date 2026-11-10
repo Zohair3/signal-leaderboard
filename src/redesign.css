@@ -99,8 +99,16 @@
 .quick-card--accent .quick-card__value { color: var(--signal); }
 .quick-card--accent .quick-card__detail { color: var(--night-muted); }
 
-/* Rail → ink spec card via scoped variable inversion */
+/* Rail — paper column preserved; the ink lives only in the sticky spec card */
 .profile-rail {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--paper-sunk) 55%, transparent),
+    transparent 340px
+  );
+  border-left: 1px solid color-mix(in srgb, var(--line-strong) 65%, transparent);
+}
+.profile-rail__sticky {
   --paper: var(--night-2);
   --paper-raised: var(--night-2);
   --paper-sunk: var(--night);
@@ -118,24 +126,24 @@
   padding: 12px;
   color: var(--night-ink);
 }
-.profile-rail .rail-benchmark-cta {
+.profile-rail__sticky .rail-benchmark-cta {
   background: rgba(242, 243, 239, 0.05);
   border: 1px solid rgba(242, 243, 239, 0.18);
   border-radius: var(--radius-sm);
   color: var(--night-ink);
 }
-.profile-rail .rail-benchmark-cta small { color: var(--night-muted); }
-.profile-rail .rail-benchmark-cta__icon { color: var(--signal); }
-.profile-rail select,
-.profile-rail input[type="text"],
-.profile-rail input[type="number"] {
+.profile-rail__sticky .rail-benchmark-cta small { color: var(--night-muted); }
+.profile-rail__sticky .rail-benchmark-cta__icon { color: var(--signal); }
+.profile-rail__sticky select,
+.profile-rail__sticky input[type="text"],
+.profile-rail__sticky input[type="number"] {
   background: var(--night-2);
   color: var(--night-ink);
   border-color: rgba(242, 243, 239, 0.22);
 }
-.profile-rail .profile-controls__intro,
-.profile-rail .field__description { color: var(--night-muted); }
-.profile-rail .eyebrow { color: var(--signal); }
+.profile-rail__sticky .profile-controls__intro,
+.profile-rail__sticky .field__description { color: var(--night-muted); }
+.profile-rail__sticky .eyebrow { color: var(--signal); }
 
 /* Filters → control deck */
 .board-filters {
@@ -447,8 +455,163 @@
 }
 
 /* =========================================================
-   7. Interaction & motion — quiet, compositor-only
+   5. Chart section — the instrument console
+   Measure, axes, scale and data unchanged; framing is new.
    ========================================================= */
+.chart-section {
+  padding-top: clamp(34px, 4vw, 54px);
+  padding-bottom: clamp(36px, 4vw, 56px);
+  border-top: 1px solid var(--line-strong);
+}
+.chart-section__head {
+  align-items: flex-end;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 16px;
+  margin-bottom: 0;
+}
+.chart-section__head h2 {
+  font-size: clamp(28px, 2.9vw, 44px);
+  font-weight: 730;
+  letter-spacing: -0.03em;
+}
+.chart-section__head p { font-size: 12px; max-width: 52ch; margin-top: 6px; }
+
+/* Tabs — segmented instrument control */
+.chart-tabs {
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--paper-raised);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.chart-tab {
+  border-radius: 0;
+  border-right: 1px solid var(--line);
+  padding: 9px 14px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: transparent;
+  white-space: nowrap;
+}
+.chart-tab:last-child { border-right: 0; }
+.chart-tab:hover { background: var(--ink-a08); color: var(--ink); }
+.chart-tab.is-active { background: var(--ink); color: var(--paper); }
+.chart-tab.is-active svg { color: var(--signal); }
+:root[data-theme="dark"] .chart-tab.is-active { background: var(--signal); color: #131820; }
+:root[data-theme="dark"] .chart-tab.is-active svg { color: #131820; }
+
+/* Console — one bordered module: readout left, annotator right */
+.chart-layout {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 0;
+  align-items: stretch;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+  margin-top: 16px;
+}
+.chart-panel {
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 100%,
+    var(--paper-raised);
+  display: flex;
+  flex-direction: column;
+}
+.chart-panel__head {
+  border-bottom: 1px solid var(--line-strong);
+  padding: 12px 18px 11px;
+  margin: 0;
+  align-items: center;
+  background: color-mix(in srgb, var(--paper-raised) 88%, transparent);
+}
+.chart-panel__head .eyebrow { color: var(--ink-3); }
+.chart-panel__head h3 {
+  font-size: 18px;
+  font-weight: 730;
+  letter-spacing: -0.022em;
+  margin-top: 2px;
+}
+.chart-panel__n {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  padding: 5px 9px;
+  background: var(--paper);
+  white-space: nowrap;
+}
+.chart-panel > :not(.chart-panel__head) { padding-left: 6px; padding-right: 6px; }
+
+/* Annotator — ink field manual, always dark in both themes */
+.chart-guide {
+  border-left: 1px solid rgba(242, 243, 239, 0.16);
+  background: var(--night);
+  color: var(--night-ink);
+  padding: 16px 16px 18px;
+  --ink: var(--night-ink);
+  --ink-2: #ccd2db;
+  --ink-3: #9aa3b0;
+  --line: rgba(242, 243, 239, 0.14);
+  --line-strong: rgba(242, 243, 239, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chart-guide .eyebrow { color: var(--signal); }
+.chart-guide__copy { color: #ccd2db; font-size: 12px; line-height: 1.55; }
+.chart-guide__notes li { color: #a9b0ba; }
+.chart-guide__notes li::before { color: var(--signal); }
+.chart-guide__small-label { color: var(--signal); font-family: var(--font-mono); letter-spacing: 0.1em; font-size: 9px; text-transform: uppercase; }
+.chart-guide__list a { color: var(--night-ink); border-bottom: 1px solid rgba(242, 243, 239, 0.18); }
+.chart-guide__list a:hover { border-bottom-color: var(--signal); color: #ffffff; }
+.chart-guide__list b { color: var(--signal); font-family: var(--font-mono); }
+.chart-guide__link { color: var(--signal); border: 1px solid rgba(242, 243, 239, 0.22); border-radius: var(--radius-xs); padding: 8px 10px; text-align: center; justify-content: center; margin-top: auto; }
+.chart-guide__link:hover { background: var(--signal); color: #131820; border-color: var(--signal); }
+.chart-guide__link svg { transition: transform 140ms ease; }
+.chart-guide__link:hover svg { transform: translate(2px, -2px); }
+.provider-highlight {
+  border: 1px solid rgba(242, 243, 239, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  background: rgba(242, 243, 239, 0.04);
+}
+.provider-highlight strong { color: var(--signal); font-family: var(--font-mono); }
+
+/* Mobile — horizontal instrument strip; console stacks */
+@media (max-width: 1024px) {
+  .chart-section__head { flex-direction: column; align-items: stretch; gap: 14px; }
+  .chart-tabs { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .chart-tab { scroll-snap-align: start; padding: 9px 12px; }
+  .chart-layout { grid-template-columns: 1fr; }
+  .chart-guide { border-left: 0; border-top: 1px solid rgba(242, 243, 239, 0.16); }
+}
+@media (max-width: 640px) {
+  .chart-section__head h2 { font-size: clamp(24px, 6.4vw, 34px); }
+}
+
+/* Motion — quiet */
+.chart-tab { transition: background 140ms ease, color 140ms ease; }
+.chart-guide__list a,
+.chart-guide__link,
+.chart-panel__n { transition: background 140ms ease, color 140ms ease, border-color 140ms ease; }
+
+/* Interaction & motion — quiet, compositor-only */
 .source-card,
 .quick-card,
 .lens-mode-card,
