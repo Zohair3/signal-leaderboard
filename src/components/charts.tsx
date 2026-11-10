@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
-import { ArrowUpRight, Box, Scan, Waves } from 'lucide-react'
+import { ArrowUpRight, Box, Scan, Sigma, Waves } from 'lucide-react'
 import {
   DIMENSIONS,
   DIMENSION_BY_ID,
@@ -807,7 +807,7 @@ export function VolumeChart({
   const columns = showAll ? 5 : 3
   const rows = Math.ceil(shown.length / columns)
   const width = 1000
-  const height = 116 + rows * 220
+  const height = 96 + rows * 176
   const cellWidth = 860 / columns
   const startX = 70 + cellWidth / 2
 
@@ -822,7 +822,7 @@ export function VolumeChart({
     const column = index % columns
     const row = Math.floor(index / columns)
     const baseX = startX + column * cellWidth
-    const baseY = 290 + row * 220
+    const baseY = 238 + row * 176
     return { ...entry, baseX, baseY, index }
   })
 
@@ -872,7 +872,7 @@ export function VolumeChart({
     <div className="volume-chart">
       <div className="volume-weight-controls">
         <div className="volume-weight-controls__head">
-          <span className="eyebrow">Volume weights</span>
+          <span className="eyebrow">Volume dials</span>
           <button type="button" className="text-button" onClick={resetWeights}>
             Reset
           </button>
@@ -921,13 +921,17 @@ export function VolumeChart({
       <div className="volume-chart__head">
         <div className="volume-chart__legend">
           <span>
-            <Box size={13} /> Height = Capability ({formatPct(axisInfo[0].weight * 100, 0)})
+            <Box size={13} /> Height = Capability ({formatPct(axisInfo[0].weight * 100, 0)} dial)
           </span>
           <span>
-            <Scan size={13} /> Width = Cost ({formatPct(axisInfo[1].weight * 100, 0)})
+            <Scan size={13} /> Width = Cost ({formatPct(axisInfo[1].weight * 100, 0)} dial)
           </span>
           <span>
-            <Waves size={13} /> Depth = Time ({formatPct(axisInfo[2].weight * 100, 0)})
+            <Waves size={13} /> Depth = Time ({formatPct(axisInfo[2].weight * 100, 0)} dial)
+          </span>
+          <span className="volume-legend__volume">
+            <Sigma size={13} /> Volume = capability^{axisInfo[0].weight.toFixed(2)} × cost^
+            {axisInfo[1].weight.toFixed(2)} × time^{axisInfo[2].weight.toFixed(2)} · leader = 100
           </span>
         </div>
         <button
@@ -939,7 +943,7 @@ export function VolumeChart({
         </button>
       </div>
       <div className="chart-scroll">
-        <div className="chart-stage volume-chart__stage" style={{ minWidth: 760 }}>
+        <div className="chart-stage volume-chart__stage" style={{ minWidth: 640 }}>
           <svg
             viewBox={`0 0 ${width} ${height}`}
             role="img"
@@ -947,6 +951,12 @@ export function VolumeChart({
             className="chart-svg"
           >
             <defs>
+              <pattern id="cal-grid" width="80" height="44" patternUnits="userSpaceOnUse">
+                <path d="M80 0H0V44" fill="none" stroke="var(--grid)" strokeWidth="1" />
+              </pattern>
+              <pattern id="cal-grid-major" width="400" height="176" patternUnits="userSpaceOnUse">
+                <path d="M400 0H0V176" fill="none" stroke="var(--line-strong)" strokeWidth="1" opacity="0.55" />
+              </pattern>
               <filter id="cube-shadow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur" />
                 <feOffset in="blur" dx="4" dy="7" result="offset" />
@@ -1001,13 +1011,15 @@ export function VolumeChart({
               encodes Time. The volume index is the weighted geometric mean of those three scores,
               normalised to the best model in the view.
             </desc>
-            <text x={70} y={32} className="chart-axis chart-axis--label">
-              YOUR LENS VOLUME / {showAll ? 'ALL ELIGIBLE' : 'TOP 12 BY VOLUME'}
+            <text x={70} y={30} className="chart-axis chart-axis--label">
+              CAL / VOLUME FIELD · {showAll ? 'ALL ELIGIBLE' : 'TOP 12 BY VOLUME'} · GRID 44px
             </text>
-            <text x={930} y={32} className="chart-axis" textAnchor="end">
-              larger volume = weighted capability × cost × time
+            <text x={930} y={30} className="chart-axis" textAnchor="end">
+              block volume = weighted geomean · best in view = 100
             </text>
-            <line x1={70} x2={930} y1={51} y2={51} stroke={LINE} />
+            <line x1={70} x2={930} y1={46} y2={46} stroke={LINE} />
+            <rect x={40} y={56} width={920} height={height - 62} fill="url(#cal-grid)" />
+            <rect x={40} y={56} width={920} height={height - 62} fill="url(#cal-grid-major)" />
 
             {positioned
               .slice()
@@ -1019,12 +1031,12 @@ export function VolumeChart({
                 const isActive = active === entry.result.model.slug
                 const compactCube = showAll
                 const w = compactCube
-                  ? 34 + entry.factors[1] * 58
-                  : 52 + entry.factors[1] * 92
+                  ? 30 + entry.factors[1] * 48
+                  : 42 + entry.factors[1] * 66
                 const d = compactCube
-                  ? 22 + entry.factors[2] * 42
-                  : 32 + entry.factors[2] * 64
-                const h = compactCube ? 30 + entry.factors[0] * 82 : 40 + entry.factors[0] * 112
+                  ? 18 + entry.factors[2] * 32
+                  : 26 + entry.factors[2] * 46
+                const h = compactCube ? 26 + entry.factors[0] * 62 : 34 + entry.factors[0] * 84
                 const dx = w * 0.5
                 const dy = w * 0.28
                 const ex = d * 0.5

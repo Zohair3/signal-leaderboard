@@ -611,6 +611,119 @@
 .chart-guide__link,
 .chart-panel__n { transition: background 140ms ease, color 140ms ease, border-color 140ms ease; }
 
+/* =========================================================
+   8. Chart visuals — Calibration Desk instrument legibility
+   ========================================================= */
+.chart-axis { font-size: 10px; fill: var(--ink-2); letter-spacing: 0.05em; }
+.chart-axis--label { font-size: 10px; fill: var(--ink); letter-spacing: 0.12em; font-weight: 600; }
+.volume-label { font-size: 10px; }
+.volume-label--meta { font-size: 8px; fill: var(--ink-2); }
+.volume-rank {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-2);
+}
+
+/* Volume dials — square instrument thumbs, ink track, signal charge */
+.range-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(
+    to right,
+    var(--ink) 0%,
+    var(--ink) var(--range-fill),
+    var(--line-strong) var(--range-fill),
+    var(--line-strong) 100%
+  );
+}
+.range-input::-moz-range-track { background: var(--line-strong); border-radius: var(--radius-xs); }
+.range-input::-moz-range-progress { background: var(--ink); border-radius: var(--radius-xs); }
+.range-input::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  margin-top: -4.5px;
+  border-radius: var(--radius-xs);
+  border: 2px solid var(--signal);
+  background: var(--ink);
+  box-shadow: none;
+}
+.range-input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-xs);
+  border: 2px solid var(--signal);
+  background: var(--ink);
+}
+.volume-weight-controls__head .eyebrow { color: var(--ink); }
+.volume-weight > span b { font-family: var(--font-mono); }
+
+/* Volume legend — mono instrument key with a full-width formula row */
+.volume-chart__legend {
+  row-gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  padding: 8px 10px;
+  background: var(--paper);
+}
+.volume-legend__volume {
+  flex-basis: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  font-family: var(--font-mono) !important;
+  font-size: 9px !important;
+  letter-spacing: 0.02em;
+  color: var(--ink-2) !important;
+}
+
+/* Volume scale strip — mono ticks on ruled paper */
+.volume-scale {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.volume-scale__item + .volume-scale__item { border-left: 1px solid var(--line); padding-left: 14px; }
+.volume-weight > span { font-size: 8.5px; color: var(--ink-2); letter-spacing: 0.05em; }
+.volume-weight b { font-size: 9px; font-family: var(--font-mono); }
+.volume-weight-note { font-size: 8px; color: var(--ink-3); }
+.volume-scale__label { font-size: 8px; color: var(--ink-2); }
+.volume-scale__ticks { font-size: 7px !important; font-family: var(--font-mono); }
+.volume-weight-controls { border-radius: var(--radius-xs); }
+
+/* Ternary — same instrument legibility */
+.ternary-weight > span { font-size: 8.5px; color: var(--ink-2); letter-spacing: 0.05em; }
+.ternary-weight b { font-size: 9px; font-family: var(--font-mono); }
+.ternary-weight-note { font-size: 8px; color: var(--ink-3); }
+.ternary-weight-controls { border: 1px solid var(--line); border-radius: var(--radius-xs); background: var(--paper-raised); }
+.ternary-legend {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  padding: 8px 10px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink-2);
+}
+.ternary-legend span { font-size: 9px; }
+.ternary-label { font-size: 9px; fill: var(--ink); }
+
+/* Stability — labels at instrument size */
+.stability-label { font-size: 9.5px; }
+.stability-index { font-size: 9px; font-family: var(--font-mono); }
+.stability-row:hover { background: var(--ink-a04); }
+
+/* Compact mobile: dials stack, legend scrolls, chart swipes less */
+@media (max-width: 900px) {
+  .volume-weight-grid { grid-template-columns: 1fr !important; }
+  .volume-scale { grid-template-columns: 1fr !important; row-gap: 8px; }
+  .volume-scale__item + .volume-scale__item { border-left: 0; padding-left: 0; }
+  .volume-chart__legend { font-size: 9px; }
+}
+@media (max-width: 640px) {
+  .volume-chart__head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .chart-footer { flex-direction: column; gap: 6px; }
+}
+
 /* Interaction & motion — quiet, compositor-only */
 .source-card,
 .quick-card,
