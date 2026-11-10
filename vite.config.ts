@@ -4,6 +4,10 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  preview: {
+    // Allow the public quick-tunnel hostname when previewing the built app.
+    allowedHosts: ['.trycloudflare.com'],
+  },
   build: {
     // The app is a single local prototype; keep the warning focused on real regressions.
     chunkSizeWarningLimit: 550,
