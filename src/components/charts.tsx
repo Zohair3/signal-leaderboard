@@ -105,17 +105,6 @@ function modelChartLabel(model: ScoredModel['model']): string {
   return `${words[0]} ${words[1]}`
 }
 
-function shade(hex: string, percent: number): string {
-  const clean = hex.replace('#', '')
-  if (!/^[0-9a-f]{6}$/i.test(clean)) return hex
-  const num = parseInt(clean, 16)
-  const amt = Math.round(2.55 * percent)
-  const r = Math.max(0, Math.min(255, (num >> 16) + amt))
-  const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00ff) + amt))
-  const b = Math.max(0, Math.min(255, (num & 0x0000ff) + amt))
-  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`
-}
-
 /* ------------------------------------------------------------------ */
 /* Capability / cost map                                              */
 /* ------------------------------------------------------------------ */
@@ -872,7 +861,7 @@ export function VolumeChart({
     <div className="volume-chart">
       <div className="volume-weight-controls">
         <div className="volume-weight-controls__head">
-          <span className="eyebrow">Volume dials</span>
+          <span className="eyebrow">Field weights</span>
           <button type="button" className="text-button" onClick={resetWeights}>
             Reset
           </button>
@@ -921,13 +910,13 @@ export function VolumeChart({
       <div className="volume-chart__head">
         <div className="volume-chart__legend">
           <span>
-            <Box size={13} /> Height = Capability ({formatPct(axisInfo[0].weight * 100, 0)} dial)
+            <Box size={13} /> Height · Capability {formatPct(axisInfo[0].weight * 100, 0)}
           </span>
           <span>
-            <Scan size={13} /> Width = Cost ({formatPct(axisInfo[1].weight * 100, 0)} dial)
+            <Scan size={13} /> Width · Cost {formatPct(axisInfo[1].weight * 100, 0)}
           </span>
           <span>
-            <Waves size={13} /> Depth = Time ({formatPct(axisInfo[2].weight * 100, 0)} dial)
+            <Waves size={13} /> Depth · Time {formatPct(axisInfo[2].weight * 100, 0)}
           </span>
           <span className="volume-legend__volume">
             <Sigma size={13} /> Volume = capability^{axisInfo[0].weight.toFixed(2)} × cost^
@@ -957,53 +946,6 @@ export function VolumeChart({
               <pattern id="cal-grid-major" width="400" height="176" patternUnits="userSpaceOnUse">
                 <path d="M400 0H0V176" fill="none" stroke="var(--line-strong)" strokeWidth="1" opacity="0.55" />
               </pattern>
-              <filter id="cube-shadow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur" />
-                <feOffset in="blur" dx="4" dy="7" result="offset" />
-                <feComponentTransfer in="offset" result="shadow">
-                  <feFuncA type="linear" slope="0.28" />
-                </feComponentTransfer>
-                <feMerge>
-                  <feMergeNode in="shadow" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-              <pattern
-                id="cube-texture"
-                width="7"
-                height="7"
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(35)"
-              >
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2="7"
-                  stroke="rgba(255,255,255,0.2)"
-                  strokeWidth="1"
-                />
-              </pattern>
-              {positioned.map((entry) => {
-                const slug = entry.result.model.slug
-                const color = entry.result.model.creator.color
-                return (
-                  <g key={`gradients-${slug}`}>
-                    <linearGradient id={`cube-top-${slug}`} x1="0" y1="0" x2="0.9" y2="1">
-                      <stop offset="0%" stopColor={shade(color, 58)} />
-                      <stop offset="100%" stopColor={shade(color, 22)} />
-                    </linearGradient>
-                    <linearGradient id={`cube-front-${slug}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={shade(color, 10)} />
-                      <stop offset="100%" stopColor={shade(color, -34)} />
-                    </linearGradient>
-                    <linearGradient id={`cube-side-${slug}`} x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor={shade(color, -16)} />
-                      <stop offset="100%" stopColor={shade(color, -52)} />
-                    </linearGradient>
-                  </g>
-                )
-              })}
             </defs>
             <title>Your lens volume field</title>
             <desc>
@@ -1012,7 +954,7 @@ export function VolumeChart({
               normalised to the best model in the view.
             </desc>
             <text x={70} y={30} className="chart-axis chart-axis--label">
-              CAL / VOLUME FIELD · {showAll ? 'ALL ELIGIBLE' : 'TOP 12 BY VOLUME'} · GRID 44px
+              VOLUME FIELD · {showAll ? 'ALL ELIGIBLE' : 'TOP 12 BY VOLUME'}
             </text>
             <text x={930} y={30} className="chart-axis" textAnchor="end">
               block volume = weighted geomean · best in view = 100
@@ -1043,7 +985,6 @@ export function VolumeChart({
                 const ey = d * 0.28
                 const cx = entry.baseX
                 const cy = entry.baseY
-                const slug = entry.result.model.slug
                 const front = { x: cx, y: cy }
                 const right = { x: cx + dx, y: cy - dy }
                 const back = { x: cx + dx - ex, y: cy - dy - ey }
@@ -1078,42 +1019,28 @@ export function VolumeChart({
                   >
                     <ellipse
                       cx={cx - ex / 2}
-                      cy={cy + 7}
-                      rx={w * 0.58}
-                      ry={d * 0.44}
-                      fill="rgba(23,24,19,0.2)"
-                      filter="url(#cube-shadow)"
+                      cy={cy + 5}
+                      rx={w * 0.46}
+                      ry={d * 0.3}
+                      fill="var(--chart-shadow)"
                     />
                     <polygon
                       points={`${front.x},${front.y} ${left.x},${left.y} ${topLeft.x},${topLeft.y} ${topFront.x},${topFront.y}`}
-                      fill={`url(#cube-side-${slug})`}
-                      stroke={isTop ? ACID : 'rgba(20,20,16,0.35)'}
-                      strokeWidth={isTop ? 1.2 : 0.6}
+                      fill="var(--chart-cube-side)"
+                      stroke={isTop ? ACID : 'var(--chart-cube-stroke)'}
+                      strokeWidth={isTop ? 1.2 : 0.7}
                     />
                     <polygon
                       points={`${front.x},${front.y} ${right.x},${right.y} ${topRight.x},${topRight.y} ${topFront.x},${topFront.y}`}
-                      fill={`url(#cube-front-${slug})`}
-                      stroke={isTop ? ACID : 'rgba(20,20,16,0.35)'}
-                      strokeWidth={isTop ? 1.2 : 0.6}
+                      fill="var(--chart-cube-front)"
+                      stroke={isTop ? ACID : 'var(--chart-cube-stroke)'}
+                      strokeWidth={isTop ? 1.2 : 0.7}
                     />
                     <polygon
                       points={`${topFront.x},${topFront.y} ${topRight.x},${topRight.y} ${topBack.x},${topBack.y} ${topLeft.x},${topLeft.y}`}
-                      fill={`url(#cube-top-${slug})`}
-                      stroke={isTop ? ACID : 'rgba(20,20,16,0.35)'}
-                      strokeWidth={isTop ? 1.5 : 0.7}
-                    />
-                    <polygon
-                      points={`${front.x},${front.y} ${right.x},${right.y} ${topRight.x},${topRight.y} ${topFront.x},${topFront.y}`}
-                      fill="url(#cube-texture)"
-                      opacity={0.5}
-                      pointerEvents="none"
-                    />
-                    <polyline
-                      points={`${topLeft.x},${topLeft.y} ${topFront.x},${topFront.y} ${topRight.x},${topRight.y}`}
-                      fill="none"
-                      stroke="rgba(255,255,255,0.5)"
-                      strokeWidth={1.1}
-                      pointerEvents="none"
+                      fill="var(--chart-cube-top)"
+                      stroke={isTop ? ACID : 'var(--chart-cube-stroke)'}
+                      strokeWidth={isTop ? 1.4 : 0.8}
                     />
                     {isActive && (
                       <polygon
@@ -1164,7 +1091,7 @@ export function VolumeChart({
       <div className="chart-footer">
         <span className="chart-note">
           n={eligible.length} with capability, cost and time · measures under each block ={' '}
-          {axisLabels.join(' / ')} · scale 0–100 · lit from top-left · missing inputs excluded.
+          {axisLabels.join(' / ')} · scale 0–100 · missing inputs excluded.
         </span>
         <span className="chart-formula">
           V = Capability^{formatPct(axisInfo[0].weight * 100, 0)} × Cost^
