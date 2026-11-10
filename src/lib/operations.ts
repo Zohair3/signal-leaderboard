@@ -321,6 +321,7 @@ export interface Availability {
   endpoints: number | null
   firstParty: boolean | null
   openWeights: boolean
+  publiclyAvailable: boolean
   selfHostable: boolean
   providers: string[]
   maxProviderContext: number | null
@@ -355,7 +356,9 @@ export function modelAvailability(model: Model): Availability {
     ? 'Open weights'
     : endpoints != null
       ? `${endpoints} endpoint${endpoints === 1 ? '' : 's'}`
-      : 'Hosted API'
+      : model.publiclyAvailable
+        ? 'Public API'
+        : 'Hosted API'
 
   const detail = model.isOpenWeights
     ? endpoints != null
@@ -363,12 +366,15 @@ export function modelAvailability(model: Model): Availability {
       : 'self-host possible · endpoints unmeasured'
     : endpoints != null
       ? `${firstParty ? 'first-party endpoint measured' : 'no first-party endpoint measured'}`
-      : 'provider table not in snapshot'
+      : model.publiclyAvailable
+        ? 'publicly available · provider table not in snapshot'
+        : 'provider table not in snapshot'
 
   return {
     endpoints,
     firstParty,
     openWeights: model.isOpenWeights,
+    publiclyAvailable: model.publiclyAvailable === true,
     selfHostable: model.isOpenWeights,
     providers: Array.from(new Set(providers.map((provider) => provider.provider))),
     maxProviderContext,

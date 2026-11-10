@@ -210,7 +210,7 @@ function App() {
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0d0f12' : '#f4f4f2')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#141026' : '#f7f3ff')
   }, [theme])
 
   useEffect(() => {

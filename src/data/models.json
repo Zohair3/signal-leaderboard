@@ -12,6 +12,7 @@
     },
     "releaseDate": "2026-10-28",
     "isOpenWeights": false,
+    "publiclyAvailable": true,
     "license": "Proprietary",
     "parameters": null,
     "contextWindow": 1000000,

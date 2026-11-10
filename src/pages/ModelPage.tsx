@@ -1182,6 +1182,7 @@ export function ModelPage({
                 <StatusChip>Proprietary</StatusChip>
               )}
               {model.isReasoning && <StatusChip tone="violet">Reasoning</StatusChip>}
+              {model.publiclyAvailable && <StatusChip tone="teal">Publicly available</StatusChip>}
               {model.intelligenceEstimated && <StatusChip tone="amber">Estimated index</StatusChip>}
               <StatusChip tone="neutral">
                 <Calendar size={11} /> {formatDate(model.releaseDate)}

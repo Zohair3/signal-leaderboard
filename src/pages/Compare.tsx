@@ -49,7 +49,7 @@ import {
   StatusChip,
 } from '../components/ui'
 
-const COMPARE_COLORS = ['#23241f', '#58733b', '#b67a2f', '#327569']
+const COMPARE_COLORS = ['#7C3AED', '#0D9488', '#D97706', '#DB2777']
 
 const PRACTICAL_ROWS: Array<{
   id: string

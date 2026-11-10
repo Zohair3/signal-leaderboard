@@ -94,6 +94,12 @@ function axisMoney(value: number): string {
   return `$${Math.round(value)}`
 }
 
+function axisTime(value: number): string {
+  if (value < 60) return `${Math.round(value)}s`
+  if (value < 3600) return `${Math.round(value / 60)}m`
+  return `${(value / 3600).toFixed(1)}h`
+}
+
 function truncateText(value: string, max = 17): string {
   if (value.length <= max) return value
   return `${value.slice(0, max - 1)}…`
@@ -395,6 +401,303 @@ export function CapabilityCostMap({
         <span className="chart-note">
           n={points.length} with cost data
           {missingCost > 0 ? ` · ${missingCost} missing cost` : ''}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Capability / task-time map                                         */
+/* ------------------------------------------------------------------ */
+
+export function CapabilityTimeMap({
+  results,
+  compact = false,
+}: {
+  results: ScoredModel[]
+  compact?: boolean
+}) {
+  const [active, setActive] = useState<string | null>(null)
+  const width = 880
+  const height = compact ? 430 : 500
+  const margin = { top: 32, right: 28, bottom: 58, left: 64 }
+  const innerW = width - margin.left - margin.right
+  const innerH = height - margin.top - margin.bottom
+
+  type TimePoint = { result: ScoredModel; time: number; context: number; open: boolean }
+
+  const points = useMemo(() => {
+    const rows: TimePoint[] = []
+    for (const result of results) {
+      const clock = modelTaskClock(result.model)
+      if (!clock || clock.total <= 0) continue
+      rows.push({
+        result,
+        time: clock.total,
+        context: result.model.contextWindow ?? 0,
+        open: result.model.isOpenWeights,
+      })
+    }
+    return rows
+  }, [results])
+  const missingTime = results.length - points.length
+
+  const domains = useMemo(() => {
+    if (!points.length) {
+      return { xMin: 10, xMax: 3600, yMin: 0, yMax: 100 }
+    }
+    const times = points.map((point) => point.time).sort((a, b) => a - b)
+    const scores = points.map((point) => point.result.score)
+    const xMin = Math.max(10, times[0] * 0.75)
+    const xMax = Math.max(times[times.length - 1] * 1.35, xMin * 2)
+    const yMin = Math.max(0, Math.floor((Math.min(...scores) - 8) / 10) * 10)
+    const yMax = Math.min(100, Math.ceil((Math.max(...scores) + 6) / 10) * 10)
+    return { xMin, xMax, yMin, yMax }
+  }, [points])
+
+  const logMin = Math.log10(domains.xMin)
+  const logMax = Math.log10(domains.xMax)
+  const xFor = (time: number) =>
+    margin.left + ((Math.log10(time) - logMin) / (logMax - logMin)) * innerW
+  const yFor = (score: number) =>
+    margin.top + innerH - ((score - domains.yMin) / (domains.yMax - domains.yMin)) * innerH
+
+  const xTicks = [15, 30, 60, 120, 300, 600, 1200, 2400, 3600, 7200].filter(
+    (tick) => tick >= domains.xMin && tick <= domains.xMax,
+  )
+  const yTickValues: number[] = []
+  for (let tick = domains.yMin; tick <= domains.yMax; tick += 10) yTickValues.push(tick)
+
+  const frontier = useMemo(() => {
+    const sorted = [...points].sort((a, b) => a.time - b.time)
+    const result: typeof sorted = []
+    let best = -1
+    for (const point of sorted) {
+      if (point.result.score > best) {
+        best = point.result.score
+        result.push(point)
+      }
+    }
+    return result
+  }, [points])
+
+  const activePoint = points.find((point) => point.result.model.slug === active)
+  const activeChart = activePoint
+    ? {
+        slug: activePoint.result.model.slug,
+        cx: xFor(activePoint.time),
+        cy: yFor(activePoint.result.score),
+        content: (
+          <>
+            <span className="chart-tip__eyebrow">{activePoint.result.model.creator.name}</span>
+            <strong>{activePoint.result.model.name}</strong>
+            <div className="chart-tip__rows">
+              <span>Signal score</span>
+              <b>{formatScore(activePoint.result.score)}</b>
+              <span>Task time</span>
+              <b>{formatDuration(activePoint.time)}</b>
+              <span>Cost / task</span>
+              <b>{formatUsd(activePoint.result.model.cost.perTask ?? 0)}</b>
+              <span>Context</span>
+              <b>{formatContext(activePoint.result.model.contextWindow)}</b>
+            </div>
+            <span className="chart-tip__cta">
+              Open model <ArrowUpRight size={11} />
+            </span>
+          </>
+        ),
+      }
+    : null
+
+  const labelled = [...points]
+    .sort((a, b) => b.result.score - a.result.score)
+    .slice(0, 2)
+
+  if (!points.length) {
+    return (
+      <div className="chart-empty">
+        <p>No models with task-time data in this view.</p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="chart-block">
+      <div className="chart-stage">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-label="Scatter plot of Signal score against modelled task time. Higher and further left is better."
+          className="chart-svg"
+        >
+          <title>Capability versus task time</title>
+          <desc>
+            Each point is a model. The horizontal axis is logarithmic modelled task time. The
+            vertical axis is the Signal score under your current lens.
+          </desc>
+          {yTickValues.map((tick) => (
+            <g key={`y-${tick}`}>
+              <line
+                x1={margin.left}
+                x2={width - margin.right}
+                y1={yFor(tick)}
+                y2={yFor(tick)}
+                stroke={GRID}
+                strokeWidth={0.8}
+              />
+              <text x={margin.left - 12} y={yFor(tick) + 3} textAnchor="end" className="chart-axis">
+                {tick}
+              </text>
+            </g>
+          ))}
+          {xTicks.map((tick) => (
+            <g key={`x-${tick}`}>
+              <line
+                x1={xFor(tick)}
+                x2={xFor(tick)}
+                y1={margin.top}
+                y2={margin.top + innerH}
+                stroke={GRID}
+                strokeWidth={0.8}
+              />
+              <text
+                x={xFor(tick)}
+                y={margin.top + innerH + 20}
+                textAnchor="middle"
+                className="chart-axis"
+              >
+                {axisTime(tick)}
+              </text>
+            </g>
+          ))}
+
+          <text
+            x={margin.left}
+            y={margin.top - 13}
+            className="chart-axis chart-axis--label"
+            textAnchor="start"
+          >
+            SIGNAL SCORE ↑
+          </text>
+          <text
+            x={width - margin.right}
+            y={margin.top + innerH + 44}
+            className="chart-axis chart-axis--label"
+            textAnchor="end"
+          >
+            TASK TIME → (LOG) · LOWER IS FASTER
+          </text>
+
+          <path
+            d={frontier
+              .map((point, index) => {
+                const x = xFor(point.time)
+                const y = yFor(point.result.score)
+                if (index === 0) return `M ${x} ${y}`
+                const previous = frontier[index - 1]
+                const prevY = yFor(previous.result.score)
+                return `L ${x} ${prevY} L ${x} ${y}`
+              })
+              .join(' ')}
+            fill="none"
+            stroke={INK_3}
+            strokeWidth={1.2}
+            strokeDasharray="3 5"
+            opacity={0.8}
+          />
+          <text
+            x={
+              frontier.length
+                ? xFor(frontier[Math.floor(frontier.length / 2)].time) + 8
+                : margin.left
+            }
+            y={
+              frontier.length
+                ? yFor(frontier[Math.floor(frontier.length / 2)].result.score) - 12
+                : margin.top
+            }
+            className="chart-annotation"
+          >
+            efficient edge
+          </text>
+
+          {points.map((point) => {
+            const x = xFor(point.time)
+            const y = yFor(point.result.score)
+            const radius =
+              4.5 + Math.min(4.5, Math.log10(Math.max(1, point.context / 100_000)) * 1.8)
+            const isActive = point.result.model.slug === active
+            return (
+              <g
+                key={point.result.model.slug}
+                className={`chart-point${isActive ? ' is-active' : ''}`}
+                tabIndex={0}
+                role="button"
+                aria-label={`${point.result.model.name}: score ${point.result.score.toFixed(
+                  1,
+                )}, ${formatDuration(point.time)} task time`}
+                onMouseEnter={() => setActive(point.result.model.slug)}
+                onMouseLeave={() => setActive(null)}
+                onFocus={() => setActive(point.result.model.slug)}
+                onBlur={() => setActive(null)}
+                onClick={() => navigate({ name: 'model', slug: point.result.model.slug })}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    navigate({ name: 'model', slug: point.result.model.slug })
+                  }
+                }}
+              >
+                <circle cx={x} cy={y} r={radius + 8} fill="transparent" />
+                {isActive && (
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r={radius + 5}
+                    fill="none"
+                    stroke={ACID}
+                    strokeWidth={2}
+                  />
+                )}
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={radius}
+                  fill={point.open ? PAPER : point.result.model.creator.color}
+                  stroke={point.result.model.creator.color}
+                  strokeWidth={point.open ? 1.8 : 0.8}
+                  opacity={active && !isActive ? 0.34 : 0.92}
+                />
+                {labelled.some(
+                  (labelPoint) => labelPoint.result.model.slug === point.result.model.slug,
+                ) && (
+                  <text
+                    x={x + radius + 6}
+                    y={y - 4}
+                    className="chart-point-label"
+                    opacity={active && !isActive ? 0.2 : 1}
+                  >
+                    {modelChartLabel(point.result.model)}
+                  </text>
+                )}
+              </g>
+            )
+          })}
+        </svg>
+        {activeChart && <ChartTooltip point={activeChart} width={width} height={height} />}
+      </div>
+      <div className="chart-footer">
+        <ChartLegend
+          items={[
+            { label: 'Open weights', color: 'var(--ink)', hollow: true },
+            { label: 'Proprietary', color: 'var(--ink)' },
+            { label: 'Bubble = context reach', color: 'var(--ink-3)' },
+          ]}
+        />
+        <span className="chart-note">
+          n={points.length} with task-time data
+          {missingTime > 0 ? ` · ${missingTime} missing clock` : ''}
         </span>
       </div>
     </div>

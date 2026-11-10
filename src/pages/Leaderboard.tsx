@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  Timer,
   Triangle,
   X,
   Zap,
@@ -55,7 +56,15 @@ import {
   type ScoreSet,
   type ScoredModel,
 } from '../lib/scoring'
-import { CapabilityCostMap, HumanSignalGap, ProviderLottery, RankStabilityChart, TernaryChart, VolumeChart } from '../components/charts'
+import {
+  CapabilityCostMap,
+  CapabilityTimeMap,
+  HumanSignalGap,
+  ProviderLottery,
+  RankStabilityChart,
+  TernaryChart,
+  VolumeChart,
+} from '../components/charts'
 import {
   CreatorGlyph,
   SectionLabel,
@@ -65,7 +74,7 @@ import {
 } from '../components/ui'
 import { ProfileControls, ProfileSummary } from '../components/ProfileStudio'
 
-type ChartTab = 'volume' | 'ternary' | 'map' | 'human' | 'stability' | 'providers'
+type ChartTab = 'volume' | 'ternary' | 'map' | 'time' | 'human' | 'stability' | 'providers'
 
 const CHART_TABS: Array<{
   id: ChartTab
@@ -74,7 +83,8 @@ const CHART_TABS: Array<{
 }> = [
   { id: 'volume', label: 'Volume field', icon: Box },
   { id: 'ternary', label: 'Smart / cheap / fast', icon: Triangle },
-  { id: 'map', label: 'Quality × cost', icon: ChartNoAxesCombined },
+  { id: 'map', label: 'Cost / performance', icon: ChartNoAxesCombined },
+  { id: 'time', label: 'Time / performance', icon: Timer },
   { id: 'human', label: 'Human gap', icon: Scan },
   { id: 'stability', label: 'Rank stability', icon: Activity },
   { id: 'providers', label: 'Provider lottery', icon: Zap },
@@ -340,6 +350,131 @@ function LensRailNotes({ profile, scoreSet }: { profile: Profile; scoreSet: Scor
   )
 }
 
+function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
+  const boards = useMemo(() => {
+    const results = scoreSet.results
+    const rows = (items: ScoredModel[], value: (result: ScoredModel) => string) =>
+      items.slice(0, 5).map((result) => ({
+        slug: result.model.slug,
+        name: result.model.name,
+        value: value(result),
+      }))
+    const costOf = (result: ScoredModel) => taskCost(result.model) ?? 0
+
+    const byScore = [...results].sort((a, b) => b.score - a.score)
+    const byValue = [...results]
+      .filter((result) => costOf(result) > 0)
+      .sort((a, b) => b.score / costOf(b) - a.score / costOf(a))
+    const bySpeed = results
+      .map((result) => ({ result, clock: modelTaskClock(result.model) }))
+      .filter((entry) => entry.clock != null)
+      .sort((a, b) => (a.clock?.total ?? Infinity) - (b.clock?.total ?? Infinity))
+    const byCost = [...results]
+      .filter((result) => costOf(result) > 0)
+      .sort((a, b) => costOf(a) - costOf(b))
+    const byHuman = [...results]
+      .filter((result) => result.model.arena)
+      .sort(
+        (a, b) =>
+          (b.model.arena?.overall.rating ?? 0) - (a.model.arena?.overall.rating ?? 0),
+      )
+    const byOpen = [...results]
+      .filter((result) => result.model.isOpenWeights)
+      .sort((a, b) => b.score - a.score)
+
+    return [
+      {
+        id: 'overall',
+        label: 'All-round',
+        metric: 'Signal score',
+        note: 'The main board: best overall under your current lens, after the missing-data penalty.',
+        rows: rows(byScore, (result) => formatScore(result.score)),
+      },
+      {
+        id: 'value',
+        label: 'Best value',
+        metric: 'Signal points per $',
+        note: 'Signal score divided by modelled cost per task. A ratio, not a separate score.',
+        rows: rows(
+          byValue,
+          (result) => `${Math.round(result.score / costOf(result))} pts/$`,
+        ),
+      },
+      {
+        id: 'fastest',
+        label: 'Fastest',
+        metric: 'Task clock',
+        note: 'Shortest modelled wall-clock time for the Signal standard task. Lower is faster.',
+        rows: rows(
+          bySpeed.map((entry) => entry.result),
+          (result) => formatDuration(modelTaskClock(result.model)?.total ?? 0),
+        ),
+      },
+      {
+        id: 'cheapest',
+        label: 'Cheapest',
+        metric: 'Cost per task',
+        note: 'Lowest modelled task cost at list prices. Not a subscription quote or a plan price.',
+        rows: rows(byCost, (result) => formatUsd(costOf(result))),
+      },
+      {
+        id: 'human',
+        label: 'Human-rated',
+        metric: 'Arena rating',
+        note: 'Blind human preference. A vote, not a controlled test, and unrated is not zero.',
+        rows: rows(
+          byHuman,
+          (result) => `${Math.round(result.model.arena?.overall.rating ?? 0)}`,
+        ),
+      },
+      {
+        id: 'open',
+        label: 'Open weights',
+        metric: 'Signal score',
+        note: 'Best score among models you can download and self-host. A different question from the API board.',
+        rows: rows(byOpen, (result) => formatScore(result.score)),
+      },
+    ]
+  }, [scoreSet])
+
+  return (
+    <section className="alternate-boards page-shell" aria-labelledby="alternate-boards-title">
+      <div className="alternate-boards__head">
+        <SectionLabel index="03">More than one leaderboard</SectionLabel>
+        <h2 id="alternate-boards-title">The best all-round model is not the best at everything.</h2>
+        <p>
+          The board above answers one question: best all-round under your current lens. These boards
+          ask different questions of the same {scoreSet.cohortSize} models and the same evidence.
+        </p>
+      </div>
+      <div className="alternate-boards__grid">
+        {boards.map((board) => (
+          <article className="mini-board" key={board.id}>
+            <div className="mini-board__head">
+              <span className="eyebrow">{board.label}</span>
+              <span className="mini-board__metric">{board.metric}</span>
+            </div>
+            <ol>
+              {board.rows.map((row, index) => (
+                <li key={row.slug}>
+                  <span className="mini-board__rank">{String(index + 1).padStart(2, '0')}</span>
+                  <a href={`#/model/${row.slug}`}>{row.name}</a>
+                  <b>{row.value}</b>
+                </li>
+              ))}
+            </ol>
+            <p>{board.note}</p>
+          </article>
+        ))}
+      </div>
+      <p className="alternate-boards__footnote">
+        A rank is a claim about what matters. The same model can be first here and fifteenth on
+        another board; that is the point, not a contradiction.
+      </p>
+    </section>
+  )
+}
+
 export function Leaderboard({
   scoreSet,
   profile,
@@ -461,6 +596,19 @@ export function Leaderboard({
             'Log axes make low-cost differences look wider than linear dollars.',
           ],
         }
+      case 'time':
+        return {
+          label: 'The time frontier',
+          title: 'Faster is not automatically better.',
+          copy:
+            'Capability against modelled task time on a log scale. The dotted edge is the efficient frontier — no model to its upper-left is both faster and better.',
+          notes: [
+            'Task time is the modelled Signal standard task, not your queue or region.',
+            'Bubble size reflects context reach; hollow dots are open weights.',
+            'A fast model below the frontier is trading quality for speed; a slow model above it is buying quality with time.',
+            'Provider spread can move the clock; the all-round board shows one estimate.',
+          ],
+        }
       case 'human':
         return {
           label: 'The taste gap',
@@ -509,6 +657,8 @@ export function Leaderboard({
       <TernaryChart results={visible} profile={profile} />
     ) : chartTab === 'map' ? (
       <CapabilityCostMap results={visible} />
+    ) : chartTab === 'time' ? (
+      <CapabilityTimeMap results={visible} />
     ) : chartTab === 'human' ? (
       <HumanSignalGap results={visible} />
     ) : chartTab === 'stability' ? (
@@ -570,7 +720,8 @@ export function Leaderboard({
             </h2>
             <p>
               Percentiles are fixed across all {scoreSet.cohortSize} models. Ranks respond to your
-              filters and weights. Click a model to see its full receipt.
+              filters and weights. This is the all-round board under your lens — cost, speed, value
+              and human preference are ranked separately below.
             </p>
           </div>
           <div className="board-heading__actions">
@@ -786,6 +937,9 @@ export function Leaderboard({
                                   {model.isOpenWeights && (
                                     <span className="tiny-tag">open</span>
                                   )}
+                                  {model.publiclyAvailable && (
+                                    <span className="tiny-tag tiny-tag--public">public</span>
+                                  )}
                                 </div>
                                 <div className="model-cell__meta">
                                   <span>{model.creator.name}</span>
@@ -934,14 +1088,17 @@ export function Leaderboard({
         </div>
       </section>
 
+      <AlternateBoards scoreSet={scoreSet} />
+
       <section className="chart-section page-shell" aria-labelledby="chart-title">
         <div className="chart-section__head">
           <div>
-            <SectionLabel index="03">Read the frontier</SectionLabel>
+            <SectionLabel index="04">Read the frontier</SectionLabel>
             <h2 id="chart-title">The table is not the whole story.</h2>
             <p>
-              Five views of the same evidence, each built to expose a trade-off the leaderboard
-              compresses into one number.
+              Seven views of the same evidence, each built to expose a trade-off the all-round board
+              compresses into one number. Cost/performance and time/performance are the fundamental
+              frontier views.
             </p>
           </div>
           <div className="chart-tabs" role="tablist" aria-label="Explorer views">

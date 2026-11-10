@@ -1565,7 +1565,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Composite and abstract-reasoning reads on frontier reasoning.',
     question: 'Can it work through unfamiliar, multi-step problems?',
     group: 'capability',
-    color: '#23241f',
+    color: '#7C3AED',
     metrics: ['aa-index', 'arc-agi-2'],
   },
   {
@@ -1649,7 +1649,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Blind LMArena preference across real, open-ended prompts.',
     question: 'What do real people actually choose?',
     group: 'human',
-    color: '#327569',
+    color: '#0D9488',
     metrics: ['arena-overall'],
   },
   {
@@ -1752,7 +1752,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'List-price cost to complete the AA task set; lower is better.',
     question: 'Can you afford to use it all day?',
     group: 'operations',
-    color: '#8b8736',
+    color: '#D97706',
     metrics: ['cost-per-task'],
   },
   {
@@ -1779,19 +1779,19 @@ export const GROUP_META: Record<
     label: 'Capability',
     short: 'Capability',
     description: 'Measured work quality',
-    color: '#23241f',
+    color: '#7C3AED',
   },
   human: {
     label: 'Human signal',
     short: 'Human',
     description: 'Preference and trust',
-    color: '#327569',
+    color: '#0D9488',
   },
   operations: {
     label: 'Practicality',
     short: 'Practical',
     description: 'Speed, cost, reach',
-    color: '#8b8736',
+    color: '#D97706',
   },
 }
 

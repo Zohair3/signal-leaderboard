@@ -161,6 +161,7 @@ export interface Model {
   creator: Creator
   releaseDate: string
   isOpenWeights: boolean
+  publiclyAvailable?: boolean
   license: string
   parameters: number | null
   contextWindow: number | null

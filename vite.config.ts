@@ -10,7 +10,7 @@ export default defineConfig({
   },
   build: {
     // The app is a single local prototype; keep the warning focused on real regressions.
-    chunkSizeWarningLimit: 550,
+    chunkSizeWarningLimit: 600,
     rolldownOptions: {
       output: {
         codeSplitting: {
