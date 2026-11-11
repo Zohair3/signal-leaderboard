@@ -110,8 +110,9 @@ No parallax, no scroll-jacking, no shimmer.
 - `:focus-visible` = 2px outline with 2px offset everywhere; on ink surfaces the ring switches to the
   pastel lavender night accent so it stays visible in both themes.
 - Tap targets ≥ 44px on mobile; table rows ≥ 44px; horizontal table/ledger scroll is contained.
-- 56/56 route × viewport × theme checks: 0 console errors, 0 horizontal overflow.
-- Lighthouse on the live site: SEO 100, Accessibility 100, Best Practices 100.
+- 64/64 route × viewport × theme checks: 0 console errors, 0 horizontal overflow.
+- Lighthouse on the live site: SEO 100, Accessibility 100, Best Practices 100 on the root, lens and
+  model pages.
 - Missing stays missing; LMArena and DesignArena stay separate; Modeled is Modeled.
 
 ## SEO and measurement
