@@ -774,7 +774,13 @@ export function Leaderboard({
             </button>
           </div>
         </div>
-        <ProfileSummary profile={profile} onOpen={() => onOpenStudio()} />
+        <ProfileSummary
+          profile={profile}
+          onOpen={() => onOpenStudio()}
+          onTogglePrivate={(privateOnly) =>
+            onProfileChange({ ...profile, privateOnly })
+          }
+        />
       </section>
 
       <section className="board-section page-shell" aria-labelledby="board-title">
@@ -903,6 +909,20 @@ export function Leaderboard({
                   aria-pressed={profile.openOnly}
                 >
                   Open weights
+                </button>
+                <button
+                  type="button"
+                  className={`filter-chip${profile.privateOnly ? ' is-active' : ''}`}
+                  onClick={() => {
+                    const next = !profile.privateOnly
+                    onProfileChange({ ...profile, privateOnly: next })
+                    trackEvent('filter_private_only', { active: next, surface: 'board_filter' })
+                  }}
+                  aria-pressed={profile.privateOnly}
+                  title="Score only controlled held-out evaluations, provider telemetry and modeled proxies."
+                >
+                  <Lock size={12} />
+                  Private only
                 </button>
                 <button
                   type="button"

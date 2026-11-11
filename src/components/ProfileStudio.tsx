@@ -1650,11 +1650,13 @@ export function ProfileControls({
 export function ProfileSummary({
   profile,
   onOpen,
+  onTogglePrivate,
   showBenchmarkLink = true,
   buttonLabel = 'Tune this lens',
 }: {
   profile: Profile
   onOpen: () => void
+  onTogglePrivate?: (value: boolean) => void
   showBenchmarkLink?: boolean
   buttonLabel?: string
 }) {
@@ -1691,11 +1693,32 @@ export function ProfileSummary({
         </span>
       </div>
       <h2 className="lens-cover__name">{profile.name}</h2>
-      {profile.privateOnly && (
-        <span className="lens-cover__private">
-          <Lock size={11} />
-          Private benchmarks only
-        </span>
+      {onTogglePrivate && (
+        <button
+          type="button"
+          className={`lens-cover__private-switch${profile.privateOnly ? ' is-on' : ''}`}
+          onClick={() => {
+            const next = !profile.privateOnly
+            onTogglePrivate(next)
+            trackEvent('filter_private_only', { active: next, surface: 'lens_card' })
+          }}
+          aria-pressed={profile.privateOnly}
+        >
+          <span className="lens-cover__private-switch-copy">
+            <Lock size={13} />
+            <span>
+              <b>Private benchmarks only</b>
+              <small>
+                {profile.privateOnly
+                  ? 'On · public benchmarks, human votes, prices and specs ignored'
+                  : 'Off · all evidence included'}
+              </small>
+            </span>
+          </span>
+          <span className="lens-cover__switch-track" aria-hidden="true">
+            <span />
+          </span>
+        </button>
       )}
       <p className="lens-cover__copy">
         {profile.privateOnly

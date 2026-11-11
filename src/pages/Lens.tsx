@@ -123,6 +123,7 @@ export function Lens({
           <ProfileSummary
             profile={profile}
             onOpen={() => onOpenStudio('auto')}
+            onTogglePrivate={(privateOnly) => onChange({ ...profile, privateOnly })}
             showBenchmarkLink={false}
             buttonLabel="Open studio"
           />
