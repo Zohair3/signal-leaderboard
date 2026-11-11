@@ -76,8 +76,9 @@ graph paper. No decorative glows, gloss, texture overlays or gradient spectacle.
 - Leaderboard: hero copy + pastel lens summary; board heading states that this is the all-round board;
   quick-pick strip; filter deck; pastel table with raised head and 2px ink rule; sticky paper rail on
   desktop; rail becomes a toggle panel at ≤1080px.
-- **Alternate leaderboards:** six mini-boards after the main table — All-round, Best value, Fastest,
-  Cheapest, Human-rated, Open weights. Same 32-model cohort, same evidence, different question.
+- **Alternate leaderboards:** one switchable panel after the main table with six views — All-round,
+  Best value, Fastest, Cheapest, Human-rated, Open weights. Same 32-model cohort, same evidence,
+  different question. The panel shows one top-five board at a time, not six stacked cards.
 - Lens: hero + two mode cards (active = pale lavender with royal inset); editor sheet; paper summary
   rail; one primary action.
 - Model: identity + paper rank card; mono stat strip; radar + deep-royal score receipt; ledger;
@@ -90,9 +91,9 @@ graph paper. No decorative glows, gloss, texture overlays or gradient spectacle.
 - Charts: one bordered console; seven mono segmented tabs (Volume field, Smart/cheap/fast,
   Cost/performance, Time/performance, Human gap, Rank stability, Provider lottery); paper plot;
   readable SVG labels with paper halos; right-hand "How to read it" notes.
-- Founders: a proper section at the bottom of the leaderboard with a dark metallic purple founder
-  card, display name AI_Luffy, X handle `@KlockSmith009`, and a follow CTA. The footer repeats the X
-  link on every page.
+- Founders: a proper but compact section at the bottom of the leaderboard with a dark metallic purple
+  founder strip, display name AI_Luffy, X handle `@KlockSmith009`, and a follow CTA. The footer
+  repeats the X link on every page.
 
 ## Motion
 
@@ -123,9 +124,9 @@ No parallax, no scroll-jacking, no shimmer.
 
 Masthead · snapshot tag · lens button · filter chips (active blue; dark theme pastel blue) · pastel
 table head + zebra · paper rail instrument · paper lens summary · paper model rank card · deep
-metallic purple score receipt · light compare tray · chart console · six mini leaderboards · Carbon
-public badge · founder card with X link · source cards · evidence strips · method anchor strip ·
-mobile drawer.
+metallic purple score receipt · light compare tray · chart console · switchable alternate-board panel
+· Carbon public badge · compact founder strip with X link · source cards · evidence strips · method
+anchor strip · mobile drawer.
 
 ## Waivers from anti-slop detectors
 

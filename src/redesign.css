@@ -1204,3 +1204,66 @@
 }
 .site-footer__x-name { color: var(--night-ink); }
 .site-footer__x-handle { color: var(--night-accent); }
+
+/* Simpler alternate boards: one switchable board instead of six stacked cards */
+.alternate-boards__panel {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.alternate-boards__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+}
+.alternate-board-tab {
+  padding: 9px 10px;
+  border-radius: var(--radius-xs);
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.alternate-board-tab:hover { background: var(--paper-sunk); color: var(--ink); }
+.alternate-board-tab.is-active { background: var(--signal); color: var(--on-accent); }
+.mini-board--active { margin-top: 0; }
+@media (max-width: 768px) {
+  .alternate-boards__panel { grid-template-columns: 1fr; }
+  .alternate-boards__tabs { flex-direction: row; overflow-x: auto; scrollbar-width: thin; }
+  .alternate-board-tab { flex: none; white-space: nowrap; }
+}
+
+/* Compact founder strip */
+.founder-card {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  gap: 4px 18px;
+  padding: 18px 22px;
+}
+.founder-card__role { grid-column: 1; grid-row: 1; }
+.founder-card__name { grid-column: 2; grid-row: 1; font-size: 22px; }
+.founder-card__handle { grid-column: 1 / 3; grid-row: 2; font-size: 15px; }
+.founder-card__copy { grid-column: 3; grid-row: 1 / 3; font-size: 12px; }
+.founder-card__cta { grid-column: 4; grid-row: 1 / 3; }
+@media (max-width: 720px) {
+  .founder-card__role,
+  .founder-card__name,
+  .founder-card__handle,
+  .founder-card__copy,
+  .founder-card__cta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .founder-card__cta { justify-self: start; margin-top: 6px; }
+}
+
+/* The leaderboard hero keeps only the essentials; the rail has the detail */
+.leaderboard-hero .lens-cover__weights,
+.leaderboard-hero .lens-cover__note { display: none; }

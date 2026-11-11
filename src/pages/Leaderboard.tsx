@@ -438,35 +438,54 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
     ]
   }, [scoreSet])
 
+  const [activeBoard, setActiveBoard] = useState('overall')
+  const active = boards.find((board) => board.id === activeBoard) ?? boards[0]
+
   return (
     <section className="alternate-boards page-shell" aria-labelledby="alternate-boards-title">
       <div className="alternate-boards__head">
         <SectionLabel index="03">More than one leaderboard</SectionLabel>
         <h2 id="alternate-boards-title">The best all-round model is not the best at everything.</h2>
         <p>
-          The board above answers one question: best all-round under your current lens. These boards
-          ask different questions of the same {scoreSet.cohortSize} models and the same evidence.
+          The board above answers one question: best all-round under your current lens. Switch
+          between the other boards to ask a different question of the same {scoreSet.cohortSize}{' '}
+          models and the same evidence.
         </p>
       </div>
-      <div className="alternate-boards__grid">
-        {boards.map((board) => (
-          <article className="mini-board" key={board.id}>
-            <div className="mini-board__head">
-              <span className="eyebrow">{board.label}</span>
-              <span className="mini-board__metric">{board.metric}</span>
-            </div>
-            <ol>
-              {board.rows.map((row, index) => (
-                <li key={row.slug}>
-                  <span className="mini-board__rank">{String(index + 1).padStart(2, '0')}</span>
-                  <a href={`#/model/${row.slug}`}>{row.name}</a>
-                  <b>{row.value}</b>
-                </li>
-              ))}
-            </ol>
-            <p>{board.note}</p>
-          </article>
-        ))}
+      <div className="alternate-boards__panel">
+        <div className="alternate-boards__tabs" role="tablist" aria-label="Alternate leaderboards">
+          {boards.map((board) => (
+            <button
+              key={board.id}
+              type="button"
+              role="tab"
+              aria-selected={active.id === board.id}
+              className={`alternate-board-tab${active.id === board.id ? ' is-active' : ''}`}
+              onClick={() => {
+                setActiveBoard(board.id)
+                trackEvent('alternate_board', { board: board.id })
+              }}
+            >
+              {board.label}
+            </button>
+          ))}
+        </div>
+        <article className="mini-board mini-board--active">
+          <div className="mini-board__head">
+            <span className="eyebrow">{active.label}</span>
+            <span className="mini-board__metric">{active.metric} · top 5 of {scoreSet.cohortSize}</span>
+          </div>
+          <ol>
+            {active.rows.map((row, index) => (
+              <li key={row.slug}>
+                <span className="mini-board__rank">{String(index + 1).padStart(2, '0')}</span>
+                <a href={`#/model/${row.slug}`}>{row.name}</a>
+                <b>{row.value}</b>
+              </li>
+            ))}
+          </ol>
+          <p>{active.note}</p>
+        </article>
       </div>
       <p className="alternate-boards__footnote">
         A rank is a claim about what matters. The same model can be first here and fifteenth on
