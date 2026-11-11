@@ -3,58 +3,60 @@
    ========================================================= */
 
 :root {
-  --paper: #f4f2ec;
-  --paper-raised: #fcfaf5;
-  --paper-sunk: #e9e5dc;
-  --paper-deep: #dcd5c9;
-  --ink: #1f172b;
-  --ink-2: #3b2f4e;
-  --ink-3: #5c5070;
-  --ink-4: #6b5f7d;
-  --line: #ddd7cc;
-  --line-strong: #c9c0b2;
-  --grid: rgba(79, 99, 216, 0.03);
-  --ink-a04: rgba(31, 23, 43, 0.04);
-  --ink-a08: rgba(31, 23, 43, 0.08);
-  --chart-cube-top: #c9d8ff;
-  --chart-cube-front: #a9c1ff;
-  --chart-cube-side: #8aa6f5;
-  --chart-cube-stroke: rgba(31, 23, 43, 0.18);
-  --chart-shadow: rgba(31, 23, 43, 0.08);
-  --chart-leader: #f2d184;
-  --signal: #4659c9;
-  --acid: #4659c9;
-  --acid-soft: #e7ebff;
-  --olive: #806000;
-  --teal: #2f6f8f;
-  --rust: #9a3f05;
-  --amber: #806000;
-  --blue: #4659c9;
-  --violet: #6d4a9e;
-  --pink: #9d174d;
-  --night: #241a38;
-  --night-2: #33254a;
-  --night-ink: #f6f1e7;
-  --night-muted: #c9bdaf;
-  --night-accent: #f2d184;
-  --on-dark: #f6f1e7;
-  --on-dark-2: #dcd2ea;
-  --on-dark-3: #b6a9c9;
+  --paper: #f2ebdd;
+  --paper-raised: #faf6ec;
+  --paper-sunk: #e6decd;
+  --paper-deep: #d9cfbc;
+  --ink: #101a16;
+  --ink-2: #2a3832;
+  --ink-3: #4e5d56;
+  --ink-4: #56615a;
+  --line: #dcd3c3;
+  --line-strong: #c7bba7;
+  --grid: rgba(47, 111, 94, 0.035);
+  --ink-a04: rgba(16, 26, 22, 0.04);
+  --ink-a08: rgba(16, 26, 22, 0.08);
+  --chart-cube-top: #b7d2c4;
+  --chart-cube-front: #8fb8a4;
+  --chart-cube-side: #6f9c88;
+  --chart-cube-stroke: rgba(16, 26, 22, 0.18);
+  --chart-shadow: rgba(16, 26, 22, 0.08);
+  --chart-leader: #c6a15b;
+  --signal: #2f6f5e;
+  --acid: #2f6f5e;
+  --acid-soft: #e3efe8;
+  --olive: #785a25;
+  --teal: #2f6f5e;
+  --rust: #8f4528;
+  --amber: #785a25;
+  --blue: #3c6e8f;
+  --violet: #6d5a82;
+  --pink: #8f4f5a;
+  --night: #101a16;
+  --night-2: #1a2823;
+  --night-ink: #f2ebdd;
+  --night-muted: #b3aa98;
+  --night-accent: #d2ae6d;
+  --on-dark: #f2ebdd;
+  --on-dark-2: #d8d0bf;
+  --on-dark-3: #b3aa98;
   --on-accent: #ffffff;
-  --focus: #4f63d8;
-  --invert-surface: #241a38;
-  --invert-raised: #33254a;
-  --invert-ink: #f6f1e7;
-  --invert-muted: #c9bdaf;
-  --invert-line: #4a3a63;
-  --invert-accent: #f2d184;
-  --invert-signal: #a9c7ff;
-  --shadow-sm: 0 1px 0 rgba(31, 23, 43, 0.05);
-  --shadow-md: 0 14px 40px -28px rgba(31, 23, 43, 0.35);
-  --shadow-lg: 0 32px 80px -48px rgba(31, 23, 43, 0.45);
+  --focus: #2f6f5e;
+  --invert-surface: #101a16;
+  --invert-raised: #1a2823;
+  --invert-ink: #f2ebdd;
+  --invert-muted: #b3aa98;
+  --invert-line: #3d4c45;
+  --invert-accent: #d2ae6d;
+  --invert-signal: #a8c6b7;
+  --heatmap-positive: #2f6f5e;
+  --heatmap-negative: #8f4528;
+  --shadow-sm: 0 1px 0 rgba(16, 26, 22, 0.05);
+  --shadow-md: 0 14px 40px -28px rgba(16, 26, 22, 0.35);
+  --shadow-lg: 0 32px 80px -48px rgba(16, 26, 22, 0.45);
   --font-sans: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Archivo Variable", "Archivo", system-ui, sans-serif;
-  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
   --radius-xs: 2px;
   --radius-sm: 3px;
@@ -66,52 +68,54 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #14101c;
-  --paper-raised: #1e172a;
-  --paper-sunk: #0c0912;
-  --paper-deep: #2a1f3d;
-  --ink: #f6f1e7;
-  --ink-2: #dcd2ea;
-  --ink-3: #b6a9c9;
-  --ink-4: #9a8bb1;
-  --line: #2e2540;
-  --line-strong: #493a62;
-  --grid: rgba(169, 199, 255, 0.025);
-  --ink-a04: rgba(246, 241, 231, 0.04);
-  --ink-a08: rgba(246, 241, 231, 0.09);
-  --chart-cube-top: #b7d0ff;
-  --chart-cube-front: #8fb4ff;
-  --chart-cube-side: #6f96f0;
-  --chart-cube-stroke: rgba(246, 241, 231, 0.24);
+  --paper: #0e1513;
+  --paper-raised: #16201d;
+  --paper-sunk: #080d0b;
+  --paper-deep: #1e2c27;
+  --ink: #f2ebdd;
+  --ink-2: #d8d0bf;
+  --ink-3: #b3aa98;
+  --ink-4: #9a9284;
+  --line: #27332e;
+  --line-strong: #3d4c45;
+  --grid: rgba(168, 198, 183, 0.03);
+  --ink-a04: rgba(242, 235, 221, 0.04);
+  --ink-a08: rgba(242, 235, 221, 0.09);
+  --chart-cube-top: #b7d2c4;
+  --chart-cube-front: #8fb8a4;
+  --chart-cube-side: #6f9c88;
+  --chart-cube-stroke: rgba(242, 235, 221, 0.24);
   --chart-shadow: rgba(0, 0, 0, 0.32);
-  --chart-leader: #f2d184;
-  --signal: #a9c7ff;
-  --acid: #a9c7ff;
-  --acid-soft: #2a2440;
-  --olive: #f2d184;
-  --teal: #8fd8ff;
-  --rust: #ffd08a;
-  --amber: #f2d184;
-  --blue: #a9c7ff;
-  --violet: #c7a9ff;
-  --pink: #f9a8d4;
-  --night: #0c0912;
-  --night-2: #171120;
-  --night-ink: #f6f1e7;
-  --night-muted: #b6a9c9;
-  --night-accent: #f2d184;
-  --on-dark: #f6f1e7;
-  --on-dark-2: #dcd2ea;
-  --on-dark-3: #b6a9c9;
-  --on-accent: #14101c;
-  --focus: #a9c7ff;
-  --invert-surface: #f3eee4;
-  --invert-raised: #fbf8f1;
-  --invert-ink: #1b1428;
-  --invert-muted: #5e5372;
-  --invert-line: #d8cdbd;
-  --invert-accent: #6d4a9e;
-  --invert-signal: #4f63d8;
+  --chart-leader: #d2ae6d;
+  --signal: #a8c6b7;
+  --acid: #a8c6b7;
+  --acid-soft: #1c2a25;
+  --olive: #d2ae6d;
+  --teal: #8fc7b5;
+  --rust: #d98b6a;
+  --amber: #d2ae6d;
+  --blue: #9dbfd4;
+  --violet: #b9a7c9;
+  --pink: #d4a3a8;
+  --night: #080d0b;
+  --night-2: #111a16;
+  --night-ink: #f2ebdd;
+  --night-muted: #b3aa98;
+  --night-accent: #d2ae6d;
+  --on-dark: #f2ebdd;
+  --on-dark-2: #d8d0bf;
+  --on-dark-3: #b3aa98;
+  --on-accent: #0e1513;
+  --focus: #d2ae6d;
+  --invert-surface: #f2ebdd;
+  --invert-raised: #faf6ec;
+  --invert-ink: #101a16;
+  --invert-muted: #5e6a62;
+  --invert-line: #d9cfbc;
+  --invert-accent: #8a6a2f;
+  --invert-signal: #2f6f5e;
+  --heatmap-positive: #2f6f5e;
+  --heatmap-negative: #8f4528;
   --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.35);
   --shadow-md: 0 14px 40px -28px rgba(0, 0, 0, 0.75);
   --shadow-lg: 0 32px 80px -48px rgba(0, 0, 0, 0.85);
@@ -6883,12 +6887,12 @@ img {
 .formula-block--dark {
   margin-top: 13px;
   border: 1px solid rgba(241, 237, 220, 0.2);
-  border-left-color: var(--acid);
+  border-left-color: var(--night-accent);
   background: var(--night-2);
 }
 
 .formula-block--dark code {
-  color: var(--acid);
+  color: var(--night-accent);
   font-size: 11px;
 }
 
@@ -7445,7 +7449,7 @@ img {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  color: var(--acid);
+  color: var(--night-accent);
 }
 
 .speed-trap__terms span {
@@ -7509,7 +7513,7 @@ img {
 }
 
 .speed-model-example__total b {
-  color: var(--on-dark);
+  color: var(--on-accent);
 }
 
 .speed-model-example__note {

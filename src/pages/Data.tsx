@@ -235,19 +235,24 @@ function DimensionAgreementMatrix({ scoreSet }: { scoreSet: ScoreSet }) {
                   const value = matrix[rowIndex][columnIndex]
                   const diagonal = row.id === column.id
                   const strength = value == null ? 0 : Math.abs(value)
+                  const strong = strength > 0.55
                   const color =
                     value == null
                       ? 'var(--paper-sunk)'
-                      : `color-mix(in srgb, ${
-                          value >= 0 ? 'var(--teal)' : 'var(--rust)'
-                        } ${Math.round(strength * 65)}%, var(--paper-raised))`
+                      : strong
+                        ? value >= 0
+                          ? 'var(--heatmap-positive)'
+                          : 'var(--heatmap-negative)'
+                        : `color-mix(in srgb, ${
+                            value >= 0 ? 'var(--teal)' : 'var(--rust)'
+                          } ${Math.round(strength * 55)}%, var(--paper-raised))`
                   return (
                     <td
                       key={column.id}
                       className={diagonal ? 'is-diagonal' : undefined}
                       style={{
                         background: color,
-                        color: strength > 0.55 ? 'var(--paper-raised)' : 'var(--ink-2)',
+                        color: strong ? 'var(--on-dark)' : 'var(--ink-2)',
                       }}
                       title={
                         value == null
@@ -363,7 +368,7 @@ function CoverageHeatmap({ scoreSet }: { scoreSet: ScoreSet }) {
             {scoreSet.results.map((result) => (
               <tr key={result.model.slug}>
                 <th scope="row">
-                  <a href={`#/model/${result.model.slug}`}>
+                  <a href={`/model/${result.model.slug}`}>
                     <CreatorGlyph creator={result.model.creator} size="sm" />
                     <span>{result.model.name}</span>
                   </a>
@@ -375,7 +380,7 @@ function CoverageHeatmap({ scoreSet }: { scoreSet: ScoreSet }) {
                   return (
                     <td key={dimension.id}>
                       <a
-                        href={`#/model/${result.model.slug}`}
+                        href={`/model/${result.model.slug}`}
                         className={`coverage-cell coverage-cell--${level}${
                           hovered === key ? ' is-hovered' : ''
                         }`}
@@ -732,7 +737,7 @@ function ModelCoverageTable({ scoreSet }: { scoreSet: ScoreSet }) {
               return (
                 <tr key={model.slug}>
                   <th scope="row">
-                    <a href={`#/model/${model.slug}`}>
+                    <a href={`/model/${model.slug}`}>
                       <CreatorGlyph creator={model.creator} size="sm" />
                       <span>{model.name}</span>
                     </a>
@@ -1233,7 +1238,7 @@ export function Data({
               LMArena, DesignArena, or any model provider. The source data remains subject to its own terms.
               Verify consequential claims against primary sources.
             </p>
-            <a href="#/method" className="text-link">
+            <a href="/method" className="text-link">
               Read the full method
               <ArrowRight size={12} />
             </a>
@@ -1279,7 +1284,7 @@ export function Data({
             <Layers size={13} />
             Change the lens
           </button>
-          <a href="#/" className="button button--dark">
+          <a href="/" className="button button--dark">
             Return to the board
             <ArrowRight size={14} />
           </a>

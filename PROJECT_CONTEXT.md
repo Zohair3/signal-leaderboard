@@ -3,23 +3,22 @@
 **Last updated:** 10 November 2026  
 **Product:** Signal — “A leaderboard that shows its work.”  
 **Status:** Working React prototype, production build passing, browser-QAed at desktop and mobile widths.  
-**Design status:** The live app uses **The Calibration Desk, pastel blue / yellow / metallic purple**
-(11 November 2026), with **dark as the default theme**. Pastel blue and pastel yellow accents sit on
-a dark metallic purple structure; the light theme uses pastel blue paper and metallic purple ink. The
-site has a readable type floor, paper instruments, one deep metallic purple receipt/formula signature
-per page, six alternate leaderboards, cost/performance + time/performance charts and a founder
-section for AI_Luffy (@KlockSmith009). Carbon is marked publicly available. The palette now uses a
-warm-neutral paper ground with pastel blue action, pastel yellow leader accents and deep metallic
-purple structure; the lens instrument, founder strip and chart guide use deliberate inverted surfaces
-(warm paper on dark, deep purple on light). Motion is restrained and reduced-motion safe: scroll
-progress, one hero entrance, major-section reveals, count-up values, quick-card tilt and quiet hover
-feedback. Vercel Web Analytics, Speed Insights, Open Graph/Twitter metadata, robots, sitemap and JSON-LD
-are enabled. Routes are path-based (`/lens`, `/method`, `/model/:slug`, …) with build-time route shells
-and legacy `#/...` rewrites. A persisted **Private benchmarks only** mode restricts scoring to
-controlled held-out suites, provider telemetry and modeled proxies. See `DESIGN.md` for the current
-visual system. The product, data and scoring sections below remain canonical; the original
-visual-system section is retained as baseline history. Where the old visual description conflicts with
-`DESIGN.md`, `DESIGN.md` wins for visuals.
+**Design status:** The live app uses **The Mineral Instrument** (11 November 2026): deep ink-green
+ground, bone paper, patina-green action, aged-brass leader accents and Instrument Serif display type
+over Archivo and IBM Plex Mono. Dark is the default theme; the light theme is bone paper with deep
+ink-green structure. The site has a readable type floor, paper instruments, one deep ink-green
+receipt/formula signature per page, six alternate leaderboards, cost/performance + time/performance
+charts and a founder section for AI_Luffy (@KlockSmith009). Carbon is marked publicly available. The
+lens instrument, founder strip
+and chart guide use deliberate inverted surfaces (bone on dark, deep ink-green on light). Motion is
+restrained and reduced-motion safe: scroll progress, one hero entrance, major-section reveals, count-up
+values, quick-card tilt and quiet hover feedback. Vercel Web Analytics, Speed Insights, Open
+Graph/Twitter metadata, robots, sitemap and JSON-LD are enabled. Routes are path-based (`/lens`,
+`/method`, `/model/:slug`, …) with build-time route shells and legacy `#/...` rewrites. A persisted
+**Private benchmarks only** mode restricts scoring to controlled held-out suites, provider telemetry
+and modeled proxies. See `DESIGN.md` for the current visual system. The product, data and scoring
+sections below remain canonical; the original visual-system section is retained as baseline history.
+Where the old visual description conflicts with `DESIGN.md`, `DESIGN.md` wins for visuals.
 
 This file is the handoff for future work. It records the product rules, scoring methods, data
 semantics, current interactions, chart behaviour, visual system history and known caveats. A redesign

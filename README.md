@@ -2,13 +2,13 @@
 
 **A leaderboard that shows its work.**
 
-**Current visual world:** **The Calibration Desk, warm paper / pastel blue / yellow / metallic purple**
-— dark is the default, with a warm-neutral ground, pastel blue action, pastel yellow leader accents and
-a deep metallic purple structure. The palette uses an explicit 60-30-10 distribution and inverted
-surfaces: the lens instrument, founder strip and chart guide are warm paper on dark and deep purple on
-light. Motion is restrained: a hero entrance, scroll progress, major-section reveals, count-up values,
-a private-benchmark switch and quiet hover feedback, all reduced-motion safe. See
-[`DESIGN.md`](DESIGN.md) for the design system.
+**Current visual world:** **The Mineral Instrument, bone / ink-green / aged brass / patina** — dark is
+the default, with a deep ink-green ground, bone paper, patina-green action, aged-brass leader accents
+and Instrument Serif display type over Archivo and IBM Plex Mono. The palette uses an explicit
+60-30-10 distribution and inverted surfaces: the lens instrument, founder strip and chart guide are
+bone on dark and deep ink-green on light. Motion is restrained: a hero entrance, scroll progress,
+major-section reveals, count-up values, a private-benchmark switch and quiet hover feedback, all
+reduced-motion safe. See [`DESIGN.md`](DESIGN.md) for the design system.
 
 **Live:** https://signal-leaderboard.vercel.app/
 

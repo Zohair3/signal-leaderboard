@@ -1,4 +1,4 @@
-# DESIGN.md — Signal, the Calibration Desk (pastel blue / yellow / metallic purple)
+# DESIGN.md - Signal, the Mineral Instrument (bone / ink-green / aged brass / patina)
 
 Supersedes the neutral paper/spruce professional pass. Product truth (data, scoring, routes, chart
 measures, caveats) is unchanged except for the explicit Carbon availability update. This file
@@ -6,8 +6,8 @@ documents the current visual system.
 
 ## Thesis
 
-Signal is a calm analytical instrument with a distinct palette: pastel blue and pastel yellow on a
-dark metallic purple structure. Dark is the default; light is a deliberate alternate. It should feel
+Signal is a calm analytical instrument with a distinct palette: bone paper, patina green and aged
+brass on a deep ink-green structure. Dark is the default; light is a deliberate alternate. It should feel
 like a well-made research product, not a poster, a trading terminal or a generic black-and-white
 dashboard. The leaderboard is one ranking among several; the interface must make that pluralism
 obvious.
@@ -16,49 +16,51 @@ obvious.
 
 Light theme:
 
-The palette is deliberately warm-neutral, not clinical blue-grey. Blue carries trust and action,
-yellow carries attention and the leader, purple carries depth and editorial authority. The 60-30-10
-distribution is explicit: roughly 60% neutral ground/raised paper, 30% metallic purple structure,
-10% pastel blue and yellow accents.
+The palette is a mineral instrument: deep ink-green structure, bone paper, aged brass and patina
+celadon. It borrows from laboratory brass, enamel dials and archival paper rather than the default
+SaaS blue-grey. The 60-30-10 distribution is explicit: roughly 60% bone/ink-green neutrals, 30% deep
+mineral structure, 10% brass and celadon accents.
 
-Light theme:
+Light theme — “Bone & Ink”:
 
-- ground `#F4F2EC` · raised `#FCFAF5` · sunk `#E9E5DC` · deep `#DCD5C9`
-- ink `#1F172B` · ink-2 `#3B2F4E` · ink-3 `#5C5070` · ink-4 `#6B5F7D`
-- line `#DDD7CC` · strong `#C9C0B2`
-- signal / accent `#4659C9` (deep pastel blue for light-surface contrast) · soft `#E7EBFF`
-- deep metallic purple structure `#241A38` / `#33254A`
-- inverted surface `#241A38` · inverted ink `#F6F1E7` · inverted accent `#F2D184`
-- support: olive `#806000`, rust `#9A3F05`, sky `#2F6F8F`, violet `#6D4A9E`, rose `#9D174D`
+- ground `#F2EBDD` · raised `#FAF6EC` · sunk `#E6DECD` · deep `#D9CFBC`
+- ink `#101A16` · ink-2 `#2A3832` · ink-3 `#4E5D56` · ink-4 `#56615A`
+- line `#DCD3C3` · strong `#C7BBA7`
+- signal / action `#2F6F5E` (patina green) · soft `#E3EFE8`
+- leader / highlight `#785A25` (dark brass)
+- deep mineral structure `#101A16` / `#1A2823`
+- inverted surface `#101A16` · inverted ink `#F2EBDD` · inverted accent `#D2AE6D`
+- support: rust `#8F4528`, blue `#3C6E8F`, violet `#6D5A82`, rose `#8F4F5A`
 
-Dark theme (default):
+Dark theme (default) — “Deep Mineral”:
 
-- ground `#14101C` · raised `#1E172A` · sunk `#0C0912` · deep `#2A1F3D`
-- ink `#F6F1E7` · ink-2 `#DCD2EA` · ink-3 `#B6A9C9` · ink-4 `#9A8BB1`
-- line `#2E2540` · strong `#493A62`
-- signal / accent `#A9C7FF` (pastel blue) · soft `#2A2440`
-- deep metallic purple structure `#0C0912` / `#171120`
-- inverted surface `#F3EEE4` · inverted ink `#1B1428` · inverted accent `#6D4A9E`
-- support: yellow `#F2D184`, sky `#8FD8FF`, violet `#C7A9FF`, rose `#F9A8D4`
+- ground `#0E1513` · raised `#16201D` · sunk `#080D0B` · deep `#1E2C27`
+- ink `#F2EBDD` · ink-2 `#D8D0BF` · ink-3 `#B3AA98` · ink-4 `#9A9284`
+- line `#27332E` · strong `#3D4C45`
+- signal / action `#A8C6B7` (celadon) · soft `#1C2A25`
+- leader / highlight `#D2AE6D` (aged brass)
+- deep mineral structure `#080D0B` / `#111A16`
+- inverted surface `#F2EBDD` · inverted ink `#101A16` · inverted accent `#8A6A2F`
+- support: rust `#D98B6A`, blue `#9DBFD4`, violet `#B9A7C9`, rose `#D4A3A8`
 
 Rules:
 
-- Blue is action, live, selected and links. Yellow is the leader/highlight and the primary inverted
-  accent on dark panels. Metallic purple carries structure, depth and the score receipt.
+- Patina green is action, live, selected and links. Aged brass is the leader/highlight and the primary
+  inverted accent on dark panels. Deep ink-green carries structure, depth and the score receipt.
 - **Inverted colourism is a rhythm, not a theme flip.** In the dark theme the lens instrument, the
-  founder strip and the chart guide become warm paper panels. In the light theme the same surfaces
-  become deep metallic purple panels. This is a deliberate foreground/background inversion used to
-  create depth and reading rhythm; the rest of the page stays in its own theme.
-- Deep metallic purple surfaces are reserved for: masthead, footer, score receipt, formula card, one
+  founder strip and the chart guide become bone panels. In the light theme the same surfaces become
+  deep ink-green panels. This is a deliberate foreground/background inversion used to create depth
+  and reading rhythm; the rest of the page stays in its own theme.
+- Deep mineral surfaces are reserved for: masthead, footer, score receipt, formula card, one
   quick-pick callout, the closing transparency highlight, the light-theme lens/founder/chart-guide
   inversion and the dark-theme transparency card.
-- Chart cubes use a pastel blue ramp (`--chart-cube-top/front/side`) with a pastel yellow leader
-  outline. Scatter charts keep creator colours as data marks; dark-theme dots get a light outline so
-  they stay visible.
-- Summary bars (rail, ledger, compare anatomy) use one muted blue accent; the dimension dot carries
-  the identity. No rainbow bars in tables.
-- The Carbon `PUBLIC` badge and `Publicly available` status use the teal support colour; teal means
-  availability, not open weights.
+- Chart cubes use a celadon ramp (`--chart-cube-top/front/side`) with a brass leader outline.
+  Scatter charts keep creator colours as data marks; dark-theme dots get a light outline so they stay
+  visible.
+- Summary bars (rail, ledger, compare anatomy) use one patina accent; the dimension dot carries the
+  identity. No rainbow bars in tables.
+- The Carbon `PUBLIC` badge and `Publicly available` status use the teal/patina support colour; teal
+  means availability, not open weights.
 - Default theme is dark. The inline boot script and the React default both resolve to dark before the
   app paints.
 - All foreground/background pairs were checked with axe in both themes; light `ink-4`, `olive`,
@@ -66,11 +68,12 @@ Rules:
 
 ## Type
 
-- Display/UI/body: **Archivo Variable** (400–800), sentence case.
+- Display: **Instrument Serif** (400, regular + italic) for hero h1, page h1, model h1, major section
+  h2, lens names, founder name and footer tagline. The italic cut carries the emphasized word.
+- UI/body: **Archivo Variable** (400–800), sentence case.
 - Data/metadata: **IBM Plex Mono** (400/500/600), tabular figures.
-- Page h1: `clamp(34px, 4.2vw, 46px)`; tablet `clamp(38px, 6vw, 46px)`; phone `clamp(40px, 13.8vw, 54px)`.
-- Model h1: `clamp(44px, 4.6vw, 64px)`.
-- Section h2: 20–44px depending on role; no 90–100px billboards.
+- Hero h1: `clamp(38px, 5vw, 58px)`; page h1: `clamp(32px, 4.2vw, 50px)`; model h1:
+  `clamp(44px, 4.6vw, 64px)`; section h2: 20–44px depending on role.
 - Body 15px / 1.55. Secondary 12–13px.
 - **Type floor: no text below 10px.** Mono eyebrows 11–11.5px; table heads 11.5px; metadata 10.5–11px.
 - Uppercase mono labels use 0.04–0.14em tracking; never stack tiny caps for body copy.
@@ -81,7 +84,7 @@ Radius 2px chips/inputs · 3px sm · 4px cards/modules · 6px lg. Borders 1px li
 section rules. Depth is layered, not glossy: a 1px inner highlight, a soft offset shadow and an
 inverted surface carry the hierarchy. `--shadow-sm` sits on paper instruments; `--shadow-md` on the
 lens instrument, quick cards on hover and inverted panels; `--shadow-lg` only for the floating
-compare tray. The page grid is 80px at 3% pastel blue ink — a faint calibration texture, not graph
+compare tray. The page grid is 80px at 3% patina ink - a faint calibration texture, not graph
 paper. No decorative glows, glass, texture overlays or gradient spectacle.
 
 ## Layout
@@ -91,7 +94,7 @@ paper. No decorative glows, glass, texture overlays or gradient spectacle.
 - 64px deep-metallic-purple masthead in both themes: brand, nav, snapshot date, theme toggle, Lens Studio button.
   At ≤1100px the date and lens profile name hide; at ≤720px the lens label hides.
 - Leaderboard: hero copy + compact lens bar (name, three group chips, private-only switch, two
-  links); full-width board heading; compact quick-pick strip; filter deck; pastel table with raised
+  links); full-width board heading; compact quick-pick strip; filter deck; bone table with raised
   head and 2px ink rule. The full control rail was removed; the board is one full-width column and the
   fine-tune controls live on `/lens` and in the studio. The score-anatomy column is merged into the
   Signal cell as a small contribution bar.
@@ -113,8 +116,9 @@ paper. No decorative glows, glass, texture overlays or gradient spectacle.
 - Charts: one bordered console; seven mono segmented tabs (Volume field, Smart/cheap/fast,
   Cost/performance, Time/performance, Human gap, Rank stability, Provider lottery); paper plot;
   readable SVG labels with paper halos; right-hand "How to read it" notes.
-- Founders: a proper but compact section at the bottom of the leaderboard with a dark metallic purple
-  founder strip, display name AI_Luffy, X handle `@KlockSmith009`, and a follow CTA. The footer
+- Founders: a proper but compact section at the bottom of the leaderboard with an inverted founder
+  strip (bone on dark, deep ink-green on light), display name AI_Luffy, X handle `@KlockSmith009`, and
+  a follow CTA. The footer
   repeats the X link on every page.
 
 ## Motion
@@ -141,7 +145,7 @@ One authored moment, then quiet feedback.
 
 - WCAG 2.2 AA text pairs; `--ink-3` is the floor for small secondary text, never `--ink-4`.
 - `:focus-visible` = 2px outline with 2px offset everywhere; on ink surfaces the ring switches to the
-  pastel lavender night accent so it stays visible in both themes.
+  bone/brass night accent so it stays visible in both themes.
 - Tap targets ≥ 44px on mobile; table rows ≥ 44px; horizontal table/ledger scroll is contained.
 - 64/64 route × viewport × theme checks: 0 console errors, 0 horizontal overflow.
 - axe `color-contrast`: 0 violations on the root, lens and model pages in both themes.
@@ -168,8 +172,8 @@ One authored moment, then quiet feedback.
 ## Components
 
 Scroll-progress readout · masthead · snapshot tag · lens button · filter chips (active blue; dark
-theme pastel blue) · pastel table head + zebra · inverted compact lens instrument · paper lens
-summary · paper model rank card · deep metallic purple score receipt · light compare tray · chart
+theme patina green) · bone table head + zebra · inverted compact lens instrument · paper lens
+summary · paper model rank card · deep ink-green score receipt · light compare tray · chart
 console with inverted reading guide · switchable alternate-board panel · Carbon public badge ·
 inverted founder strip with X link · source cards · evidence strips · method anchor strip · mobile
 drawer.
@@ -177,7 +181,7 @@ drawer.
 ## Waivers from anti-slop detectors
 
 - 80px calibration grid at 2.8% royal ink: functional measurement metaphor, not decorative graph paper.
-- One inverted transparency card per theme (deep royal on light, pastel on dark): deliberate emphasis
+- One inverted transparency card per theme (deep ink-green on light, bone on dark): deliberate emphasis
   of the "weights are visible" claim, not a random surface.
 - Arrow glyphs on source/CTA links: consistent external-link/action affordance.
 - No other waivers; the pass removed the black/white palette, the neutral grey world, the rainbow

@@ -376,7 +376,7 @@
 .head-to-head__vs {
   background: var(--signal);
   color: var(--on-accent);
-  border: 1px solid color-mix(in srgb, var(--signal) 70%, #241a38);
+  border: 1px solid color-mix(in srgb, var(--signal) 70%, var(--night));
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
   font-weight: 600;
@@ -469,6 +469,14 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
+}
+.formula-block.formula-block--dark {
+  background: var(--night-2);
+  border-color: rgba(241, 237, 220, 0.2);
+  border-left-color: var(--night-accent);
+}
+.formula-block.formula-block--dark code {
+  color: var(--night-accent);
 }
 .method-step__n {
   font-family: var(--font-mono);
@@ -1079,8 +1087,8 @@
   color: var(--paper);
   border-color: var(--line-strong);
 }
-:root[data-theme="dark"] .transparency-card--weight .weight-chip__value { color: #241a38; }
-:root[data-theme="dark"] .transparency-card--weight > svg { color: #241a38; }
+:root[data-theme="dark"] .transparency-card--weight .weight-chip__value { color: var(--invert-ink); }
+:root[data-theme="dark"] .transparency-card--weight > svg { color: var(--invert-ink); }
 
 .profile-tab span { color: var(--ink-3); }
 :root[data-theme="dark"] .chart-point circle:last-of-type {
@@ -1135,10 +1143,10 @@
   align-items: center;
   margin-top: 20px;
   padding: 24px 26px;
-  border: 1px solid #4a3a63;
+  border: 1px solid var(--invert-line);
   border-radius: var(--radius);
-  background: #241a38;
-  color: #f4f0ff;
+  background: var(--invert-surface);
+  color: var(--invert-ink);
   text-decoration: none;
   transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -1147,14 +1155,14 @@
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg, #9fc2ff, #ffe08a);
+  background: linear-gradient(90deg, var(--invert-signal), var(--invert-accent));
 }
 .founder-card__role {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #9fc2ff;
+  color: var(--invert-signal);
 }
 .founder-card__name {
   font-size: 28px;
@@ -1169,14 +1177,14 @@
   font-family: var(--font-mono);
   font-size: 18px;
   font-weight: 600;
-  color: #ffe08a;
+  color: var(--invert-accent);
 }
 .founder-card__copy {
   grid-column: 1;
   max-width: 64ch;
   font-size: 13px;
   line-height: 1.55;
-  color: #b7a9d6;
+  color: var(--invert-muted);
 }
 .founder-card__cta {
   grid-column: 2;
@@ -1185,8 +1193,8 @@
   align-items: center;
   gap: 7px;
   padding: 9px 12px;
-  border: 1px solid #ffe08a;
-  color: #ffe08a;
+  border: 1px solid var(--invert-accent);
+  color: var(--invert-accent);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.05em;
@@ -1195,10 +1203,13 @@
 }
 .founder-card:hover {
   transform: translateY(-2px);
-  border-color: #9fc2ff;
+  border-color: var(--invert-signal);
   box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.6);
 }
-.founder-card:hover .founder-card__cta { background: #ffe08a; color: #241a38; }
+.founder-card:hover .founder-card__cta {
+  background: var(--invert-accent);
+  color: var(--invert-surface);
+}
 @media (max-width: 720px) {
   .founder-card { grid-template-columns: 1fr; grid-template-rows: none; }
   .founder-card__cta { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
@@ -1594,4 +1605,41 @@ select {
   .scroll-progress {
     display: none !important;
   }
+}
+
+/* Editorial display face: Instrument Serif carries the major headings only.
+   Data, controls and body copy stay Archivo / IBM Plex Mono. */
+.hero-copy h1,
+.page-hero h1,
+.model-identity h1,
+.board-heading h2,
+.alternate-boards__head h2,
+.chart-section__head h2,
+.method-section__head h2,
+.data-section__head h2,
+.compare-section__head h2,
+.founders-section__head h2,
+.lens-cover__name,
+.compact-lens__title h2,
+.founder-card__name,
+.site-footer__tagline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.hero-copy h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 0.86;
+}
+.page-hero h1 {
+  font-size: clamp(32px, 4.2vw, 50px);
+}
+.board-heading h2 {
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+.hero-copy h1 em,
+.page-hero h1 em {
+  font-style: italic;
+  color: var(--signal);
 }

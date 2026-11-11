@@ -4,8 +4,8 @@
   "description": "A transparent, customizable AI model leaderboard. Cohort percentiles, human preference, provider spread, honest time and cost.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#14101c",
-  "theme_color": "#14101c",
+  "background_color": "#0e1513",
+  "theme_color": "#0e1513",
   "icons": [
     {
       "src": "/favicon.svg",
