@@ -3,6 +3,7 @@ import {
   DIMENSION_BY_ID,
   GROUP_META,
   METRICS,
+  isPrivateMetric,
   type DimensionGroup,
   type DimensionId,
 } from './benchmarks'
@@ -78,6 +79,12 @@ export interface Profile {
   coveragePenalty: number
   voice: VoiceId
   openOnly: boolean
+  /**
+   * Score only private evidence: controlled held-out suites, provider
+   * telemetry and modeled proxies. Public benchmarks, human votes, list
+   * prices and model specs stay in the mix but are excluded from the score.
+   */
+  privateOnly: boolean
 }
 
 export interface ProfilePreset {
@@ -443,8 +450,15 @@ function defaultBenchmarkShares(voice: VoiceId): Record<string, number> {
 }
 
 /** Every metric that can carry a score. Display-only metrics are excluded. */
-export function scoredMetricIds(): string[] {
-  return DIMENSIONS.flatMap((dimension) => dimension.metrics)
+export function scoredMetricIds(privateOnly = false): string[] {
+  const ids = DIMENSIONS.flatMap((dimension) => dimension.metrics)
+  if (!privateOnly) return ids
+  return ids.filter((id) => isPrivateMetric(METRICS[id]))
+}
+
+/** Scored metrics whose provenance is private (held-out, provider or modeled). */
+export function privateMetricIds(): string[] {
+  return scoredMetricIds(true)
 }
 
 /**
@@ -1144,6 +1158,7 @@ export const DEFAULT_PROFILE: Profile = (() => {
     coveragePenalty: 12,
     voice: 'balanced',
     openOnly: false,
+    privateOnly: false,
   }
 })()
 
@@ -1163,6 +1178,7 @@ export function applyPreset(id: PresetId): Profile {
     coveragePenalty: preset.coveragePenalty,
     voice: preset.voice,
     openOnly: false,
+    privateOnly: false,
   }
 }
 
@@ -1175,6 +1191,28 @@ export function normalizeWeights(weights: WeightMap): WeightMap {
       (Math.max(0, weights[dimension.id]) / total) * 100,
     ]),
   ) as WeightMap
+}
+
+/**
+ * Dimension weights the score actually uses. In private-only mode, dimensions
+ * with no private evidence are removed and the remaining weights are
+ * renormalised to 100 so the board stays on a comparable scale.
+ */
+export function scoringWeights(profile: Profile): WeightMap {
+  if (!profile.privateOnly) return normalizeWeights(profile.weights)
+  const weights = {} as WeightMap
+  for (const dimension of DIMENSIONS) {
+    const hasPrivate = dimension.metrics.some((metricId) =>
+      isPrivateMetric(METRICS[metricId]),
+    )
+    weights[dimension.id] = hasPrivate ? Math.max(0, profile.weights[dimension.id]) : 0
+  }
+  const total = DIMENSIONS.reduce((sum, dimension) => sum + weights[dimension.id], 0)
+  if (!total) return weights
+  for (const dimension of DIMENSIONS) {
+    weights[dimension.id] = (weights[dimension.id] / total) * 100
+  }
+  return weights
 }
 
 export interface AssistantUseCase {
@@ -1319,6 +1357,7 @@ export function buildAssistedProfile(choices: AssistantChoices): Profile {
     coveragePenalty,
     voice: choices.voice,
     openOnly: choices.openOnly,
+    privateOnly: false,
   }
 }
 
@@ -1333,6 +1372,7 @@ export function profileIsCustomized(profile: Profile): boolean {
     weightDelta ||
     profile.voice !== preset.voice ||
     profile.coveragePenalty !== preset.coveragePenalty ||
-    profile.openOnly
+    profile.openOnly ||
+    profile.privateOnly
   )
 }

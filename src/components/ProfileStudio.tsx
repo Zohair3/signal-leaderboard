@@ -37,7 +37,9 @@ import {
   DIMENSION_BY_ID,
   GROUP_META,
   METRICS,
+  PROVENANCE,
   getMetricValue,
+  isPrivateMetric,
   type BenchmarkTier,
   type DimensionGroup,
   type DimensionId,
@@ -63,6 +65,8 @@ import {
   lensTotals,
   metricDefaultWeight,
   normalizeWeights,
+  privateMetricIds,
+  scoringWeights,
   profileIsCustomized,
   recommendedBenchmarkMix,
   resetBenchmarkMix,
@@ -84,6 +88,7 @@ import {
   type WeightMode,
 } from '../lib/profiles'
 import { formatMixPct, formatPct } from '../lib/format'
+import { trackEvent } from '../lib/analytics'
 import { useEscape, useLockBody } from '../lib/hooks'
 import { MODELS } from '../lib/models'
 import { ProvenanceBadge, ScoreBar } from './ui'
@@ -589,6 +594,7 @@ function BenchmarkMixRow({
   value,
   recommended,
   gap,
+  privateOnly,
   onApplyGap,
   onChange,
   onInspect,
@@ -597,6 +603,7 @@ function BenchmarkMixRow({
   value: number
   recommended: number
   gap: number
+  privateOnly: boolean
   onApplyGap: () => void
   onChange: (value: number) => void
   onInspect: () => void
@@ -605,13 +612,29 @@ function BenchmarkMixRow({
   const coverage = MODELS.filter((model) => getMetricValue(model, metric) != null).length
   const dimensionLabel = DIMENSION_BY_ID[metric.dimension].shortLabel
   const inputId = `benchmark-mix-${metric.id}`
+  const privateMetric = isPrivateMetric(metric)
+  const excluded = privateOnly && !privateMetric
 
   return (
-    <div className={`benchmark-mix-row${rounded === 0 ? ' is-muted' : ''}`}>
+    <div
+      className={`benchmark-mix-row${rounded === 0 ? ' is-muted' : ''}${
+        excluded ? ' is-excluded' : ''
+      }`}
+      title={excluded ? 'Kept in your mix, but excluded from the score while private-only is on.' : undefined}
+    >
       <div className="benchmark-mix-row__head">
         <label htmlFor={inputId} className="benchmark-mix-row__label">
           <span className="benchmark-mix-row__name">{metric.shortLabel}</span>
           <TierBadge tier={metric.tier ?? 'core'} />
+          {privateMetric && (
+            <span
+              className="tiny-tag tiny-tag--private"
+              title={PROVENANCE[metric.kind].description}
+            >
+              private
+            </span>
+          )}
+          {excluded && <span className="tiny-tag tiny-tag--ignored">ignored</span>}
           {metric.isNew && <span className="tiny-tag">new</span>}
           <span
             className="benchmark-mix-row__coverage"
@@ -690,6 +713,9 @@ function BenchmarkMixEditor({
     0,
   )
   const activeCount = scoredMetricIds().filter((id) => (mix[id] ?? 0) > 0).length
+  const privateIds = privateMetricIds()
+  const privateCount = privateIds.length
+  const publicCount = scoredMetricIds().length - privateCount
   const gap = 100 - total
   const balanced = Math.abs(gap) < 0.001
   const recommended = recommendedBenchmarkMix(profile.voice)
@@ -700,7 +726,10 @@ function BenchmarkMixEditor({
         (sum, id) =>
           sum +
           DIMENSION_BY_ID[id].metrics.reduce(
-            (inner, metricId) => inner + Math.max(0, mix[metricId] ?? 0),
+            (inner, metricId) => {
+              if (profile.privateOnly && !isPrivateMetric(METRICS[metricId])) return inner
+              return inner + Math.max(0, mix[metricId] ?? 0)
+            },
             0,
           ),
         0,
@@ -749,7 +778,9 @@ function BenchmarkMixEditor({
           <div className="benchmark-mix__total">
             <b>{formatMixPct(total)}</b>
             <span>
-              {scoredMetricIds().length} scored benchmarks · blend any number · total must reach 100%
+              {profile.privateOnly
+                ? `${privateCount} private benchmarks · public evidence ignored · total must reach 100%`
+                : `${scoredMetricIds().length} scored benchmarks · blend any number · total must reach 100%`}
             </span>
           </div>
         </div>
@@ -819,6 +850,23 @@ function BenchmarkMixEditor({
           Active only
           <b>{activeCount}</b>
         </button>
+        <button
+          type="button"
+          className={`benchmark-mix__active-toggle benchmark-mix__private-toggle${
+            profile.privateOnly ? ' is-active' : ''
+          }`}
+          onClick={() => {
+            const next = !profile.privateOnly
+            onChange({ ...profile, privateOnly: next })
+            trackEvent('filter_private_only', { active: next, surface: 'benchmark_mix' })
+          }}
+          aria-pressed={profile.privateOnly}
+          title="Score only controlled held-out evaluations, provider telemetry and modeled proxies"
+        >
+          <Lock size={11} />
+          Private only
+          <b>{privateCount}</b>
+        </button>
       </div>
 
       {groups.map(({ group, dimensions, rawTotal }) => (
@@ -851,6 +899,7 @@ function BenchmarkMixEditor({
                   value={mix[metric.id] ?? 0}
                   recommended={recommended[metric.id] ?? 0}
                   gap={gap}
+                  privateOnly={profile.privateOnly}
                   onApplyGap={() =>
                     onChange(
                       setBenchmarkMixShare(
@@ -881,8 +930,9 @@ function BenchmarkMixEditor({
         <div className="benchmark-mix__derived-copy">
           <span className="eyebrow">Derived category split</span>
           <p>
-            Category and parameter shares are calculated from this mix and always total 100. Edit
-            them directly in Category &amp; parameter mode.
+            {profile.privateOnly
+              ? 'Private-only is on. These bars show the private share of the mix; public benchmarks stay in the mix but are ignored by the score.'
+              : 'Category and parameter shares are calculated from this mix and always total 100. Edit them directly in Category & parameter mode.'}
           </p>
         </div>
         <div className="benchmark-mix__derived-bars">
@@ -908,12 +958,12 @@ function BenchmarkMixEditor({
         </div>
       </div>
 
-      <p className="benchmark-mix__note">
+      <p className={`benchmark-mix__note${profile.privateOnly ? ' is-private' : ''}`}>
         <Info size={12} />
         <span>
-          Only scored benchmarks appear here. Display-only metrics (MMLU-Pro, CWE-Bench,
-          DeepSEC-Bench, CyberGym and the standard monthly bill) are not part of the score. A
-          missing benchmark is never treated as zero.
+          {profile.privateOnly
+            ? `Private-only is on. ${privateCount} private signals are scored; ${publicCount} public signals, human votes, list prices and specs stay in the mix but do not affect the score. Dimensions with no private evidence are excluded and the remaining dimension weights are renormalised.`
+            : 'Only scored benchmarks appear here. Display-only metrics (MMLU-Pro, CWE-Bench, DeepSEC-Bench, CyberGym and the standard monthly bill) are not part of the score. A missing benchmark is never treated as zero.'}
         </span>
       </p>
     </div>
@@ -1381,7 +1431,7 @@ export function ProfileControls({
               onChange={(event) => {
                 if (event.target.value === 'custom') return
                 const next = applyPreset(event.target.value as Exclude<Profile['preset'], 'custom'>)
-                change({ ...next, openOnly: profile.openOnly })
+                change({ ...next, openOnly: profile.openOnly, privateOnly: profile.privateOnly })
               }}
             >
               {profile.preset === 'custom' && <option value="custom">Custom lens</option>}
@@ -1409,7 +1459,7 @@ export function ProfileControls({
                 className={`preset-card${selected ? ' is-selected' : ''}`}
                 onClick={() => {
                   const next = applyPreset(candidate.id)
-                  change({ ...next, openOnly: profile.openOnly })
+                  change({ ...next, openOnly: profile.openOnly, privateOnly: profile.privateOnly })
                 }}
               >
                 <span className="preset-card__top">
@@ -1532,6 +1582,18 @@ export function ProfileControls({
         description="Filter the board to downloadable or self-hostable models."
       />
 
+      {(!dense || !mixMode) && (
+        <Toggle
+          checked={profile.privateOnly}
+          onChange={(privateOnly) => {
+            onChange({ ...profile, privateOnly })
+            trackEvent('filter_private_only', { active: privateOnly, surface: 'lens' })
+          }}
+          label="Private benchmarks only"
+          description="Score only controlled held-out evaluations, provider telemetry and modeled proxies. Public benchmarks, human votes, prices and specs are ignored."
+        />
+      )}
+
       <div className="profile-actions">
         {onOpenAssistant && (
           <button
@@ -1566,7 +1628,7 @@ export function ProfileControls({
           className="text-button"
           onClick={() => {
             const next = profile.preset === 'custom' ? { ...DEFAULT_PROFILE } : applyPreset(profile.preset)
-            change({ ...next, openOnly: profile.openOnly })
+            change({ ...next, openOnly: profile.openOnly, privateOnly: profile.privateOnly })
           }}
         >
           <RotateCcw size={12} />
@@ -1596,14 +1658,14 @@ export function ProfileSummary({
   showBenchmarkLink?: boolean
   buttonLabel?: string
 }) {
-  const normalized = normalizeWeights(profile.weights)
+  const normalized = scoringWeights(profile)
   const top = [...DIMENSIONS]
     .sort((a, b) => normalized[b.id] - normalized[a.id])
     .slice(0, 3)
   const resolved = lensIsValid(profile.shares)
   const mixMode = profile.shares.weightMode === 'benchmarks'
   const mixTop = mixMode
-    ? scoredMetricIds()
+    ? scoredMetricIds(profile.privateOnly)
         .map((id) => ({ id, value: Math.max(0, profile.shares.benchmarkMix?.[id] ?? 0) }))
         .filter((entry) => entry.value > 0)
         .sort((a, b) => b.value - a.value)
@@ -1612,7 +1674,10 @@ export function ProfileSummary({
   const groups = GROUP_ORDER.map((groupId) => ({
     id: groupId,
     label: GROUP_META[groupId].short,
-    value: profile.shares.groups[groupId],
+    value: GROUP_DIMENSIONS[groupId].reduce(
+      (sum, dimensionId) => sum + normalized[dimensionId],
+      0,
+    ),
     color: GROUP_META[groupId].color,
   }))
 
@@ -1626,10 +1691,18 @@ export function ProfileSummary({
         </span>
       </div>
       <h2 className="lens-cover__name">{profile.name}</h2>
+      {profile.privateOnly && (
+        <span className="lens-cover__private">
+          <Lock size={11} />
+          Private benchmarks only
+        </span>
+      )}
       <p className="lens-cover__copy">
-        {mixMode
-          ? 'Your score is a direct benchmark mix. Category and parameter splits are derived from it.'
-          : 'A model’s rank is not fixed. It is a claim about what matters — and this is yours.'}
+        {profile.privateOnly
+          ? 'Only private evidence is scored: controlled held-out suites, provider telemetry and modeled proxies. Public benchmarks, human votes, prices and specs are excluded; dimensions without private evidence drop out and the rest are renormalised.'
+          : mixMode
+            ? 'Your score is a direct benchmark mix. Category and parameter splits are derived from it.'
+            : 'A model’s rank is not fixed. It is a claim about what matters — and this is yours.'}
       </p>
       <div className="lens-cover__groups">
         {groups.map((group) => (
@@ -1675,7 +1748,7 @@ export function ProfileSummary({
         {buttonLabel}
       </button>
       {showBenchmarkLink && (
-        <a href="#/lens?mode=benchmarks" className="lens-cover__benchmark-link">
+        <a href="/lens?mode=benchmarks" className="lens-cover__benchmark-link">
           <SlidersHorizontal size={12} />
           Weight benchmarks directly
           <ArrowRight size={11} />

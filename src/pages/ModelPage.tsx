@@ -55,7 +55,7 @@ import {
   providerTimeSpread,
   taskCost,
 } from '../lib/operations'
-import { normalizeWeights, type Profile } from '../lib/profiles'
+import { scoringWeights, type Profile } from '../lib/profiles'
 import type { ScoreSet, ScoredModel } from '../lib/scoring'
 import type { Model, ProviderRow } from '../lib/types'
 import { ProviderLottery, RadarChart } from '../components/charts'
@@ -498,7 +498,7 @@ function ProviderSection({ result, scoreSet }: { result: ScoredModel; scoreSet: 
             endpoint is representative; it means the provider lottery is unmeasured here. We leave
             it blank rather than invent a range.
           </p>
-          <a href="#/method" className="text-link">
+          <a href="/method" className="text-link">
             Why provider spread matters
             <ArrowRight size={12} />
           </a>
@@ -506,7 +506,7 @@ function ProviderSection({ result, scoreSet }: { result: ScoredModel; scoreSet: 
         <div className="provider-gap__examples">
           <span className="eyebrow">What a spread looks like</span>
           {examples.map(({ candidate, spread: exampleSpread, range }) => (
-            <a key={candidate.model.slug} href={`#/model/${candidate.model.slug}`}>
+            <a key={candidate.model.slug} href={`/model/${candidate.model.slug}`}>
               <span>{candidate.model.name}</span>
               <b>{exampleSpread.toFixed(1)}×</b>
               <small>
@@ -920,7 +920,7 @@ function ArenaSection({ result, scoreSet }: { result: ScoredModel; scoreSet: Sco
             predecessor, a sibling variant, or an invented rating. Its human signal is genuinely
             missing.
           </p>
-          <a href="#/method" className="text-link">
+          <a href="/method" className="text-link">
             How missing data is handled
             <ArrowRight size={12} />
           </a>
@@ -1081,7 +1081,7 @@ export function ModelPage({
       <section className="page-shell not-found-page">
         <EmptyState eyebrow="404" title="That model is not on this board.">
           <p>The snapshot has no model with that identifier.</p>
-          <a href="#/" className="button button--dark">
+          <a href="/" className="button button--dark">
             Back to the leaderboard
             <ArrowRight size={15} />
           </a>
@@ -1096,7 +1096,7 @@ export function ModelPage({
   const clock = modelTaskClock(model)
   const monthly = monthlyCost(model)
   const availability = modelAvailability(model)
-  const normalized = normalizeWeights(profile.weights)
+  const normalized = scoringWeights(profile)
   const activeDimensions = DIMENSIONS.filter((dimension) => normalized[dimension.id] > 0)
   const receiptRows = [...activeDimensions]
     .map((dimension) => result.dimensions[dimension.id])
@@ -1156,7 +1156,7 @@ export function ModelPage({
     <>
       <section className="model-hero page-shell">
         <div className="breadcrumb">
-          <a href="#/">
+          <a href="/">
             <ArrowLeft size={13} />
             Leaderboard
           </a>
@@ -1229,7 +1229,7 @@ export function ModelPage({
                 <Copy size={14} />
                 {copied ?? 'Share model'}
               </button>
-              <a href="#/method" className="button button--ghost">
+              <a href="/method" className="button button--ghost">
                 <CircleHelp size={14} />
                 Method
               </a>
@@ -1519,7 +1519,7 @@ export function ModelPage({
               <span className="eyebrow">Nearest neighbours</span>
               <h3>Close on this lens.</h3>
             </div>
-            <a href="#/" className="text-link">
+            <a href="/" className="text-link">
               Full board
               <ArrowRight size={12} />
             </a>
@@ -1528,7 +1528,7 @@ export function ModelPage({
             {nearest.map((candidate) => (
               <a
                 key={candidate.model.slug}
-                href={`#/model/${candidate.model.slug}`}
+                href={`/model/${candidate.model.slug}`}
                 className="nearby-card"
               >
                 <div className="nearby-card__top">

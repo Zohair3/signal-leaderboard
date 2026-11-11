@@ -103,6 +103,7 @@ export function Lens({
 
       <div className="lens-page__layout">
         <section className="lens-page__editor" aria-label="Lens editor">
+          <h2 className="sr-only">Lens editor</h2>
           <ProfileControls
             profile={profile}
             onChange={onChange}
@@ -126,7 +127,7 @@ export function Lens({
             buttonLabel="Open studio"
           />
           <div className="lens-page__links">
-            <a href="#/" className="button button--dark button--wide">
+            <a href="/" className="button button--dark button--wide">
               <ArrowLeft size={13} />
               Back to the board
             </a>

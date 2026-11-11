@@ -1,13 +1,14 @@
 import {
   DIMENSIONS,
+  DIMENSION_BY_ID,
   METRICS,
   getMetricValue,
+  isPrivateMetric,
   type DimensionId,
   type MetricDef,
 } from './benchmarks'
 import {
   DEFAULT_PROFILE,
-  normalizeWeights,
   VOICE_OPTIONS,
   type Profile,
   type WeightMap,
@@ -137,25 +138,18 @@ interface DimensionScores {
   totalWeight: number
 }
 
+function activeMetricIds(profile: Profile, dimensionId: DimensionId): string[] {
+  const ids = DIMENSION_BY_ID[dimensionId].metrics
+  if (!profile.privateOnly) return ids
+  return ids.filter((metricId) => isPrivateMetric(METRICS[metricId]))
+}
+
 function scoreDimensions(prepared: PreparedScores): DimensionScores {
-  const { profile, metrics } = prepared
-  const normalized = normalizeWeights(profile.weights)
+  const { profile } = prepared
   const dimensions = {} as Record<DimensionId, DimensionResult>
-  const totalWeight = DIMENSIONS.reduce(
-    (sum, dimension) => sum + Math.max(0, profile.weights[dimension.id]),
-    0,
-  )
-  const availableWeight = DIMENSIONS.reduce((sum, dimension) => {
-    if (profile.weights[dimension.id] <= 0) return sum
-    const hasScore = dimension.metrics.some(
-      (metricId) => metrics[metricId]?.percentiles != null,
-    )
-    // Full availability is checked below per model; this is only a placeholder.
-    return sum + (hasScore ? profile.weights[dimension.id] : 0)
-  }, 0)
 
   const dimensionResults = DIMENSIONS.map((dimension) => {
-    const metricResults = dimension.metrics.map((metricId) => {
+    const metricResults = activeMetricIds(profile, dimension.id).map((metricId) => {
       const metric = METRICS[metricId]
       const effectiveWeight = metricWeightFor(profile, metricId, metric.weight)
       return {
@@ -174,8 +168,14 @@ function scoreDimensions(prepared: PreparedScores): DimensionScores {
         (sum, item) => sum + item.effectiveWeight,
         0,
       ),
+      // A dimension with no active evidence is excluded from private-only
+      // scoring, and its weight is redistributed across the dimensions that
+      // still have evidence.
+      weight: metricResults.length ? Math.max(0, profile.weights[dimension.id]) : 0,
     }
   })
+
+  const totalWeight = dimensionResults.reduce((sum, item) => sum + item.weight, 0)
 
   // The caller fills raw values and percentiles per model. This shared scaffold
   // keeps dimension weights and definitions in one place.
@@ -185,8 +185,8 @@ function scoreDimensions(prepared: PreparedScores): DimensionScores {
       score: null,
       evidence: 0,
       metrics: item.metricResults,
-      weight: profile.weights[item.dimension.id],
-      weightShare: normalized[item.dimension.id],
+      weight: item.weight,
+      weightShare: totalWeight > 0 ? (item.weight / totalWeight) * 100 : 0,
       contribution: 0,
       finalContribution: 0,
     }
@@ -195,8 +195,8 @@ function scoreDimensions(prepared: PreparedScores): DimensionScores {
   return {
     dimensions,
     rawScore: 0,
-    coverage: totalWeight ? availableWeight / totalWeight : 0,
-    availableWeight,
+    coverage: 0,
+    availableWeight: 0,
     totalWeight,
   }
 }
@@ -214,7 +214,8 @@ function scoreModel(
 
   for (const dimension of DIMENSIONS) {
     const base = scaffold.dimensions[dimension.id]
-    const metricResults = dimension.metrics.map((metricId) => {
+    const metricResults = base.metrics.map((item) => {
+      const metricId = item.metric.id
       const preparedMetric = metrics[metricId]
       const raw = getMetricValue(model, METRICS[metricId])
       const percentile =
@@ -250,8 +251,9 @@ function scoreModel(
           ) / availableMetricWeight
         : null
     const evidence = totalMetricWeight > 0 ? availableMetricWeight / totalMetricWeight : 0
-    const weight = Math.max(0, profile.weights[dimension.id])
-    const contribution = score != null ? (weight / totalWeight) * score : 0
+    const weight = base.weight
+    const contribution =
+      score != null && totalWeight > 0 ? (weight / totalWeight) * score : 0
     if (score != null && weight > 0) {
       weightedSum += weight * score
       availableWeight += weight
@@ -373,13 +375,14 @@ function scoreWithWeights(
   weights: WeightMap,
   coveragePenalty: number,
 ): number {
-  const totalWeight = DIMENSIONS.reduce(
-    (sum, dimension) => sum + Math.max(0, weights[dimension.id]),
-    0,
-  )
+  const totalWeight = DIMENSIONS.reduce((sum, dimension) => {
+    const hasEvidence = base.dimensions[dimension.id].metrics.length > 0
+    return sum + (hasEvidence ? Math.max(0, weights[dimension.id]) : 0)
+  }, 0)
   let sum = 0
   let used = 0
   for (const dimension of DIMENSIONS) {
+    if (!base.dimensions[dimension.id].metrics.length) continue
     const score = base.dimensions[dimension.id].score
     const weight = Math.max(0, weights[dimension.id])
     if (score == null || weight <= 0) continue
@@ -414,6 +417,7 @@ export function simulateRankStability(
   const active = scoreSet.results.filter((result) =>
     DIMENSIONS.some(
       (dimension) =>
+        result.dimensions[dimension.id].metrics.length > 0 &&
         scoreSet.profile.weights[dimension.id] > 0 &&
         result.dimensions[dimension.id].score != null,
     ),

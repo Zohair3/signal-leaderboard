@@ -80,7 +80,10 @@ graph paper. No decorative glows, gloss, texture overlays or gradient spectacle.
   Best value, Fastest, Cheapest, Human-rated, Open weights. Same 32-model cohort, same evidence,
   different question. The panel shows one top-five board at a time, not six stacked cards.
 - Lens: hero + two mode cards (active = pale lavender with royal inset); editor sheet; paper summary
-  rail; one primary action.
+  rail; one primary action. The editor and the board rail expose a persisted **Private benchmarks only**
+  toggle. It scores only controlled held-out suites, provider telemetry and modeled proxies; public
+  benchmarks, human votes, prices and specs stay visible but are excluded, and dimensions without
+  private evidence drop out while the remaining weights are renormalised.
 - Model: identity + paper rank card; mono stat strip; radar + deep-royal score receipt; ledger;
   provenance. Carbon carries a teal `Publicly available` badge and a `Public API` availability label.
 - Compare: hero + four-slot builder; comparison cards fill the row (auto-fit at ≥1200px); head-to-head
@@ -113,12 +116,19 @@ No parallax, no scroll-jacking, no shimmer.
 
 ## SEO and measurement
 
+- Real paths: `/`, `/lens`, `/compare`, `/harnesses`, `/method`, `/data` and `/model/:slug`. Legacy
+  `#/...` links are rewritten to their path equivalent on load.
+- Build-time route shells carry route-specific title, description, canonical, Open Graph and Twitter
+  metadata plus a no-JavaScript summary. `scripts/postbuild-seo.mjs` emits one shell per static route
+  and per model, plus a 38-URL sitemap.
 - Canonical URL, Open Graph and Twitter `summary_large_image` metadata; 1200×630 social cover.
-- `robots.txt`, `sitemap.xml`, web manifest, and `WebSite` / `Person` / `WebApplication` JSON-LD.
+- `robots.txt`, `sitemap.xml`, web manifest, and `WebSite` / `Person` / `WebApplication` / `WebPage`
+  JSON-LD.
 - Vercel Web Analytics and Speed Insights are enabled. Custom events cover route views, scroll depth
-  (25/50/75/100), chart tabs, filters, theme toggles, lens presets, compare actions, search and
-  founder/footer X clicks.
-- Hash routes are client-side; search engines index the root URL, not each `#/...` view.
+  (25/50/75/100), chart tabs, filters, theme toggles, lens presets, private-only mode, compare actions,
+  search and founder/footer X clicks.
+- `vercel.json` rewrites the known paths to their static shells and falls back to `index.html` for
+  unknown paths; assets keep their immutable cache path.
 
 ## Components
 

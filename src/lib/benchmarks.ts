@@ -114,7 +114,20 @@ export const BENCHMARK_TIERS: Record<
   },
 }
 
-export const PROVENANCE: Record<MetricKind, ProvenanceMeta> = {  public: {
+/**
+ * Evidence classes that are not public benchmark data: held-out or
+ * operator-run evaluations, provider telemetry and modeled proxies. The
+ * private-only lens keeps these and drops public benchmarks, human votes,
+ * list prices and model specs.
+ */
+const PRIVATE_METRIC_KINDS = new Set<MetricKind>(['controlled', 'provider', 'modeled'])
+
+export function isPrivateMetric(metric: MetricDef): boolean {
+  return PRIVATE_METRIC_KINDS.has(metric.kind)
+}
+
+export const PROVENANCE: Record<MetricKind, ProvenanceMeta> = {
+  public: {
     label: 'Public benchmark',
     short: 'Public',
     tone: 'blue',

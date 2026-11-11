@@ -10,8 +10,12 @@ export type Route =
   | { name: 'method'; section?: string }
   | { name: 'data' }
 
-function parseRoute(hash: string): Route {
-  const clean = hash.replace(/^#\/?/, '')
+/**
+ * Routes are real paths so every view has a crawlable URL. Old `#/...` links
+ * are still accepted and are rewritten to the matching path on load.
+ */
+function parseRoute(input: string): Route {
+  const clean = input.startsWith('#') ? input.replace(/^#\/?/, '') : input.replace(/^\/+/, '')
   const [pathPart, queryString] = clean.split('?')
   const parts = pathPart.split('/').filter(Boolean)
   const query = new URLSearchParams(queryString ?? '')
@@ -40,47 +44,60 @@ function parseRoute(hash: string): Route {
   return { name: 'leaderboard' }
 }
 
+function currentRoute(): Route {
+  if (window.location.hash.startsWith('#/')) {
+    return parseRoute(window.location.hash)
+  }
+  return parseRoute(window.location.pathname + window.location.search)
+}
+
 export function routeHref(route: Route): string {
   switch (route.name) {
     case 'model':
-      return `#/model/${encodeURIComponent(route.slug)}`
+      return `/model/${encodeURIComponent(route.slug)}`
     case 'compare':
-      return route.slugs.length ? `#/compare?models=${route.slugs.join(',')}` : '#/compare'
+      return route.slugs.length ? `/compare?models=${route.slugs.join(',')}` : '/compare'
     case 'method':
       return route.section
-        ? `#/method?section=${encodeURIComponent(route.section)}`
-        : '#/method'
+        ? `/method?section=${encodeURIComponent(route.section)}`
+        : '/method'
     case 'harnesses':
-      return '#/harnesses'
+      return '/harnesses'
     case 'data':
-      return '#/data'
+      return '/data'
     case 'lens':
-      return route.mode === 'benchmarks' ? '#/lens?mode=benchmarks' : '#/lens'
+      return route.mode === 'benchmarks' ? '/lens?mode=benchmarks' : '/lens'
     default:
-      return '#/'
+      return '/'
   }
 }
 
 export function navigate(route: Route) {
   const href = routeHref(route)
-  if (window.location.hash === href) {
+  const current = window.location.pathname + window.location.search
+  if (current === href) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
     return
   }
-  window.location.hash = href
+  window.history.pushState(null, '', href)
+  window.dispatchEvent(new PopStateEvent('popstate'))
 }
 
 export function useHashRoute(): [Route, (route: Route) => void] {
-  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash))
+  const [route, setRoute] = useState<Route>(currentRoute)
   const previousName = useRef(route.name)
 
   useEffect(() => {
-    const onChange = () => {
-      const next = parseRoute(window.location.hash)
-      setRoute(next)
+    if (window.location.hash.startsWith('#/')) {
+      window.history.replaceState(null, '', routeHref(parseRoute(window.location.hash)))
     }
+    const onChange = () => setRoute(currentRoute())
+    window.addEventListener('popstate', onChange)
     window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
+    return () => {
+      window.removeEventListener('popstate', onChange)
+      window.removeEventListener('hashchange', onChange)
+    }
   }, [])
 
   useEffect(() => {

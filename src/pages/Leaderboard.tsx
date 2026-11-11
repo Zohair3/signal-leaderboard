@@ -11,6 +11,7 @@ import {
   GitCompareArrows,
   Gauge,
   Info,
+  Lock,
   Scan,
   Search,
   ShieldCheck,
@@ -49,7 +50,7 @@ import {
 import {
   lensIsValid,
   lensTotals,
-  normalizeWeights,
+  scoringWeights,
   type Profile,
 } from '../lib/profiles'
 import {
@@ -212,7 +213,7 @@ function QuickPicks({
             </div>
             <a
               className="quick-card__model"
-              href={`#/model/${card.result.model.slug}`}
+              href={`/model/${card.result.model.slug}`}
             >
               <CreatorGlyph creator={card.result.model.creator} size="sm" />
               <span>{card.result.model.name}</span>
@@ -277,7 +278,7 @@ function ContributionBar({ result }: { result: ScoredModel }) {
 }
 
 function LensRailNotes({ profile, scoreSet }: { profile: Profile; scoreSet: ScoreSet }) {
-  const normalized = normalizeWeights(profile.weights)
+  const normalized = scoringWeights(profile)
   const top = [...DIMENSIONS]
     .sort((a, b) => normalized[b.id] - normalized[a.id])
     .slice(0, 4)
@@ -293,6 +294,15 @@ function LensRailNotes({ profile, scoreSet }: { profile: Profile; scoreSet: Scor
           {resolved ? 'Live' : 'Paused'}
         </span>
       </div>
+      {profile.privateOnly && (
+        <div className="rail-notes__private">
+          <Lock size={12} />
+          <span>
+            Private benchmarks only
+            <small>Public evidence, human votes, prices and specs excluded.</small>
+          </span>
+        </div>
+      )}
       <div className="rail-notes__leader">
         <span className="eyebrow">Current leader</span>
         <b>{leader?.model.name ?? 'No scored models'}</b>
@@ -326,7 +336,7 @@ function LensRailNotes({ profile, scoreSet }: { profile: Profile; scoreSet: Scor
           {profile.shares.weightMode === 'benchmarks' ? 'Dimensions' : 'Parameters'}{' '}
           <b>
             {profile.shares.weightMode === 'benchmarks'
-              ? `${DIMENSIONS.filter((dimension) => profile.weights[dimension.id] > 0).length}/${DIMENSIONS.length}`
+              ? `${DIMENSIONS.filter((dimension) => normalized[dimension.id] > 0).length}/${DIMENSIONS.length}`
               : `${Object.values(totals.dimensions).filter((value) => Math.abs(value - 100) < 0.001).length}/3`}
           </b>
         </span>
@@ -343,7 +353,7 @@ function LensRailNotes({ profile, scoreSet }: { profile: Profile; scoreSet: Scor
           <li>Set the missing-data penalty to your tolerance.</li>
         </ul>
       </div>
-      <a href="#/method" className="text-link">
+      <a href="/method" className="text-link">
         How scoring works
         <ArrowRight size={11} />
       </a>
@@ -479,7 +489,7 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
             {active.rows.map((row, index) => (
               <li key={row.slug}>
                 <span className="mini-board__rank">{String(index + 1).padStart(2, '0')}</span>
-                <a href={`#/model/${row.slug}`}>{row.name}</a>
+                <a href={`/model/${row.slug}`}>{row.name}</a>
                 <b>{row.value}</b>
               </li>
             ))}
@@ -754,7 +764,7 @@ export function Leaderboard({
             <span className="hero-meta__source">Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}</span>
           </div>
           <div className="hero-actions">
-            <a href="#/method" className="button button--dark">
+            <a href="/method" className="button button--dark">
               How the score works
               <ArrowRight size={15} />
             </a>
@@ -821,7 +831,7 @@ export function Leaderboard({
         <div className="board-layout">
           <aside className={`profile-rail${railOpen ? ' is-open' : ''}`}>
             <div className="profile-rail__sticky">
-              <a className="rail-benchmark-cta" href="#/lens?mode=benchmarks">
+              <a className="rail-benchmark-cta" href="/lens?mode=benchmarks">
                 <span className="rail-benchmark-cta__icon">
                   <SlidersHorizontal size={15} />
                 </span>
@@ -1004,7 +1014,7 @@ export function Leaderboard({
                               <CreatorGlyph creator={model.creator} />
                               <div className="model-cell__copy">
                                 <div className="model-cell__topline">
-                                  <a className="model-cell__name" href={`#/model/${model.slug}`}>
+                                  <a className="model-cell__name" href={`/model/${model.slug}`}>
                                     {model.name}
                                   </a>
                                   {model.isOpenWeights && (
@@ -1229,7 +1239,7 @@ export function Leaderboard({
               <div className="chart-guide__list">
                 <span className="chart-guide__small-label">Top by human vote</span>
                 {weightedTop.map((result) => (
-                  <a key={result.model.slug} href={`#/model/${result.model.slug}`}>
+                  <a key={result.model.slug} href={`/model/${result.model.slug}`}>
                     <span>{result.model.name}</span>
                     <b>{Math.round(result.model.arena?.overall.rating ?? 0)}</b>
                   </a>
@@ -1251,7 +1261,7 @@ export function Leaderboard({
                 </span>
               </div>
             )}
-            <a className="chart-guide__link" href="#/method">
+            <a className="chart-guide__link" href="/method">
               See the calculation
               <ArrowUpRight size={13} />
             </a>
@@ -1284,7 +1294,7 @@ export function Leaderboard({
               Signal scores the modelled task clock and exposes the measured endpoints in the model
               receipt.
             </p>
-            <a href="#/method" className="text-link">
+            <a href="/method" className="text-link">
               How the task clock is built
               <ArrowRight size={12} />
             </a>
@@ -1297,7 +1307,7 @@ export function Leaderboard({
               thinner evidence than your lens asks for. We re-normalise available evidence, show
               the gap, and apply a penalty you control.
             </p>
-            <a href="#/data" className="text-link">
+            <a href="/data" className="text-link">
               Inspect data coverage
               <ArrowRight size={12} />
             </a>
@@ -1312,7 +1322,7 @@ export function Leaderboard({
               {SNAPSHOT.coverage.design} have a DesignArena score. We never borrow an unrated
               model’s predecessor score.
             </p>
-            <a href="#/method" className="text-link">
+            <a href="/method" className="text-link">
               Read the limitations
               <ArrowRight size={12} />
             </a>
@@ -1321,7 +1331,7 @@ export function Leaderboard({
             <CircleDollarSign size={18} />
             <h3>Weights are visible.</h3>
             <div className="transparency-weights">
-              {Object.entries(normalizeWeights(profile.weights))
+              {Object.entries(scoringWeights(profile))
                 .sort((a, b) => b[1] - a[1])
                 .slice(0, 4)
                 .map(([id, value]) => (

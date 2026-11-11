@@ -14,6 +14,7 @@ import {
   type Profile,
 } from './lib/profiles'
 import { useHashRoute, usePersistentState, navigate } from './lib/hooks'
+import { applyRouteSeo } from './lib/seo'
 import { trackEvent } from './lib/analytics'
 import { DIMENSIONS } from './lib/benchmarks'
 import { MODELS, MODEL_BY_SLUG } from './lib/models'
@@ -41,6 +42,7 @@ function isProfile(value: unknown): value is Profile {
   if (typeof candidate.name !== 'string') return false
   if (typeof candidate.coveragePenalty !== 'number') return false
   if (typeof candidate.openOnly !== 'boolean') return false
+  if (candidate.privateOnly != null && typeof candidate.privateOnly !== 'boolean') return false
   if (!VOICE_OPTIONS.some((voice) => voice.id === candidate.voice)) return false
   if (!candidate.weights || typeof candidate.weights !== 'object') return false
   if (!candidate.shares || typeof candidate.shares !== 'object') return false
@@ -178,6 +180,7 @@ function App() {
       weights: normalizedWeights,
       voice,
       shares,
+      privateOnly: storedProfile.privateOnly ?? false,
     }
   }, [storedProfile])
 
@@ -193,7 +196,7 @@ function App() {
   useEffect(() => {
     trackEvent('route_view', {
       route: route.name,
-      path: window.location.hash || '/',
+      path: window.location.pathname + window.location.search,
     })
   }, [route])
 
@@ -268,20 +271,42 @@ function App() {
   }, [route.name, route.name === 'compare' ? route.slugs.join(',') : ''])
 
   useEffect(() => {
-    const titles: Record<string, string> = {
-      leaderboard: 'Signal - a leaderboard that shows its work',
-      lens: 'Lens & benchmarks - Signal',
-      compare: 'Compare models - Signal',
-      harnesses: 'Coding harnesses & subscriptions — Signal',
-      method: 'Method & limitations — Signal',
-      data: 'Data & sources — Signal',
-    }
-    const title =
-      route.name === 'model'
-        ? `${scoreSet.bySlug[route.slug]?.model.name ?? 'Model'} — Signal`
-        : titles[route.name]
-    document.title = title
+    const model = route.name === 'model' ? scoreSet.bySlug[route.slug]?.model : undefined
+    applyRouteSeo(route, model ? { name: model.name, creator: model.creator.name } : undefined)
   }, [route, scoreSet])
+
+  useEffect(() => {
+    const onDocumentClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      const anchor = target?.closest('a')
+      if (!anchor || anchor.hasAttribute('download')) return
+      if (anchor.target && anchor.target !== '_self') return
+      const href = anchor.getAttribute('href')
+      if (!href || !href.startsWith('/') || href.startsWith('//')) return
+      const path = href.split('?')[0]
+      const internal =
+        path === '/' ||
+        path === '/lens' ||
+        path === '/compare' ||
+        path === '/method' ||
+        path === '/harnesses' ||
+        path === '/data' ||
+        path.startsWith('/model/')
+      if (!internal) return
+      event.preventDefault()
+      const current = window.location.pathname + window.location.search
+      if (current === href) {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
+      window.history.pushState(null, '', href)
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    }
+    document.addEventListener('click', onDocumentClick)
+    return () => document.removeEventListener('click', onDocumentClick)
+  }, [])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

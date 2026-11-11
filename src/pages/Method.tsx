@@ -7,6 +7,7 @@ import {
   Eye,
   Info,
   Layers,
+  Lock,
   Scale,
   ShieldCheck,
   SlidersHorizontal,
@@ -44,7 +45,12 @@ import {
   providerTimeRange,
   providerTimeSpread,
 } from '../lib/operations'
-import { PROFILE_PRESETS, normalizeWeights, type Profile } from '../lib/profiles'
+import {
+  PROFILE_PRESETS,
+  normalizeWeights,
+  scoringWeights,
+  type Profile,
+} from '../lib/profiles'
 import { scoreSummary, type ScoreSet } from '../lib/scoring'
 import {
   EvidenceBadge,
@@ -124,7 +130,7 @@ export function Method({
         ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       const nav = document.querySelector<HTMLElement>('.method-toc')
       const navLink = nav?.querySelector<HTMLElement>(
-        `a[href="#/method?section=${section}"]`,
+        `a[href="/method?section=${section}"]`,
       )
       if (nav && navLink) {
         nav.scrollTo({
@@ -146,7 +152,7 @@ export function Method({
   }, [section])
   const leader = scoreSet.results[0]
   const summary = scoreSummary(scoreSet)
-  const normalized = normalizeWeights(profile.weights)
+  const normalized = scoringWeights(profile)
   const activeDimensions = DIMENSIONS.filter((dimension) => normalized[dimension.id] > 0)
   const topContributions = leader
     ? [...activeDimensions]
@@ -209,7 +215,7 @@ export function Method({
               <SlidersHorizontal size={14} />
               Tune the weights yourself
             </button>
-            <a href="#/data" className="button button--ghost">
+            <a href="/data" className="button button--ghost">
               <Database size={14} />
               Inspect the data
             </a>
@@ -252,7 +258,7 @@ export function Method({
 
       <nav className="method-toc" aria-label="Method sections">
         {SECTIONS.map((item) => {
-          const href = `#/method?section=${item.id}`
+          const href = `/method?section=${item.id}`
           return (
             <a
               key={item.id}
@@ -260,7 +266,7 @@ export function Method({
               className={activeSection === item.id ? 'is-active' : undefined}
               aria-current={activeSection === item.id ? 'location' : undefined}
               onClick={(event) => {
-                if (window.location.hash === href) {
+                if (window.location.pathname + window.location.search === href) {
                   event.preventDefault()
                   document
                     .getElementById(item.id)
@@ -477,7 +483,7 @@ export function Method({
                     reported. Missing inputs reduce coverage; they are never filled with cohort
                     averages.
                   </span>
-                  <a href={`#/model/${leader.model.slug}`} className="text-link">
+                  <a href={`/model/${leader.model.slug}`} className="text-link">
                     Open the full receipt
                     <ArrowUpRight size={12} />
                   </a>
@@ -560,7 +566,7 @@ export function Method({
                 <SlidersHorizontal size={12} />
                 Change these weights
               </button>
-              <a href="#/data" className="text-link">
+              <a href="/data" className="text-link">
                 See benchmark-to-dimension mapping
                 <ArrowRight size={12} />
               </a>
@@ -588,6 +594,20 @@ export function Method({
                   </article>
                 )
               })}
+            </div>
+            <div className="private-only-note">
+              <Lock size={18} />
+              <div>
+                <h3>Private benchmarks only</h3>
+                <p>
+                  Turn this on in the lens or in the direct benchmark mix to score only
+                  controlled held-out evaluations, provider telemetry and modeled proxies. Public
+                  benchmarks, human votes, list prices and model specs stay visible but do not
+                  affect the score. Dimensions with no private evidence are dropped, and the
+                  remaining dimension weights are renormalised so the board stays on a 100-point
+                  scale.
+                </p>
+              </div>
             </div>
             <div className="evidence-rules">
               <div className="evidence-rule">
@@ -791,7 +811,7 @@ export function Method({
             </div>
 
             <div className="method-inline-actions">
-              <a href={`#/model/${exampleModel?.slug ?? ''}`} className="text-link">
+              <a href={`/model/${exampleModel?.slug ?? ''}`} className="text-link">
                 <Calculator size={12} />
                 Open the task calculator
               </a>
@@ -979,7 +999,7 @@ export function Method({
                   win evaluations but not the room. Neither position is “right.”
                 </p>
               </div>
-              <a href="#/" className="button button--ghost">
+              <a href="/" className="button button--ghost">
                 Open the Human gap chart
                 <ArrowRight size={13} />
               </a>
@@ -1134,7 +1154,7 @@ export function Method({
                 <Database size={18} />
                 <h3>{SNAPSHOT.modelCount} models · {SNAPSHOT.sources.length} sources</h3>
                 <p>Artificial Analysis, LMArena and DesignArena snapshots, merged by explicit model mappings.</p>
-                <a href="#/data" className="text-link">Inspect the snapshot <ArrowRight size={12} /></a>
+                <a href="/data" className="text-link">Inspect the snapshot <ArrowRight size={12} /></a>
               </div>
               <div className="repro-card">
                 <Zap size={18} />
@@ -1143,7 +1163,7 @@ export function Method({
                   The score has no random component. Rank stability uses a seeded simulation from
                   your weight vector; the current rank is never altered.
                 </p>
-                <a href="#/data" className="text-link">Download the data <ArrowRight size={12} /></a>
+                <a href="/data" className="text-link">Download the data <ArrowRight size={12} /></a>
               </div>
               <div className="repro-card">
                 <Check size={18} />
@@ -1152,7 +1172,7 @@ export function Method({
                   Every scored metric has a path, source URL, provenance class and sample note in
                   the catalogue. Display-only metrics are labelled.
                 </p>
-                <a href="#/data" className="text-link">Open the catalogue <ArrowRight size={12} /></a>
+                <a href="/data" className="text-link">Open the catalogue <ArrowRight size={12} /></a>
               </div>
               <div className="repro-card">
                 <Timer size={18} />
@@ -1161,7 +1181,7 @@ export function Method({
                   All rankings are conditional on the snapshot and your lens. Treat them as a
                   structured argument, not a final judgment.
                 </p>
-                <a href="#/" className="text-link">Return to the board <ArrowRight size={12} /></a>
+                <a href="/" className="text-link">Return to the board <ArrowRight size={12} /></a>
               </div>
             </div>
             <div className="method-disclaimer">
@@ -1208,15 +1228,15 @@ export function Method({
               </button>
             </div>
             <div className="method-aside__links">
-              <a href="#/data">
+              <a href="/data">
                 <Database size={13} />
                 Data & sources
               </a>
-              <a href="#/">
+              <a href="/">
                 <Scale size={13} />
                 Back to the board
               </a>
-              <a href="#/compare">
+              <a href="/compare">
                 <Layers size={13} />
                 Compare models
               </a>

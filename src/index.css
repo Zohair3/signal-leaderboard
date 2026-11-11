@@ -4513,7 +4513,8 @@ img {
 }
 
 .receipt-row.is-missing {
-  opacity: 0.5;
+  /* Dim missing dimensions without dropping their labels below WCAG AA. */
+  opacity: 0.72;
 }
 
 .receipt-row .score-bar {
@@ -10647,7 +10648,7 @@ img {
   margin-top: 1px;
   font-size: 10px;
   font-weight: 400;
-  color: var(--ink-4);
+  color: var(--ink-3);
 }
 
 .ops-tier b {
@@ -10659,7 +10660,7 @@ img {
   font-family: var(--font-mono);
   font-size: 10px;
   font-style: normal;
-  color: var(--ink-4);
+  color: var(--ink-3);
 }
 
 .ops-availability {
@@ -14870,4 +14871,103 @@ img {
   color: var(--teal);
   border-color: color-mix(in srgb, var(--teal) 32%, var(--line));
   background: color-mix(in srgb, var(--teal) 8%, var(--paper-raised));
+}
+
+/* ---------- Private benchmark mode ---------- */
+
+.tiny-tag--private {
+  color: var(--violet);
+  border-color: color-mix(in srgb, var(--violet) 34%, var(--line));
+  background: color-mix(in srgb, var(--violet) 9%, var(--paper-raised));
+}
+
+.tiny-tag--ignored {
+  color: var(--ink-4);
+  border-style: dashed;
+  background: transparent;
+}
+
+.benchmark-mix-row.is-excluded {
+  opacity: 0.5;
+}
+
+.benchmark-mix-row.is-excluded:hover {
+  opacity: 0.78;
+}
+
+.benchmark-mix__note.is-private {
+  border-color: color-mix(in srgb, var(--violet) 34%, var(--line));
+  background: color-mix(in srgb, var(--violet) 6%, var(--paper-raised));
+}
+
+.lens-cover__private {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 10px;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--violet) 34%, var(--line));
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--violet) 9%, var(--paper-raised));
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.rail-notes__private {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid color-mix(in srgb, var(--violet) 32%, var(--line));
+  background: color-mix(in srgb, var(--violet) 7%, var(--paper-raised));
+  color: var(--violet);
+}
+
+.rail-notes__private span {
+  display: grid;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rail-notes__private small {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
+.private-only-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--violet) 30%, var(--line));
+  background: color-mix(in srgb, var(--violet) 6%, var(--paper-raised));
+}
+
+.private-only-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--violet);
+}
+
+.private-only-note h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.private-only-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-3);
 }
