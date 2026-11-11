@@ -114,6 +114,60 @@ export function useHashRoute(): [Route, (route: Route) => void] {
   return [route, go]
 }
 
+export function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  })
+
+  useEffect(() => {
+    const query = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    if (!query) return
+    const onChange = () => setReduced(query.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+
+  return reduced
+}
+
+/**
+ * Reveals major sections once they enter the viewport. Elements already in
+ * view are revealed immediately so a slow observer never hides the page.
+ */
+export function useScrollReveal(key: string) {
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+    if (!elements.length) return
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      for (const element of elements) element.classList.add('is-revealed')
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.classList.add('is-revealed')
+          observer.unobserve(entry.target)
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    )
+
+    for (const element of elements) {
+      if (element.getBoundingClientRect().top < window.innerHeight * 0.94) {
+        element.classList.add('is-revealed')
+      } else {
+        observer.observe(element)
+      }
+    }
+
+    return () => observer.disconnect()
+  }, [key])
+}
+
 export function usePersistentState<T>(
   key: string,
   initial: T,

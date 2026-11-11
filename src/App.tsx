@@ -3,6 +3,7 @@ import { ArrowRight, X } from 'lucide-react'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { ProfileStudio } from './components/ProfileStudio'
+import { ScrollProgress } from './components/motion'
 import { CreatorGlyph } from './components/ui'
 import {
   DEFAULT_PROFILE,
@@ -13,7 +14,12 @@ import {
   sharesToWeights,
   type Profile,
 } from './lib/profiles'
-import { useHashRoute, usePersistentState, navigate } from './lib/hooks'
+import {
+  navigate,
+  useHashRoute,
+  usePersistentState,
+  useScrollReveal,
+} from './lib/hooks'
 import { applyRouteSeo } from './lib/seo'
 import { trackEvent } from './lib/analytics'
 import { DIMENSIONS } from './lib/benchmarks'
@@ -141,6 +147,7 @@ function CompareDock({
 
 function App() {
   const [route] = useHashRoute()
+  useScrollReveal(route.name === 'model' ? `model:${route.slug}` : route.name)
   const [storedProfile, setStoredProfile] = usePersistentState<Profile>(
     'signal:profile:v2',
     DEFAULT_PROFILE,
@@ -256,7 +263,7 @@ function App() {
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#171120' : '#f4f8ff')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#14101c' : '#f4f2ec')
   }, [theme])
 
   useEffect(() => {
@@ -381,6 +388,7 @@ function App() {
 
   return (
     <div className={`app app--${route.name}`}>
+      <ScrollProgress />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

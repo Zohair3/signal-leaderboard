@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { ComponentType } from 'react'
+import type { ComponentType, PointerEvent as ReactPointerEvent } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -36,6 +36,7 @@ import {
 } from '../lib/format'
 import { navigate } from '../lib/hooks'
 import { trackEvent } from '../lib/analytics'
+import { CountUp } from '../components/motion'
 import { SNAPSHOT } from '../lib/models'
 import {
   modelAvailability,
@@ -133,6 +134,8 @@ function QuickPicks({
       icon: Sparkles,
       result: top,
       value: formatScore(top.score),
+      numeric: top.score,
+      format: formatScore,
       detail: `Rank #${top.rank} · ${formatPct(top.coverage * 100)} evidence`,
       accent: true,
     },
@@ -141,6 +144,8 @@ function QuickPicks({
       icon: Gauge,
       result: human,
       value: human?.model.arena ? `${Math.round(human.model.arena.overall.rating)}` : '—',
+      numeric: human?.model.arena ? Math.round(human.model.arena.overall.rating) : undefined,
+      format: (value: number) => String(Math.round(value)),
       detail: human?.model.arena
         ? `${human.model.arena.overall.votes.toLocaleString()} Arena votes`
         : 'No human votes',
@@ -151,6 +156,8 @@ function QuickPicks({
       icon: Zap,
       result: fastest?.result,
       value: fastest?.clock ? formatDuration(fastest.clock.total) : '—',
+      numeric: fastest?.clock?.total,
+      format: formatDuration,
       detail: fastest?.clock
         ? fastest.clock.rangeSource === 'single'
           ? 'standard task · no range measured'
@@ -163,6 +170,8 @@ function QuickPicks({
       icon: GitCompareArrows,
       result: spread?.result,
       value: spread ? `${spread.spread.toFixed(1)}×` : '—',
+      numeric: spread?.spread,
+      format: (value: number) => `${value.toFixed(1)}×`,
       detail: spread && spreadRange
         ? `${spread.result.model.name}: ${formatDuration(spreadRange.low)}–${formatDuration(
             spreadRange.high,
@@ -172,8 +181,22 @@ function QuickPicks({
     },
   ]
 
+  const tilt = (event: ReactPointerEvent<HTMLElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - 0.5
+    const y = (event.clientY - rect.top) / rect.height - 0.5
+    event.currentTarget.style.setProperty('--tilt-x', `${(-y * 2.2).toFixed(2)}deg`)
+    event.currentTarget.style.setProperty('--tilt-y', `${(x * 2.2).toFixed(2)}deg`)
+  }
+  const resetTilt = (event: ReactPointerEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty('--tilt-x', '0deg')
+    event.currentTarget.style.setProperty('--tilt-y', '0deg')
+  }
+
   return (
-    <div className="quick-picks">
+    <div className="quick-picks" data-reveal>
       {cards.map((card) => {
         const Icon = card.icon
         if (!card.result) {
@@ -189,6 +212,8 @@ function QuickPicks({
           <article
             className={`quick-card${card.accent ? ' quick-card--accent' : ''}`}
             key={card.label}
+            onPointerMove={tilt}
+            onPointerLeave={resetTilt}
           >
             <div className="quick-card__head">
               <span className="quick-card__label">
@@ -215,7 +240,17 @@ function QuickPicks({
               <span>{card.result.model.name}</span>
               <ArrowUpRight size={14} />
             </a>
-            <div className="quick-card__value">{card.value}</div>
+            <div className="quick-card__value">
+              {typeof card.numeric === 'number' && card.format ? (
+                <CountUp
+                  key={`${card.label}-${card.value}`}
+                  value={card.numeric}
+                  format={card.format}
+                />
+              ) : (
+                card.value
+              )}
+            </div>
             <div className="quick-card__detail">{card.detail}</div>
           </article>
         )
@@ -282,7 +317,7 @@ function CompactLensBar({
   }))
 
   return (
-    <aside className="compact-lens">
+    <aside className="compact-lens hero-enter-card">
       <div className="compact-lens__head">
         <span className="eyebrow">Your lens</span>
         <span className="compact-lens__status">
@@ -432,7 +467,11 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
   const active = boards.find((board) => board.id === activeBoard) ?? boards[0]
 
   return (
-    <section className="alternate-boards page-shell" aria-labelledby="alternate-boards-title">
+    <section
+      className="alternate-boards page-shell"
+      aria-labelledby="alternate-boards-title"
+      data-reveal
+    >
       <div className="alternate-boards__head">
         <SectionLabel index="03">More than one leaderboard</SectionLabel>
         <h2 id="alternate-boards-title">The best all-round model is not the best at everything.</h2>
@@ -487,7 +526,11 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
 
 function FoundersSection() {
   return (
-    <section className="founders-section page-shell" aria-labelledby="founders-title">
+    <section
+      className="founders-section page-shell"
+      aria-labelledby="founders-title"
+      data-reveal
+    >
       <div className="founders-section__head">
         <SectionLabel index="06">The people behind Signal</SectionLabel>
         <h2 id="founders-title">Built by AI_Luffy.</h2>
@@ -719,7 +762,7 @@ export function Leaderboard({
   return (
     <>
       <section className="leaderboard-hero page-shell">
-        <div className="hero-copy">
+        <div className="hero-copy hero-enter">
           <SectionLabel index="01">Independent model index · Nov 2026</SectionLabel>
           <h1>
             Every model.
@@ -732,13 +775,22 @@ export function Leaderboard({
           </p>
           <div className="hero-meta">
             <span>
-              <b>{scoreSet.cohortSize}</b> frontier models
+              <b>
+                <CountUp value={scoreSet.cohortSize} format={(value) => String(Math.round(value))} />
+              </b>{' '}
+              frontier models
             </span>
             <span>
-              <b>{DIMENSIONS.length}</b> scoring dimensions
+              <b>
+                <CountUp value={DIMENSIONS.length} format={(value) => String(Math.round(value))} />
+              </b>{' '}
+              scoring dimensions
             </span>
             <span>
-              <b>58</b> provider endpoints
+              <b>
+                <CountUp value={58} format={(value) => String(Math.round(value))} />
+              </b>{' '}
+              provider endpoints
             </span>
             <span className="hero-meta__source">Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}</span>
           </div>
@@ -761,7 +813,7 @@ export function Leaderboard({
       </section>
 
       <section className="board-section page-shell" aria-labelledby="board-title">
-        <div className="board-heading">
+        <div className="board-heading" data-reveal>
           <div>
             <SectionLabel index="02">The board</SectionLabel>
             <h2 id="board-title">
@@ -904,7 +956,7 @@ export function Leaderboard({
               </span>
             </div>
 
-            <div className="table-panel">
+            <div className="table-panel" data-reveal>
               <div className="table-scroll">
                 <table className="leaderboard-table">
                   <thead>
@@ -1132,7 +1184,11 @@ export function Leaderboard({
 
       <AlternateBoards scoreSet={scoreSet} />
 
-      <section className="chart-section page-shell" aria-labelledby="chart-title">
+      <section
+        className="chart-section page-shell"
+        aria-labelledby="chart-title"
+        data-reveal
+      >
         <div className="chart-section__head">
           <div>
             <SectionLabel index="04">Read the frontier</SectionLabel>
@@ -1228,7 +1284,7 @@ export function Leaderboard({
         </div>
       </section>
 
-      <section className="transparency-strip page-shell">
+      <section className="transparency-strip page-shell" data-reveal>
         <div>
           <SectionLabel index="05" tone="acid">No black box</SectionLabel>
           <h2>

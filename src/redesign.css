@@ -1268,3 +1268,330 @@
 /* The leaderboard hero keeps only the essentials; the rail has the detail */
 .leaderboard-hero .lens-cover__weights,
 .leaderboard-hero .lens-cover__note { display: none; }
+
+/* =========================================================
+   Motion, inverted surfaces and interaction layer
+   ========================================================= */
+
+/* Scroll progress — a quiet readout, not a decoration. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 300;
+  height: 2px;
+  pointer-events: none;
+}
+.scroll-progress > span {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--signal), var(--olive) 55%, var(--violet));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--signal) 45%, transparent);
+  will-change: transform;
+}
+
+/* Scroll-triggered reveals for major sections only. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 640ms var(--ease-out),
+    transform 640ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* The one authored entrance: hero copy, then the lens instrument. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-enter > * {
+  animation: hero-in 720ms var(--ease-out) both;
+}
+.hero-enter > *:nth-child(1) { animation-delay: 40ms; }
+.hero-enter > *:nth-child(2) { animation-delay: 90ms; }
+.hero-enter > *:nth-child(3) { animation-delay: 140ms; }
+.hero-enter > *:nth-child(4) { animation-delay: 190ms; }
+.hero-enter > *:nth-child(5) { animation-delay: 240ms; }
+.hero-enter-card {
+  animation: hero-in 820ms var(--ease-out) both;
+  animation-delay: 160ms;
+}
+
+/* Inverted lens instrument: warm paper on dark, deep purple on light. */
+.compact-lens {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--invert-line);
+  background: var(--invert-surface);
+  color: var(--invert-ink);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--invert-ink) 9%, transparent),
+    var(--shadow-md);
+}
+.compact-lens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--invert-signal) 11%, transparent),
+      transparent 42%,
+      color-mix(in srgb, var(--invert-accent) 10%, transparent));
+  opacity: 0.9;
+}
+.compact-lens::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--invert-ink) 12%, transparent), transparent);
+  transform: skewX(-18deg);
+  animation: lens-sheen 1500ms var(--ease-out) 500ms both;
+}
+@keyframes lens-sheen {
+  0% { opacity: 0; transform: translateX(0) skewX(-18deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(360%) skewX(-18deg); }
+}
+.compact-lens > * {
+  position: relative;
+  z-index: 1;
+}
+.compact-lens .eyebrow,
+.compact-lens__status,
+.compact-lens__group,
+.compact-lens__private-copy small,
+.compact-lens__links .text-link {
+  color: var(--invert-muted);
+}
+.compact-lens__title h2 {
+  color: var(--invert-ink);
+}
+.compact-lens .text-button {
+  color: var(--invert-ink);
+}
+.compact-lens .text-button:hover {
+  color: var(--invert-accent);
+}
+.compact-lens__group {
+  border-color: var(--invert-line);
+  background: color-mix(in srgb, var(--invert-ink) 6%, transparent);
+}
+.compact-lens__group b {
+  color: var(--invert-ink);
+}
+.compact-lens__private {
+  border-color: var(--invert-line);
+  background: color-mix(in srgb, var(--invert-ink) 5%, transparent);
+  color: var(--invert-ink);
+}
+.compact-lens__private > svg {
+  color: var(--invert-accent);
+}
+.compact-lens__private.is-on {
+  border-color: var(--invert-accent);
+  background: color-mix(in srgb, var(--invert-accent) 14%, transparent);
+}
+.compact-lens__switch {
+  background: var(--invert-muted);
+}
+.compact-lens__switch > span {
+  background: var(--invert-surface);
+}
+.compact-lens__private.is-on .compact-lens__switch {
+  background: var(--invert-accent);
+}
+.compact-lens__private.is-on .compact-lens__switch > span {
+  background: var(--invert-surface);
+}
+
+/* Inverted founder strip: light paper on dark, deep purple on light. */
+.founder-card {
+  border-color: var(--invert-line);
+  background: var(--invert-surface);
+  color: var(--invert-ink);
+}
+.founder-card::before {
+  background: linear-gradient(90deg, var(--invert-signal), var(--invert-accent));
+}
+.founder-card__role,
+.founder-card__handle,
+.founder-card__cta {
+  color: var(--invert-accent);
+}
+.founder-card__copy {
+  color: var(--invert-muted);
+}
+.founder-card__cta {
+  border-color: var(--invert-accent);
+}
+.founder-card:hover {
+  border-color: var(--invert-signal);
+}
+.founder-card:hover .founder-card__cta {
+  background: var(--invert-accent);
+  color: var(--invert-surface);
+}
+
+/* Inverted chart guide: the right-hand reading notes become the contrast panel. */
+.chart-guide {
+  border-left-color: var(--invert-line);
+  background: var(--invert-surface);
+  color: var(--invert-ink);
+}
+.chart-guide .eyebrow,
+.chart-guide__small-label {
+  color: var(--invert-accent);
+}
+.chart-guide__copy,
+.chart-guide__notes li,
+.chart-guide__list a {
+  color: var(--invert-muted);
+}
+.chart-guide__list a {
+  border-bottom-color: var(--invert-line);
+}
+.chart-guide__list a:hover {
+  border-bottom-color: var(--invert-signal);
+  color: var(--invert-signal);
+}
+.chart-guide__link {
+  border-color: var(--invert-line);
+  color: var(--invert-ink);
+}
+.chart-guide__link:hover {
+  border-color: var(--invert-accent);
+  background: var(--invert-accent);
+  color: var(--invert-surface);
+}
+.chart-guide .provider-highlight {
+  border-color: var(--invert-line);
+  background: color-mix(in srgb, var(--invert-ink) 6%, transparent);
+}
+
+/* Pointer tilt on quick cards. Hover-capable devices only. */
+.quick-card {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms var(--ease-out),
+    background 140ms ease,
+    box-shadow 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .quick-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* Table row hover: a quiet signal rule, not a new card. */
+.leaderboard-table tbody tr td:first-child {
+  position: relative;
+}
+.leaderboard-table tbody tr td:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px 0;
+  width: 2px;
+  background: var(--signal);
+  opacity: 0;
+  transform: scaleY(0);
+  transition: transform 180ms var(--ease-out), opacity 180ms ease;
+}
+.leaderboard-table tbody tr:hover td:first-child::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Animated chart tab indicator. */
+.chart-tab {
+  position: relative;
+}
+.chart-tab::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  transition: transform 220ms var(--ease-out);
+}
+.chart-tab.is-active {
+  box-shadow: none;
+}
+.chart-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Browser surfaces belong to the palette too. */
+::selection {
+  background: color-mix(in srgb, var(--signal) 30%, transparent);
+  color: var(--ink);
+}
+input,
+textarea,
+select {
+  caret-color: var(--signal);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--paper);
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-4);
+}
+.filter-chip:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-enter > *,
+  .hero-enter-card,
+  .compact-lens::after {
+    animation: none;
+  }
+  .quick-card {
+    transform: none;
+    transition: background 140ms ease;
+  }
+  .chart-tab::after {
+    transition: none;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .scroll-progress {
+    display: none !important;
+  }
+}

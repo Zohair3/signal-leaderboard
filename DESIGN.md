@@ -16,29 +16,42 @@ obvious.
 
 Light theme:
 
-- ground `#F4F8FF` · raised `#FCFDFF` · sunk `#E7EFFF` · deep `#D6E3FF`
-- ink `#241A38` · ink-2 `#44355E` · ink-3 `#66547F` · ink-4 `#7A6A96`
-- line `#DCE7FA` · strong `#C2D3F0`
-- signal / accent `#4F6BED` (pastel blue, darkened for light-surface contrast) · soft `#E6EEFF`
+The palette is deliberately warm-neutral, not clinical blue-grey. Blue carries trust and action,
+yellow carries attention and the leader, purple carries depth and editorial authority. The 60-30-10
+distribution is explicit: roughly 60% neutral ground/raised paper, 30% metallic purple structure,
+10% pastel blue and yellow accents.
+
+Light theme:
+
+- ground `#F4F2EC` · raised `#FCFAF5` · sunk `#E9E5DC` · deep `#DCD5C9`
+- ink `#1F172B` · ink-2 `#3B2F4E` · ink-3 `#5C5070` · ink-4 `#6B5F7D`
+- line `#DDD7CC` · strong `#C9C0B2`
+- signal / accent `#4659C9` (deep pastel blue for light-surface contrast) · soft `#E7EBFF`
 - deep metallic purple structure `#241A38` / `#33254A`
-- pastel support: blue `#9FC2FF`, yellow `#FFE08A`, sky `#8FD8FF`, violet `#C4A7FF`, rose `#F9A8D4`
+- inverted surface `#241A38` · inverted ink `#F6F1E7` · inverted accent `#F2D184`
+- support: olive `#806000`, rust `#9A3F05`, sky `#2F6F8F`, violet `#6D4A9E`, rose `#9D174D`
 
 Dark theme (default):
 
-- ground `#171120` · raised `#221A33` · sunk `#0F0B17` · deep `#2E2342`
-- ink `#F4F0FF` · ink-2 `#D8CCF5` · ink-3 `#B7A9D6` · ink-4 `#9A8ABF`
-- line `#322747` · strong `#4A3A63`
-- signal / accent `#9FC2FF` (pastel blue) · soft `#2A2440`
-- deep metallic purple structure `#0F0B17` / `#1A1329`
-- pastel support: yellow `#FFE08A`, sky `#8FD8FF`, violet `#C4A7FF`, rose `#F9A8D4`
+- ground `#14101C` · raised `#1E172A` · sunk `#0C0912` · deep `#2A1F3D`
+- ink `#F6F1E7` · ink-2 `#DCD2EA` · ink-3 `#B6A9C9` · ink-4 `#9A8BB1`
+- line `#2E2540` · strong `#493A62`
+- signal / accent `#A9C7FF` (pastel blue) · soft `#2A2440`
+- deep metallic purple structure `#0C0912` / `#171120`
+- inverted surface `#F3EEE4` · inverted ink `#1B1428` · inverted accent `#6D4A9E`
+- support: yellow `#F2D184`, sky `#8FD8FF`, violet `#C7A9FF`, rose `#F9A8D4`
 
 Rules:
 
-- Pastel blue is the action, live, selected and link colour. Pastel yellow is the highlight and
-  leader accent. Dark metallic purple carries structure.
+- Blue is action, live, selected and links. Yellow is the leader/highlight and the primary inverted
+  accent on dark panels. Metallic purple carries structure, depth and the score receipt.
+- **Inverted colourism is a rhythm, not a theme flip.** In the dark theme the lens instrument, the
+  founder strip and the chart guide become warm paper panels. In the light theme the same surfaces
+  become deep metallic purple panels. This is a deliberate foreground/background inversion used to
+  create depth and reading rhythm; the rest of the page stays in its own theme.
 - Deep metallic purple surfaces are reserved for: masthead, footer, score receipt, formula card, one
-  quick-pick callout, the closing transparency highlight and the founder card. Everything else is
-  pastel paper.
+  quick-pick callout, the closing transparency highlight, the light-theme lens/founder/chart-guide
+  inversion and the dark-theme transparency card.
 - Chart cubes use a pastel blue ramp (`--chart-cube-top/front/side`) with a pastel yellow leader
   outline. Scatter charts keep creator colours as data marks; dark-theme dots get a light outline so
   they stay visible.
@@ -48,6 +61,8 @@ Rules:
   availability, not open weights.
 - Default theme is dark. The inline boot script and the React default both resolve to dark before the
   app paints.
+- All foreground/background pairs were checked with axe in both themes; light `ink-4`, `olive`,
+  `rust`, `signal` and the dark `ink-4` were tuned to clear WCAG AA on their actual surfaces.
 
 ## Type
 
@@ -63,9 +78,11 @@ Rules:
 ## Form
 
 Radius 2px chips/inputs · 3px sm · 4px cards/modules · 6px lg. Borders 1px line; 1.5–2px strong for
-section rules. Shadows nearly absent: `--shadow-sm` on paper instruments, `--shadow-lg` only for the
-floating compare tray. The page grid is 80px at 3% pastel blue ink — a faint calibration texture, not
-graph paper. No decorative glows, gloss, texture overlays or gradient spectacle.
+section rules. Depth is layered, not glossy: a 1px inner highlight, a soft offset shadow and an
+inverted surface carry the hierarchy. `--shadow-sm` sits on paper instruments; `--shadow-md` on the
+lens instrument, quick cards on hover and inverted panels; `--shadow-lg` only for the floating
+compare tray. The page grid is 80px at 3% pastel blue ink — a faint calibration texture, not graph
+paper. No decorative glows, glass, texture overlays or gradient spectacle.
 
 ## Layout
 
@@ -102,9 +119,23 @@ graph paper. No decorative glows, gloss, texture overlays or gradient spectacle.
 
 ## Motion
 
-140ms ease on background/color/border/transform for chips, buttons, tabs and cards. Nothing animates
-on data change. Hover lifts are 1px at most. `prefers-reduced-motion` removes transitions and lifts.
-No parallax, no scroll-jacking, no shimmer.
+One authored moment, then quiet feedback.
+
+- **Focal entrance:** the hero copy enters in a 40–240ms stagger, then the lens instrument arrives
+  with a single low-opacity sheen. It runs once, never on route re-entry.
+- **Scroll progress:** a 2px blue→yellow→violet readout at the top of the viewport, updated with
+  `requestAnimationFrame` and transform only.
+- **Scroll reveals:** major board sections (heading, quick picks, table, alternate boards, charts,
+  transparency, founder) enter with a 16px rise and opacity, 640ms `cubic-bezier(0.16, 1, 0.3, 1)`.
+  Elements already in view reveal immediately; sections below reveal once. No stagger on every card.
+- **Counters:** hero cohort counts and quick-pick values count up once when they enter view. The final
+  value is always present in an `sr-only` span.
+- **Interaction:** the private-benchmark switch uses a 140ms track/knob transition; quick cards tilt
+  up to 2.2° on fine pointers; table rows grow a 2px signal rule; chart tabs grow a sliding underline;
+  filter chips press by 1px.
+- **Reduced motion:** all entrance, reveal, tilt and sheen motion is removed; opacity/color feedback
+  remains. Scroll progress remains because it is feedback, not decoration. Print always reveals.
+- No parallax, scroll-jacking, looping shimmer or animation on data values after the first reveal.
 
 ## Accessibility
 
@@ -113,6 +144,7 @@ No parallax, no scroll-jacking, no shimmer.
   pastel lavender night accent so it stays visible in both themes.
 - Tap targets ≥ 44px on mobile; table rows ≥ 44px; horizontal table/ledger scroll is contained.
 - 64/64 route × viewport × theme checks: 0 console errors, 0 horizontal overflow.
+- axe `color-contrast`: 0 violations on the root, lens and model pages in both themes.
 - Lighthouse on the live site: SEO 100, Accessibility 100, Best Practices 100 on the root, lens and
   model pages.
 - Missing stays missing; LMArena and DesignArena stay separate; Modeled is Modeled.
@@ -135,11 +167,12 @@ No parallax, no scroll-jacking, no shimmer.
 
 ## Components
 
-Masthead · snapshot tag · lens button · filter chips (active blue; dark theme pastel blue) · pastel
-table head + zebra · paper rail instrument · paper lens summary · paper model rank card · deep
-metallic purple score receipt · light compare tray · chart console · switchable alternate-board panel
-· Carbon public badge · compact founder strip with X link · source cards · evidence strips · method
-anchor strip · mobile drawer.
+Scroll-progress readout · masthead · snapshot tag · lens button · filter chips (active blue; dark
+theme pastel blue) · pastel table head + zebra · inverted compact lens instrument · paper lens
+summary · paper model rank card · deep metallic purple score receipt · light compare tray · chart
+console with inverted reading guide · switchable alternate-board panel · Carbon public badge ·
+inverted founder strip with X link · source cards · evidence strips · method anchor strip · mobile
+drawer.
 
 ## Waivers from anti-slop detectors
 
