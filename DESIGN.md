@@ -73,9 +73,11 @@ graph paper. No decorative glows, gloss, texture overlays or gradient spectacle.
 - Shell `min(1440px, 100% − 48px)` at desktop; compact gutters on mobile.
 - 64px deep-metallic-purple masthead in both themes: brand, nav, snapshot date, theme toggle, Lens Studio button.
   At ≤1100px the date and lens profile name hide; at ≤720px the lens label hides.
-- Leaderboard: hero copy + pastel lens summary; board heading states that this is the all-round board;
-  quick-pick strip; filter deck; pastel table with raised head and 2px ink rule; sticky paper rail on
-  desktop; rail becomes a toggle panel at ≤1080px.
+- Leaderboard: hero copy + compact lens bar (name, three group chips, private-only switch, two
+  links); full-width board heading; compact quick-pick strip; filter deck; pastel table with raised
+  head and 2px ink rule. The full control rail was removed; the board is one full-width column and the
+  fine-tune controls live on `/lens` and in the studio. The score-anatomy column is merged into the
+  Signal cell as a small contribution bar.
 - **Alternate leaderboards:** one switchable panel after the main table with six views — All-round,
   Best value, Fastest, Cheapest, Human-rated, Open weights. Same 32-model cohort, same evidence,
   different question. The panel shows one top-five board at a time, not six stacked cards.

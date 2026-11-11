@@ -21,6 +21,11 @@ This file is the handoff for future work. It records the product rules, scoring 
 semantics, current interactions, chart behaviour, visual system history and known caveats. A redesign
 may replace the look, but it must preserve the functionality and meaning described here.
 
+> **Board simplification (11 November 2026):** the Leaderboard control rail and its “Lens & filters”
+> toggle were removed. The board is now one full-width column with a compact lens bar in the hero;
+> the full editor remains on `/lens` and in the studio. The separate “Score anatomy” column was merged
+> into the Signal cell. Historical rail notes later in this file describe the earlier layout.
+
 ---
 
 ## 0. Quick start
@@ -123,7 +128,7 @@ The **Lens** route is the dedicated, first-class benchmark-lens home. It has two
 - **Categories & parameters** — the hierarchy editor.
 - **Benchmark mix** — the direct global benchmark editor.
 
-The Leaderboard also has a prominent **Benchmark lens** CTA at the top of its rail, and the lens cover has a **Weight benchmarks directly** link. Both open `/lens?mode=benchmarks`, which lands directly in the direct benchmark editor.
+The compact lens bar in the Leaderboard hero links to **Full lens** and **Benchmark mix**; the latter opens `/lens?mode=benchmarks` directly in the benchmark editor.
 
 Footer contains:
 - Brand and tagline.
@@ -1491,7 +1496,7 @@ src/
                            radar, dimension winners, arena bars, coverage matrix
     ui.tsx                 glyphs, provenance, evidence, score bars, section labels, info tips
   pages/
-    Leaderboard.tsx        hero, board, rail, table, charts, transparency
+    Leaderboard.tsx        hero, compact lens bar, full-width board, table, charts, transparency
     ModelPage.tsx          model detail, receipt, provider, operations, calculator, arena
     Compare.tsx            model comparison
     Harnesses.tsx          subscription plans, fit notes, agent stacks
