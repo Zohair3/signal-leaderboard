@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Box,
   ChartNoAxesCombined,
-  ChevronDown,
   CircleDollarSign,
   GitCompareArrows,
   Gauge,
@@ -15,7 +14,6 @@ import {
   Scan,
   Search,
   ShieldCheck,
-  SlidersHorizontal,
   Sparkles,
   Timer,
   Triangle,
@@ -25,13 +23,13 @@ import {
 import {
   DIMENSIONS,
   DIMENSION_BY_ID,
+  GROUP_META,
   type DimensionId,
 } from '../lib/benchmarks'
 import {
   formatContext,
   formatDate,
   formatDuration,
-  formatMixPct,
   formatPct,
   formatScore,
   formatUsd,
@@ -48,8 +46,8 @@ import {
   taskCost,
 } from '../lib/operations'
 import {
-  lensIsValid,
-  lensTotals,
+  GROUP_DIMENSIONS,
+  GROUP_ORDER,
   scoringWeights,
   type Profile,
 } from '../lib/profiles'
@@ -71,11 +69,9 @@ import {
   CreatorGlyph,
   SectionLabel,
   CheckMark,
-  ScoreBar,
   WeightChip,
   XIcon,
 } from '../components/ui'
-import { ProfileControls, ProfileSummary } from '../components/ProfileStudio'
 
 type ChartTab = 'volume' | 'ternary' | 'map' | 'time' | 'human' | 'stability' | 'providers'
 
@@ -229,30 +225,25 @@ function QuickPicks({
 }
 
 function ScoreCell({ result }: { result: ScoredModel }) {
-  return (
-    <div className="score-cell">
-      <span className="score-cell__number">{formatScore(result.score)}</span>
-      <span
-        className={`score-cell__dot score-cell__dot--${
-          result.coverage >= 0.85
-            ? 'high'
-            : result.coverage >= 0.65
-              ? 'good'
-              : result.coverage >= 0.45
-                ? 'thin'
-                : 'sparse'
-        }`}
-        title={`${formatPct(result.coverage * 100)} of your weight has evidence`}
-      />
-    </div>
-  )
-}
-
-function ContributionBar({ result }: { result: ScoredModel }) {
   const groups = groupContributions(result)
   return (
-    <div className="contribution-cell" title={contributionTitle(result)}>
-      <div className="contribution-bar" aria-hidden="true">
+    <div className="score-cell" title={contributionTitle(result)}>
+      <div className="score-cell__top">
+        <span className="score-cell__number">{formatScore(result.score)}</span>
+        <span
+          className={`score-cell__dot score-cell__dot--${
+            result.coverage >= 0.85
+              ? 'high'
+              : result.coverage >= 0.65
+                ? 'good'
+                : result.coverage >= 0.45
+                  ? 'thin'
+                  : 'sparse'
+          }`}
+          title={`${formatPct(result.coverage * 100)} of your weight has evidence`}
+        />
+      </div>
+      <div className="contribution-bar score-cell__bar" aria-hidden="true">
         <span
           className="contribution-bar__part contribution-bar__part--capability"
           style={{ width: `${groups.capability}%` }}
@@ -266,97 +257,86 @@ function ContributionBar({ result }: { result: ScoredModel }) {
           style={{ width: `${groups.operations}%` }}
         />
       </div>
-      <span className="contribution-cell__label">
-        {groups.capability >= groups.human && groups.capability >= groups.operations
-          ? 'capability-led'
-          : groups.human >= groups.operations
-            ? 'human-led'
-            : 'practicality-led'}
-      </span>
     </div>
   )
 }
 
-function LensRailNotes({ profile, scoreSet }: { profile: Profile; scoreSet: ScoreSet }) {
-  const normalized = scoringWeights(profile)
-  const top = [...DIMENSIONS]
-    .sort((a, b) => normalized[b.id] - normalized[a.id])
-    .slice(0, 4)
-  const leader = scoreSet.results[0]
-  const totals = lensTotals(profile.shares)
-  const resolved = lensIsValid(profile.shares)
+function CompactLensBar({
+  profile,
+  onChange,
+  onOpen,
+}: {
+  profile: Profile
+  onChange: (profile: Profile) => void
+  onOpen: () => void
+}) {
+  const weights = scoringWeights(profile)
+  const groups = GROUP_ORDER.map((groupId) => ({
+    id: groupId,
+    label: GROUP_META[groupId].short,
+    value: GROUP_DIMENSIONS[groupId].reduce(
+      (sum, dimensionId) => sum + weights[dimensionId],
+      0,
+    ),
+    color: GROUP_META[groupId].color,
+  }))
+
   return (
-    <aside className="rail-notes">
-      <div className="rail-notes__head">
-        <span className="eyebrow">Lens receipt</span>
-        <span className={`rail-notes__status${resolved ? '' : ' is-bad'}`}>
+    <aside className="compact-lens">
+      <div className="compact-lens__head">
+        <span className="eyebrow">Your lens</span>
+        <span className="compact-lens__status">
           <span className="live-dot" />
-          {resolved ? 'Live' : 'Paused'}
+          Live
         </span>
       </div>
-      {profile.privateOnly && (
-        <div className="rail-notes__private">
-          <Lock size={12} />
-          <span>
-            Private benchmarks only
-            <small>Public evidence, human votes, prices and specs excluded.</small>
+      <div className="compact-lens__title">
+        <h2>{profile.name}</h2>
+        <button type="button" className="text-button" onClick={onOpen}>
+          Tune
+          <ArrowRight size={11} />
+        </button>
+      </div>
+      <div className="compact-lens__groups">
+        {groups.map((group) => (
+          <span className="compact-lens__group" key={group.id}>
+            <i style={{ background: group.color }} />
+            {group.label}
+            <b>{formatPct(group.value, 0)}</b>
           </span>
-        </div>
-      )}
-      <div className="rail-notes__leader">
-        <span className="eyebrow">Current leader</span>
-        <b>{leader?.model.name ?? 'No scored models'}</b>
-        <span>
-          {leader ? `${formatScore(leader.score)} Signal · ${formatPct(leader.coverage * 100)} evidence` : '—'}
-        </span>
-      </div>
-      <div className="rail-notes__weights">
-        <span className="eyebrow">
-          {profile.shares.weightMode === 'benchmarks' ? 'Top derived dimensions' : 'Top weights'}
-        </span>
-        {top.map((dimension) => (
-          <div className="rail-note-weight" key={dimension.id}>
-            <span>{dimension.shortLabel}</span>
-            <ScoreBar value={normalized[dimension.id] * 2} color={dimension.color} />
-            <b>{formatPct(normalized[dimension.id], 0)}</b>
-          </div>
         ))}
       </div>
-      <div className="rail-notes__totals">
-        {profile.shares.weightMode === 'benchmarks' ? (
-          <span>
-            Benchmark mix <b>{formatMixPct(totals.mix ?? 0)}</b>
-          </span>
-        ) : (
-          <span>
-            Categories <b>{formatPct(totals.groups, 0)}</b>
-          </span>
-        )}
-        <span>
-          {profile.shares.weightMode === 'benchmarks' ? 'Dimensions' : 'Parameters'}{' '}
-          <b>
-            {profile.shares.weightMode === 'benchmarks'
-              ? `${DIMENSIONS.filter((dimension) => normalized[dimension.id] > 0).length}/${DIMENSIONS.length}`
-              : `${Object.values(totals.dimensions).filter((value) => Math.abs(value - 100) < 0.001).length}/3`}
-          </b>
+      <button
+        type="button"
+        className={`compact-lens__private${profile.privateOnly ? ' is-on' : ''}`}
+        onClick={() => {
+          const next = !profile.privateOnly
+          onChange({ ...profile, privateOnly: next })
+          trackEvent('filter_private_only', { active: next, surface: 'compact_lens' })
+        }}
+        aria-pressed={profile.privateOnly}
+      >
+        <Lock size={12} />
+        <span className="compact-lens__private-copy">
+          <b>Private benchmarks only</b>
+          <small>
+            {profile.privateOnly ? 'On · public evidence ignored' : 'Off · all evidence included'}
+          </small>
         </span>
+        <span className="compact-lens__switch" aria-hidden="true">
+          <span />
+        </span>
+      </button>
+      <div className="compact-lens__links">
+        <a href="/lens" className="text-link">
+          Full lens
+          <ArrowRight size={11} />
+        </a>
+        <a href="/lens?mode=benchmarks" className="text-link">
+          Benchmark mix
+          <ArrowRight size={11} />
+        </a>
       </div>
-      <div className="rail-notes__try">
-        <span className="eyebrow">Try this</span>
-        <ul>
-          {profile.shares.weightMode === 'benchmarks' ? (
-            <li>Open the studio to edit the direct benchmark mix.</li>
-          ) : (
-            <li>Open a parameter to weight its benchmarks.</li>
-          )}
-          <li>Use the gap button to absorb any remaining percent.</li>
-          <li>Set the missing-data penalty to your tolerance.</li>
-        </ul>
-      </div>
-      <a href="/method" className="text-link">
-        How scoring works
-        <ArrowRight size={11} />
-      </a>
     </aside>
   )
 }
@@ -563,7 +543,6 @@ export function Leaderboard({
   const [humanOnly, setHumanOnly] = useState(false)
   const [strongOnly, setStrongOnly] = useState(false)
   const [chartTab, setChartTab] = useState<ChartTab>('volume')
-  const [railOpen, setRailOpen] = useState(false)
 
   const creators = useMemo(
     () =>
@@ -774,12 +753,10 @@ export function Leaderboard({
             </button>
           </div>
         </div>
-        <ProfileSummary
+        <CompactLensBar
           profile={profile}
+          onChange={onProfileChange}
           onOpen={() => onOpenStudio()}
-          onTogglePrivate={(privateOnly) =>
-            onProfileChange({ ...profile, privateOnly })
-          }
         />
       </section>
 
@@ -821,42 +798,10 @@ export function Leaderboard({
                 </span>
               </button>
             )}
-            <button
-              type="button"
-              className="button button--ghost mobile-rail-toggle"
-              onClick={() => setRailOpen((open) => !open)}
-              aria-expanded={railOpen}
-            >
-              <SlidersHorizontal size={14} />
-              Lens & filters
-              <ChevronDown size={13} className={railOpen ? 'is-rotated' : ''} />
-            </button>
           </div>
         </div>
 
-        <div className="board-layout">
-          <aside className={`profile-rail${railOpen ? ' is-open' : ''}`}>
-            <div className="profile-rail__sticky">
-              <a className="rail-benchmark-cta" href="/lens?mode=benchmarks">
-                <span className="rail-benchmark-cta__icon">
-                  <SlidersHorizontal size={15} />
-                </span>
-                <span className="rail-benchmark-cta__copy">
-                  <b>Benchmark lens</b>
-                  <small>Weight any number of benchmarks directly.</small>
-                </span>
-                <ArrowRight size={13} />
-              </a>
-              <ProfileControls
-                profile={profile}
-                onChange={onProfileChange}
-                onOpenStudio={() => onOpenStudio()}
-                onOpenAssistant={onOpenAssistant}
-              />
-              <LensRailNotes profile={profile} scoreSet={scoreSet} />
-            </div>
-          </aside>
-
+        <div className="board-layout board-layout--simple">
           <div className="board-main">
             <QuickPicks results={visible} onCompare={onToggleCompare} compare={compare} />
 
@@ -978,9 +923,6 @@ export function Leaderboard({
                           </span>
                         </span>
                       </th>
-                      <th className="col-contribution" scope="col">
-                        Score anatomy
-                      </th>
                       <th className="col-arena" scope="col">
                         <span className="table-th">
                           Human
@@ -1071,9 +1013,6 @@ export function Leaderboard({
                           </td>
                           <td className="col-score">
                             <ScoreCell result={result} />
-                          </td>
-                          <td className="col-contribution">
-                            <ContributionBar result={result} />
                           </td>
                           <td className="col-arena">
                             {model.arena ? (
