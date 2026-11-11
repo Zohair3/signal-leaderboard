@@ -2,6 +2,14 @@
 
 **A leaderboard that shows its work.**
 
+**Current visual world:** **The Calibration Desk, pastel blue / yellow / metallic purple** — dark is
+the default, with pastel blue and pastel yellow accents on a dark metallic purple structure. Readable
+Archivo/IBM Plex Mono type, paper instruments, one deep metallic purple receipt/formula signature per
+page, six alternate leaderboards, a pastel volume field and a founder section for AI_Luffy
+(@KlockSmith009). See [`DESIGN.md`](DESIGN.md) for the design system.
+
+**Live:** https://signal-leaderboard.vercel.app/
+
 Signal is an independent, single-page React prototype that fuses Artificial Analysis benchmark results, LMArena and DesignArena human-preference data, SemiAnalysis GDPx, harness pricing and a set of clearly labelled modeled benchmark proxies into a tunable AI model leaderboard. Every score exposes its inputs: cohort percentiles, weight shares, coverage, missing-data treatment and provenance.
 
 > For the full functional, methodological and visual handoff — including the current screenshots — see [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).
@@ -13,12 +21,12 @@ Signal is an independent, single-page React prototype that fuses Artificial Anal
 - **32 frontier models** from the 10 November 2026 snapshot, with 15 scoring dimensions, 67 catalogued signals (62 scored + 5 display-only) and nine clearly labelled modeled proxies.
 - **Latest additions:** Claude Fable 5.2, Claude Mythos 5.2, Muse Ember and Inkling 2 Small. Kimi K3.1 Pro is now marked open-weight after its 5 November weights release.
 - **DesignArena, first-class.** A new Design dimension carries six human-preference boards — Overall, Website, Web Apps, Full-Stack, Game Dev and 3D Design — with scores for 27 models and an explicit preference-not-correctness caveat.
-- **Three-level custom lens plus a direct benchmark mix.** Set category, parameter and benchmark shares, or give any number of scored benchmarks a global share of the total. Every level must total 100%; unresolved totals pause scoring instead of being silently redistributed.
+- **Three-level custom lens plus a direct benchmark mix.** Set category, parameter and benchmark shares, or give any number of scored benchmarks a global share of the total. Every level must total 100%; unresolved totals pause scoring instead of being silently redistributed. A persisted **Private benchmarks only** mode scores just controlled held-out suites, provider telemetry and modeled proxies, drops dimensions without private evidence and renormalises the rest.
 - **Cohort-percentile scoring.** Raw metrics are oriented, converted to percentiles within the visible cohort, renormalised over reported evidence, then combined with your category, parameter and benchmark weights.
 - **Eight presets plus a guided setup.** Start with a short mode choice, a guided workflow, a preset, or the full fine-tune editor. Every choice is persisted locally.
 - **Benchmark library with informed defaults.** New flagship evaluations are marked, described and weighted more heavily by default, while every benchmark remains individually adjustable.
-- **Seven routes.** Leaderboard, Lens, model detail, compare, harnesses, method and data provenance.
-- **First-class Lens page.** A dedicated `#/lens` route with two large mode cards — Categories & parameters and Benchmark mix — plus a prominent Benchmark lens CTA on the Leaderboard rail and a Weight benchmarks directly link in the lens cover.
+- **Path-based routes.** `/`, `/lens`, `/compare`, `/harnesses`, `/method`, `/data` and `/model/:slug`, with build-time route shells, per-route metadata and a 38-URL sitemap. Legacy `#/...` links rewrite to paths.
+- **First-class Lens page.** A dedicated `/lens` route with two large mode cards — Categories & parameters and Benchmark mix — plus a prominent Benchmark lens CTA on the Leaderboard rail and a Weight benchmarks directly link in the lens cover.
 - **Sticky, full-height Leaderboard rail.** The lens column stays visible while the board scrolls and no longer leaves a blank gap beneath its content.
 - **Harnesses and subscriptions.** Compare coding-agent plans, published credits, modeled quotas and BYOK paths, with effective task cost, break-even volume and fit notes for the selected model.
 - **Coding agent stacks.** Published Terminal-Bench 4.0 harness + model + effort results, kept separate from model-only scores.
@@ -59,6 +67,14 @@ Nine additional benchmarks — ARC-AGI-2, SWE-bench Verified, LiveCodeBench, OSW
 Snapshot metadata, source URLs, licenses and coverage counts live in `src/data/snapshot.json`. The merge logic is in `scripts/build-data.cjs`. It expects the raw captures in the local temp directory used during data acquisition; the generated snapshot is committed so the app runs without network access.
 
 Scores describe models as configured in the source snapshots. A model's latency and price can differ by provider, region, load and reasoning configuration. Those differences are part of the interface, not noise to smooth away.
+
+## Redesign lab
+
+The Inkling 2 Small redesign environment lives in `redesign/`. It has its own workspace copy, git
+baseline, vendored skill stack, phase prompts, OpenRouter runner and evaluation harness. The redesign
+has been promoted to the live app root. The pre-redesign site is preserved in
+`backups/signal-live-pre-redesign-2026-11-10/` and `.zip`. Start with `redesign/README.md` and
+`redesign/RUNBOOK.md`.
 
 ## Structure
 

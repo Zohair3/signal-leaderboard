@@ -2,9 +2,24 @@
 
 **Last updated:** 10 November 2026  
 **Product:** Signal — “A leaderboard that shows its work.”  
-**Status:** Working React prototype, production build passing, browser-QAed at desktop and mobile widths.
+**Status:** Working React prototype, production build passing, browser-QAed at desktop and mobile widths.  
+**Design status:** The live app uses **The Calibration Desk, pastel blue / yellow / metallic purple**
+(11 November 2026), with **dark as the default theme**. Pastel blue and pastel yellow accents sit on
+a dark metallic purple structure; the light theme uses pastel blue paper and metallic purple ink. The
+site has a readable type floor, paper instruments, one deep metallic purple receipt/formula signature
+per page, six alternate leaderboards, cost/performance + time/performance charts and a founder
+section for AI_Luffy (@KlockSmith009). Carbon is marked publicly available. Vercel Web Analytics,
+Speed Insights, Open Graph/Twitter metadata, robots, sitemap and JSON-LD are enabled. Routes are
+path-based (`/lens`, `/method`, `/model/:slug`, …) with build-time route shells and legacy `#/...`
+rewrites. A persisted **Private benchmarks only** mode restricts scoring to controlled held-out
+suites, provider telemetry and modeled proxies. See `DESIGN.md` for the current visual system. The
+product, data and scoring sections below remain canonical; the original visual-system section is
+retained as baseline history. Where the old visual description conflicts with `DESIGN.md`, `DESIGN.md`
+wins for visuals.
 
-This file is the handoff for a future full visual redesign. It records the product rules, scoring methods, data semantics, current interactions, chart behaviour, visual system and known caveats. A redesign may replace the look, but it must preserve the functionality and meaning described here.
+This file is the handoff for future work. It records the product rules, scoring methods, data
+semantics, current interactions, chart behaviour, visual system history and known caveats. A redesign
+may replace the look, but it must preserve the functionality and meaning described here.
 
 ---
 
@@ -15,7 +30,7 @@ npm install
 npm run dev      # Vite dev server, currently http://127.0.0.1:4173/
 npm run build    # tsc -b && vite build
 npm run preview  # preview production build
-npm run lint     # oxlint
+npm run lint     # oxlint src
 ```
 
 The project is **not a git repository** in the current workspace. Changes are uncommitted files on disk.
@@ -87,13 +102,13 @@ Hash-based routing in `src/lib/hooks.ts`.
 
 | Route | Hash | Page |
 |---|---|---|
-| Leaderboard | `#/` | `src/pages/Leaderboard.tsx` |
-| Lens | `#/lens` or `#/lens?mode=benchmarks` | `src/pages/Lens.tsx` |
-| Compare | `#/compare?models=slug,slug,...` | `src/pages/Compare.tsx` |
-| Model detail | `#/model/:slug` | `src/pages/ModelPage.tsx` |
-| Harnesses | `#/harnesses` | `src/pages/Harnesses.tsx` |
-| Method | `#/method?section=...` | `src/pages/Method.tsx` |
-| Data | `#/data` | `src/pages/Data.tsx` |
+| Leaderboard | `/` | `src/pages/Leaderboard.tsx` |
+| Lens | `/lens` or `/lens?mode=benchmarks` | `src/pages/Lens.tsx` |
+| Compare | `/compare?models=slug,slug,...` | `src/pages/Compare.tsx` |
+| Model detail | `/model/:slug` | `src/pages/ModelPage.tsx` |
+| Harnesses | `/harnesses` | `src/pages/Harnesses.tsx` |
+| Method | `/method?section=...` | `src/pages/Method.tsx` |
+| Data | `/data` | `src/pages/Data.tsx` |
 
 Desktop header order: **Leaderboard · Lens · Compare · Harnesses · Method · Data**.
 
@@ -108,7 +123,7 @@ The **Lens** route is the dedicated, first-class benchmark-lens home. It has two
 - **Categories & parameters** — the hierarchy editor.
 - **Benchmark mix** — the direct global benchmark editor.
 
-The Leaderboard also has a prominent **Benchmark lens** CTA at the top of its rail, and the lens cover has a **Weight benchmarks directly** link. Both open `#/lens?mode=benchmarks`, which lands directly in the direct benchmark editor.
+The Leaderboard also has a prominent **Benchmark lens** CTA at the top of its rail, and the lens cover has a **Weight benchmarks directly** link. Both open `/lens?mode=benchmarks`, which lands directly in the direct benchmark editor.
 
 Footer contains:
 - Brand and tagline.
@@ -911,7 +926,7 @@ Availability is **measured coverage, not uptime**. Signal never invents a servic
 
 ## 9. Harnesses and subscription comparison
 
-New page: `#/harnesses`.
+New page: `/harnesses`.
 
 ### 9.1 Purpose
 
@@ -1143,11 +1158,11 @@ Sections:
 1. Hero: “Every model. Your priorities.”
    - 32 models / 15 dimensions / 58 provider endpoints / snapshot date.
    - “How the score works” and “Build my lens”.
-   - Lens cover card: profile name, category bars, top four weights, "Tune this lens" and "Weight benchmarks directly" link to `#/lens`.
+   - Lens cover card: profile name, category bars, top four weights, "Tune this lens" and "Weight benchmarks directly" link to `/lens`.
 2. The board:
    - Quick picks: top of board, human favourite, shortest task clock, widest time gap.
    - Profile rail:
-     - **Benchmark lens** CTA at the top: dark card with acid icon, links to `#/lens?mode=benchmarks` and lands directly in Benchmark mix.
+     - **Benchmark lens** CTA at the top: dark card with acid icon, links to `/lens?mode=benchmarks` and lands directly in Benchmark mix.
      - ProfileControls (non-dense): lens header, preset select, category total, group tabs, selected group parameters, benchmark panels, alert/resolver, voice, coverage penalty, open weights, guided/studio buttons, reset.
      - Lens receipt: current leader, top weights, totals, "Try this", Method link.
      - Sticky, viewport-height, internal scroll; the grid item stretches to the full board height, so the rail never scrolls away and never leaves a blank column.
@@ -1231,7 +1246,7 @@ Key content:
 - Presets.
 - Limitations.
 - Reproducibility.
-- Deep links `#/method?section=...` and correct scroll offset under header + TOC.
+- Deep links `/method?section=...` and correct scroll offset under header + TOC.
 
 Current visuals:
 ![Method task time](docs/current-visuals/method-task-time.png)
@@ -1256,10 +1271,10 @@ Current visuals:
 
 ### 11.7 Lens page and Profile Studio
 
-**Dedicated Lens page — `#/lens`**
+**Dedicated Lens page — `/lens`**
 
 - First-class header nav item: **Leaderboard · Lens · Compare · Harnesses · Method · Data**.
-- `#/lens?mode=benchmarks` auto-switches a valid hierarchy lens into Benchmark mix once; the header nav uses plain `#/lens`.
+- `/lens?mode=benchmarks` auto-switches a valid hierarchy lens into Benchmark mix once; the header nav uses plain `/lens`.
 - Hero: “Weight what matters.”
 - Two large mode cards at the top:
   - **Categories & parameters** — hierarchy editor.
@@ -1616,9 +1631,9 @@ If rerunning the pipeline, ensure the temp raw captures still exist. GDPx scores
   - Existing hierarchy profiles migrate safely: newly added benchmarks start at 0, so old benchmark totals stay at 100; hierarchy profiles saved before Design existed get a Design share carved proportionally from the human group, while benchmark-mode profiles keep Design at 0 so the saved mix stays at 100.
   - Method page reports 62 scored metrics from 67 catalogued signals and renders eight provenance cards including Modeled.
   - The default lens still totals 56/25/19; Design sits inside the human group at 16% of it (4% of the total score).
-  - Header nav includes Lens; `#/lens` renders two mode cards, the inline dense editor and the 62-row benchmark mix; no overflow at 1440px or 390px.
+  - Header nav includes Lens; `/lens` renders two mode cards, the inline dense editor and the 62-row benchmark mix; no overflow at 1440px or 390px.
   - Leaderboard rail stays sticky at scrollY 1112: sticky panel top 86px, rail height 1865px; light and dark themes both show the Benchmark lens CTA and no blank column.
-  - Lens cover includes the Weight benchmarks directly link; the rail includes the Benchmark lens CTA. Both land on `#/lens?mode=benchmarks`, which auto-switches a valid hierarchy lens into Benchmark mix without a loop.
+  - Lens cover includes the Weight benchmarks directly link; the rail includes the Benchmark lens CTA. Both land on `/lens?mode=benchmarks`, which auto-switches a valid hierarchy lens into Benchmark mix without a loop.
 
 ---
 
@@ -1627,7 +1642,7 @@ If rerunning the pipeline, ensure the temp raw captures still exist. GDPx scores
 A visual redesign must preserve:
 
 ### Functionality
-- All seven routes and hash formats (including `#/lens`).
+- All seven routes and path formats (including `/lens`); legacy hash links still rewrite.
 - Profile persistence/migration.
 - Three-level lens and all totals.
 - Direct benchmark mix mode, derived hierarchy and `lastValidBenchmarkMix` discard.
