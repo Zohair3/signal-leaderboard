@@ -1,8 +1,9 @@
 # DESIGN.md - Signal, the Mineral Instrument (bone / ink-green / aged brass / patina)
 
 Supersedes the neutral paper/spruce professional pass. Product truth (data, scoring, routes, chart
-measures, caveats) is unchanged except for the explicit Carbon availability update. This file
-documents the current visual system.
+measures, caveats) is unchanged except for the explicit availability updates: Carbon is marked
+publicly available and Muse Wonder Full is subscription-only. This file documents the current visual
+system.
 
 ## Thesis
 
@@ -59,8 +60,9 @@ Rules:
   visible.
 - Summary bars (rail, ledger, compare anatomy) use one patina accent; the dimension dot carries the
   identity. No rainbow bars in tables.
-- The Carbon `PUBLIC` badge and `Publicly available` status use the teal/patina support colour; teal
-  means availability, not open weights.
+- Availability is stated in the Context column and the model operating panel, not repeated as a
+  row-level badge. `Public API` and `Subscription only` use the teal/patina support colour when shown
+  as status; teal means availability, not open weights.
 - Default theme is dark. The inline boot script and the React default both resolve to dark before the
   app paints.
 - All foreground/background pairs were checked with axe in both themes; light `ink-4`, `olive`,
@@ -107,7 +109,9 @@ paper. No decorative glows, glass, texture overlays or gradient spectacle.
   benchmarks, human votes, prices and specs stay visible but are excluded, and dimensions without
   private evidence drop out while the remaining weights are renormalised.
 - Model: identity + paper rank card; mono stat strip; radar + deep-royal score receipt; ledger;
-  provenance. Carbon carries a teal `Publicly available` badge and a `Public API` availability label.
+  provenance. Carbon reads `Public API` in the availability panel; Muse Wonder Full reads
+  `Subscription only` with `consumer subscription · no public API in snapshot`. Neither uses a
+  redundant `PUBLIC` or `Publicly available` row badge.
 - Compare: hero + four-slot builder; comparison cards fill the row (auto-fit at ≥1200px); head-to-head
   panel; anatomy and benchmark tables; deep-royal trade-off closing band.
 - Data: evidence hero, ruled meta strip, source-card catalogue.

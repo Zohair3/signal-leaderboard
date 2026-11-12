@@ -8,8 +8,8 @@ ground, bone paper, patina-green action, aged-brass leader accents and Instrumen
 over Archivo and IBM Plex Mono. Dark is the default theme; the light theme is bone paper with deep
 ink-green structure. The site has a readable type floor, paper instruments, one deep ink-green
 receipt/formula signature per page, six alternate leaderboards, cost/performance + time/performance
-charts and a founder section for AI_Luffy (@KlockSmith009). Carbon is marked publicly available. The
-lens instrument, founder strip
+charts and a founder section for AI_Luffy (@KlockSmith009). Carbon is marked publicly available in
+its availability label, while Muse Wonder Full is subscription-only. The lens instrument, founder strip
 and chart guide use deliberate inverted surfaces (bone on dark, deep ink-green on light). Motion is
 restrained and reduced-motion safe: scroll progress, one hero entrance, major-section reveals, count-up
 values, quick-card tilt and quiet hover feedback. Vercel Web Analytics, Speed Insights, Open
@@ -929,6 +929,9 @@ monthly = inputTokens/1M × inputPrice + outputTokens/1M × outputPrice
 - Maximum provider context.
 - Input modalities.
 - Provider names.
+- A label and detail: `Public API` for Carbon, `Subscription only` with
+  `consumer subscription · no public API in snapshot` for Muse Wonder Full, and endpoint counts or
+  `Hosted API` elsewhere.
 
 Availability is **measured coverage, not uptime**. Signal never invents a service-level promise.
 
