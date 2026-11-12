@@ -14,7 +14,7 @@ import {
   Gauge,
   Info,
   Lock,
-  Rows3,
+  Rows2,
   Rows4,
   Scan,
   Search,
@@ -1104,7 +1104,7 @@ export function Leaderboard({
                   aria-pressed={density === 'comfortable'}
                   title="Comfortable rows"
                 >
-                  <Rows3 size={13} />
+                  <Rows2 size={13} />
                   <span className="sr-only">Comfortable rows</span>
                 </button>
                 <button
@@ -1225,9 +1225,6 @@ export function Leaderboard({
                                   </a>
                                   {model.isOpenWeights && (
                                     <span className="tiny-tag">open</span>
-                                  )}
-                                  {model.publiclyAvailable && (
-                                    <span className="tiny-tag tiny-tag--public">public</span>
                                   )}
                                 </div>
                                 <div className="model-cell__meta">

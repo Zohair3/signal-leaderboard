@@ -356,9 +356,11 @@ export function modelAvailability(model: Model): Availability {
     ? 'Open weights'
     : endpoints != null
       ? `${endpoints} endpoint${endpoints === 1 ? '' : 's'}`
-      : model.publiclyAvailable
-        ? 'Public API'
-        : 'Hosted API'
+      : model.subscriptionOnly
+        ? 'Subscription only'
+        : model.publiclyAvailable
+          ? 'Public API'
+          : 'Hosted API'
 
   const detail = model.isOpenWeights
     ? endpoints != null
@@ -366,9 +368,11 @@ export function modelAvailability(model: Model): Availability {
       : 'self-host possible · endpoints unmeasured'
     : endpoints != null
       ? `${firstParty ? 'first-party endpoint measured' : 'no first-party endpoint measured'}`
-      : model.publiclyAvailable
-        ? 'publicly available · provider table not in snapshot'
-        : 'provider table not in snapshot'
+      : model.subscriptionOnly
+        ? 'consumer subscription · no public API in snapshot'
+        : model.publiclyAvailable
+          ? 'publicly available · provider table not in snapshot'
+          : 'provider table not in snapshot'
 
   return {
     endpoints,

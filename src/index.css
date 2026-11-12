@@ -2455,6 +2455,10 @@ img {
 }
 
 .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
   min-height: 27px;
   padding: 4px 8px;
   border: 1px solid var(--line);
@@ -2463,6 +2467,7 @@ img {
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-3);
+  white-space: nowrap;
   transition: all 140ms ease;
 }
 

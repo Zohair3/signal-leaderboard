@@ -1323,6 +1323,7 @@
     },
     "releaseDate": "2026-10-12",
     "isOpenWeights": false,
+    "subscriptionOnly": true,
     "license": "Proprietary",
     "parameters": null,
     "contextWindow": 1000000,

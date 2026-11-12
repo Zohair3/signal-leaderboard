@@ -162,6 +162,7 @@ export interface Model {
   releaseDate: string
   isOpenWeights: boolean
   publiclyAvailable?: boolean
+  subscriptionOnly?: boolean
   license: string
   parameters: number | null
   contextWindow: number | null
