@@ -8,7 +8,7 @@ export type Route =
   | { name: 'model'; slug: string }
   | { name: 'harnesses' }
   | { name: 'method'; section?: string }
-  | { name: 'data' }
+  | { name: 'data'; query?: string }
 
 /**
  * Routes are real paths so every view has a crawlable URL. Old `#/...` links
@@ -35,7 +35,10 @@ function parseRoute(input: string): Route {
     return section ? { name: 'method', section } : { name: 'method' }
   }
   if (parts[0] === 'harnesses') return { name: 'harnesses' }
-  if (parts[0] === 'data') return { name: 'data' }
+  if (parts[0] === 'data') {
+    const dataQuery = query.get('q')
+    return dataQuery ? { name: 'data', query: dataQuery } : { name: 'data' }
+  }
   if (parts[0] === 'lens') {
     return query.get('mode') === 'benchmarks'
       ? { name: 'lens', mode: 'benchmarks' }
@@ -64,7 +67,7 @@ export function routeHref(route: Route): string {
     case 'harnesses':
       return '/harnesses'
     case 'data':
-      return '/data'
+      return route.query ? `/data?q=${encodeURIComponent(route.query)}` : '/data'
     case 'lens':
       return route.mode === 'benchmarks' ? '/lens?mode=benchmarks' : '/lens'
     default:

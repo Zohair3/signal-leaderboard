@@ -33,6 +33,8 @@ Signal is an independent, single-page React prototype that fuses Artificial Anal
 - **Harnesses and subscriptions.** Compare coding-agent plans, published credits, modeled quotas and BYOK paths, with effective task cost, break-even volume and fit notes for the selected model.
 - **Coding agent stacks.** Published Terminal-Bench 4.0 harness + model + effort results, kept separate from model-only scores.
 - **Charts with a reason to exist.** A lens-driven 3D volume field with adjustable capability/cost/time weights, a smart/cheap/fast ternary map, quality/cost frontier, human-vs-benchmark gap, seeded rank-stability bands, provider-lottery spread, radar fingerprint, dimension winners, Arena category bars, a coverage matrix, a benchmark agreement matrix and a compare head-to-head.
+- **Command palette and app controls.** `Ctrl/Cmd+K` searches pages, models, benchmarks and actions; the board has sortable columns, a persisted comfortable/compact density switch, accessible toasts, and Compare uses a searchable model combobox.
+- **Atmosphere and evidence motion.** A pointer spotlight, slow beam and masked grid sit behind the hero; the evidence sources run in a pause-on-hover/focus marquee; the lens instrument carries a slow border beam; the evidence cards form a spotlight bento grid. All motion is reduced-motion safe.
 - **Honest task time.** The method page separates the modelled wall-clock task clock from raw throughput, and exposes first-token latency, reasoning, tool calls, command runs, retries and provider variance.
 - **Missing data stays missing.** Blanks are never imputed. Models without task time or cost are excluded from views that require them, and evidence coverage is shown everywhere it matters.
 

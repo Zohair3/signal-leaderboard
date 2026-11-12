@@ -11,11 +11,14 @@ import '@fontsource/ibm-plex-mono/600.css'
 import './index.css'
 import './redesign.css'
 import App from './App.tsx'
+import { ToastProvider } from './components/Toast'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
-    <Analytics />
-    <SpeedInsights />
+    <ToastProvider>
+      <App />
+      <Analytics />
+      <SpeedInsights />
+    </ToastProvider>
   </StrictMode>,
 )

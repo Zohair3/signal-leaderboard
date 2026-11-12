@@ -29,6 +29,12 @@ may replace the look, but it must preserve the functionality and meaning describ
 > the full editor remains on `/lens` and in the studio. The separate “Score anatomy” column was merged
 > into the Signal cell. Historical rail notes later in this file describe the earlier layout.
 
+> **Component layer (12 November 2026):** the site now includes a curated Astryx / Origin UI /
+> Aceternity UI / Magic UI layer rebuilt in Signal's own CSS: `Ctrl/Cmd+K` command palette, accessible
+> toasts, sortable leaderboard columns with `aria-sort`, persisted comfortable/compact density,
+> searchable Compare model combobox, hero spotlight/beam/grid atmosphere, spotlight bento evidence
+> grid, evidence-source marquee and a reduced-motion-safe border beam on the lens instrument.
+
 ---
 
 ## 0. Quick start

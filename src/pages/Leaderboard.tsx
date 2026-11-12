@@ -1,16 +1,21 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { ComponentType, PointerEvent as ReactPointerEvent } from 'react'
 import {
   Activity,
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Box,
   ChartNoAxesCombined,
+  ChevronsUpDown,
   CircleDollarSign,
   GitCompareArrows,
   Gauge,
   Info,
   Lock,
+  Rows3,
+  Rows4,
   Scan,
   Search,
   ShieldCheck,
@@ -34,9 +39,11 @@ import {
   formatScore,
   formatUsd,
 } from '../lib/format'
-import { navigate } from '../lib/hooks'
+import { navigate, usePersistentState } from '../lib/hooks'
 import { trackEvent } from '../lib/analytics'
 import { CountUp } from '../components/motion'
+import { HeroAtmosphere } from '../components/Atmosphere'
+import { Marquee } from '../components/Marquee'
 import { SNAPSHOT } from '../lib/models'
 import {
   modelAvailability,
@@ -75,6 +82,7 @@ import {
 } from '../components/ui'
 
 type ChartTab = 'volume' | 'ternary' | 'map' | 'time' | 'human' | 'stability' | 'providers'
+type SortKey = 'rank' | 'score' | 'human' | 'speed' | 'cost' | 'context'
 
 const CHART_TABS: Array<{
   id: ChartTab
@@ -89,6 +97,15 @@ const CHART_TABS: Array<{
   { id: 'stability', label: 'Rank stability', icon: Activity },
   { id: 'providers', label: 'Provider lottery', icon: Zap },
 ]
+
+function setSpotlight(event: ReactPointerEvent<HTMLElement>) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const rect = event.currentTarget.getBoundingClientRect()
+  const x = ((event.clientX - rect.left) / rect.width) * 100
+  const y = ((event.clientY - rect.top) / rect.height) * 100
+  event.currentTarget.style.setProperty('--spot-x', `${x}%`)
+  event.currentTarget.style.setProperty('--spot-y', `${y}%`)
+}
 
 function contributionTitle(result: ScoredModel): string {
   const groups = groupContributions(result)
@@ -189,6 +206,8 @@ function QuickPicks({
     const y = (event.clientY - rect.top) / rect.height - 0.5
     event.currentTarget.style.setProperty('--tilt-x', `${(-y * 2.2).toFixed(2)}deg`)
     event.currentTarget.style.setProperty('--tilt-y', `${(x * 2.2).toFixed(2)}deg`)
+    event.currentTarget.style.setProperty('--spot-x', `${(x + 0.5) * 100}%`)
+    event.currentTarget.style.setProperty('--spot-y', `${(y + 0.5) * 100}%`)
   }
   const resetTilt = (event: ReactPointerEvent<HTMLElement>) => {
     event.currentTarget.style.setProperty('--tilt-x', '0deg')
@@ -296,6 +315,79 @@ function ScoreCell({ result }: { result: ScoredModel }) {
   )
 }
 
+function SourceMarquee() {
+  return (
+    <section className="source-marquee page-shell" aria-label="Evidence sources">
+      <span className="source-marquee__label">Evidence from</span>
+      <Marquee speed={42}>
+        {SNAPSHOT.sources.map((source) => (
+          <a
+            className="source-marquee__item"
+            href={source.url}
+            key={source.name}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {source.name}
+            <ArrowUpRight size={11} />
+          </a>
+        ))}
+      </Marquee>
+    </section>
+  )
+}
+
+function SortHeader({
+  label,
+  sortKey,
+  activeKey,
+  direction,
+  onSort,
+  info,
+  className,
+}: {
+  label: string
+  sortKey: SortKey
+  activeKey: SortKey
+  direction: 'asc' | 'desc'
+  onSort: (key: SortKey) => void
+  info?: string
+  className?: string
+}) {
+  const active = activeKey === sortKey
+  return (
+    <th
+      className={className}
+      scope="col"
+      aria-sort={active ? (direction === 'asc' ? 'ascending' : 'descending') : 'none'}
+    >
+      <button
+        type="button"
+        className={`sort-header${active ? ' is-active' : ''}`}
+        onClick={() => onSort(sortKey)}
+      >
+        <span>{label}</span>
+        {info && (
+          <span className="sort-header__info" title={info}>
+            <Info size={11} />
+          </span>
+        )}
+        <span className="sort-header__icon" aria-hidden="true">
+          {active ? (
+            direction === 'asc' ? (
+              <ArrowUp size={11} />
+            ) : (
+              <ArrowDown size={11} />
+            )
+          ) : (
+            <ChevronsUpDown size={11} />
+          )}
+        </span>
+      </button>
+    </th>
+  )
+}
+
 function CompactLensBar({
   profile,
   onChange,
@@ -318,6 +410,7 @@ function CompactLensBar({
 
   return (
     <aside className="compact-lens hero-enter-card">
+      <span className="compact-lens__beam" aria-hidden="true" />
       <div className="compact-lens__head">
         <span className="eyebrow">Your lens</span>
         <span className="compact-lens__status">
@@ -586,6 +679,15 @@ export function Leaderboard({
   const [humanOnly, setHumanOnly] = useState(false)
   const [strongOnly, setStrongOnly] = useState(false)
   const [chartTab, setChartTab] = useState<ChartTab>('volume')
+  const [sortKey, setSortKey] = useState<SortKey>('rank')
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
+  const [density, setDensity] = usePersistentState<'comfortable' | 'compact'>(
+    'signal:density:v1',
+    'comfortable',
+    (value): value is 'comfortable' | 'compact' =>
+      value === 'comfortable' || value === 'compact',
+  )
+  const heroRef = useRef<HTMLElement>(null)
 
   const creators = useMemo(
     () =>
@@ -616,6 +718,46 @@ export function Leaderboard({
       return haystack.includes(needle)
     })
   }, [scoreSet, profile.openOnly, creator, humanOnly, strongOnly, query])
+
+  const sortedVisible = useMemo(() => {
+    const list = [...visible]
+    const direction = sortDir === 'asc' ? 1 : -1
+    const value = (result: ScoredModel): number | null => {
+      switch (sortKey) {
+        case 'score':
+          return result.score
+        case 'human':
+          return result.model.arena?.overall.rating ?? null
+        case 'speed':
+          return modelTaskClock(result.model)?.total ?? null
+        case 'cost':
+          return taskCost(result.model) ?? null
+        case 'context':
+          return result.model.contextWindow ?? null
+        default:
+          return result.rank
+      }
+    }
+    list.sort((a, b) => {
+      const av = value(a)
+      const bv = value(b)
+      if (av == null && bv == null) return a.model.name.localeCompare(b.model.name)
+      if (av == null) return 1
+      if (bv == null) return -1
+      if (Math.abs(av - bv) > 0.0001) return (av - bv) * direction
+      return a.rank - b.rank
+    })
+    return list
+  }, [visible, sortKey, sortDir])
+
+  const changeSort = (key: SortKey) => {
+    if (key === sortKey) {
+      setSortDir((current) => (current === 'asc' ? 'desc' : 'asc'))
+      return
+    }
+    setSortKey(key)
+    setSortDir(key === 'speed' || key === 'cost' || key === 'rank' ? 'asc' : 'desc')
+  }
 
   const activeFilters =
     profile.openOnly || humanOnly || strongOnly || creator !== 'all' || query.trim().length > 0
@@ -761,7 +903,8 @@ export function Leaderboard({
 
   return (
     <>
-      <section className="leaderboard-hero page-shell">
+      <section className="leaderboard-hero page-shell" ref={heroRef}>
+        <HeroAtmosphere targetRef={heroRef} />
         <div className="hero-copy hero-enter">
           <SectionLabel index="01">Independent model index · Nov 2026</SectionLabel>
           <h1>
@@ -811,6 +954,8 @@ export function Leaderboard({
           onOpen={() => onOpenStudio()}
         />
       </section>
+
+      <SourceMarquee />
 
       <section className="board-section page-shell" aria-labelledby="board-title">
         <div className="board-heading" data-reveal>
@@ -951,6 +1096,28 @@ export function Leaderboard({
                   </button>
                 )}
               </div>
+              <div className="density-toggle" role="group" aria-label="Table density">
+                <button
+                  type="button"
+                  className={density === 'comfortable' ? 'is-active' : ''}
+                  onClick={() => setDensity('comfortable')}
+                  aria-pressed={density === 'comfortable'}
+                  title="Comfortable rows"
+                >
+                  <Rows3 size={13} />
+                  <span className="sr-only">Comfortable rows</span>
+                </button>
+                <button
+                  type="button"
+                  className={density === 'compact' ? 'is-active' : ''}
+                  onClick={() => setDensity('compact')}
+                  aria-pressed={density === 'compact'}
+                  title="Compact rows"
+                >
+                  <Rows4 size={13} />
+                  <span className="sr-only">Compact rows</span>
+                </button>
+              </div>
               <span className="filter-count">
                 {visible.length} / {scoreSet.cohortSize} shown
               </span>
@@ -958,57 +1125,75 @@ export function Leaderboard({
 
             <div className="table-panel" data-reveal>
               <div className="table-scroll">
-                <table className="leaderboard-table">
+                <table
+                  className={`leaderboard-table${
+                    density === 'compact' ? ' leaderboard-table--compact' : ''
+                  }`}
+                >
                   <thead>
                     <tr>
-                      <th className="col-rank" scope="col">
-                        Rank
-                      </th>
+                      <SortHeader
+                        className="col-rank"
+                        label="Rank"
+                        sortKey="rank"
+                        activeKey={sortKey}
+                        direction={sortDir}
+                        onSort={changeSort}
+                      />
                       <th className="col-model" scope="col">
                         Model
                       </th>
-                      <th className="col-score" scope="col">
-                        <span className="table-th">
-                          Signal
-                          <span title="Your weighted score, after missing-data penalty">
-                            <Info size={11} />
-                          </span>
-                        </span>
-                      </th>
-                      <th className="col-arena" scope="col">
-                        <span className="table-th">
-                          Human
-                          <span title="LMArena overall rating. A vote, not a controlled test.">
-                            <Info size={11} />
-                          </span>
-                        </span>
-                      </th>
-                      <th className="col-speed" scope="col">
-                        <span className="table-th">
-                          Task time
-                          <span title="Modelled wall-clock time for the Signal standard task: 4,000 working tokens, 1,000 answer tokens, four tool calls, two command runs and 10% retries. Measured TTFT is applied to the first turn and each tool or command resume, so high-effort models can show long clocks. Lower is better.">
-                            <Info size={11} />
-                          </span>
-                        </span>
-                      </th>
-                      <th className="col-cost" scope="col">
-                        <span className="table-th">
-                          $ / task
-                          <span title="Modelled cost for the Artificial Analysis task set. The second line is the Standard monthly bill: 10M input and 2.5M output tokens at list prices.">
-                            <Info size={11} />
-                          </span>
-                        </span>
-                      </th>
-                      <th className="col-context" scope="col">
-                        Context
-                      </th>
+                      <SortHeader
+                        className="col-score"
+                        label="Signal"
+                        sortKey="score"
+                        activeKey={sortKey}
+                        direction={sortDir}
+                        onSort={changeSort}
+                        info="Your weighted score, after missing-data penalty"
+                      />
+                      <SortHeader
+                        className="col-arena"
+                        label="Human"
+                        sortKey="human"
+                        activeKey={sortKey}
+                        direction={sortDir}
+                        onSort={changeSort}
+                        info="LMArena overall rating. A vote, not a controlled test."
+                      />
+                      <SortHeader
+                        className="col-speed"
+                        label="Task time"
+                        sortKey="speed"
+                        activeKey={sortKey}
+                        direction={sortDir}
+                        onSort={changeSort}
+                        info="Modelled wall-clock time for the Signal standard task: 4,000 working tokens, 1,000 answer tokens, four tool calls, two command runs and 10% retries. Lower is better."
+                      />
+                      <SortHeader
+                        className="col-cost"
+                        label="$ / task"
+                        sortKey="cost"
+                        activeKey={sortKey}
+                        direction={sortDir}
+                        onSort={changeSort}
+                        info="Modelled cost for the Artificial Analysis task set. The second line is the Standard monthly bill: 10M input and 2.5M output tokens at list prices."
+                      />
+                      <SortHeader
+                        className="col-context"
+                        label="Context"
+                        sortKey="context"
+                        activeKey={sortKey}
+                        direction={sortDir}
+                        onSort={changeSort}
+                      />
                       <th className="col-compare" scope="col">
                         <span className="sr-only">Compare</span>
                       </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {visible.map((result, index) => {
+                    {sortedVisible.map((result) => {
                       const model = result.model
                       const clock = modelTaskClock(model)
                       const spread = providerTimeSpread(model)
@@ -1017,10 +1202,17 @@ export function Leaderboard({
                       const inCompare = compare.includes(model.slug)
                       const compareDisabled = compare.length >= 4 && !inCompare
                       return (
-                        <tr key={model.slug} className={index < 3 ? 'is-podium' : undefined}>
+                        <tr
+                          key={model.slug}
+                          className={result.rank <= 3 ? 'is-podium' : undefined}
+                        >
                           <td className="col-rank">
-                            <span className={`rank-number${index === 0 ? ' rank-number--first' : ''}`}>
-                              {String(index + 1).padStart(2, '0')}
+                            <span
+                              className={`rank-number${
+                                result.rank === 1 ? ' rank-number--first' : ''
+                              }`}
+                            >
+                              {String(result.rank).padStart(2, '0')}
                             </span>
                           </td>
                           <td className="col-model">
@@ -1294,7 +1486,10 @@ export function Leaderboard({
           </h2>
         </div>
         <div className="transparency-strip__grid">
-          <div className="transparency-card">
+          <div
+              className="transparency-card transparency-card--spotlight"
+              onPointerMove={setSpotlight}
+            >
             <Zap size={18} />
             <h3>Speed is not one number.</h3>
             <p>
@@ -1314,7 +1509,10 @@ export function Leaderboard({
               <ArrowRight size={12} />
             </a>
           </div>
-          <div className="transparency-card">
+          <div
+              className="transparency-card transparency-card--spotlight"
+              onPointerMove={setSpotlight}
+            >
             <ShieldCheck size={18} />
             <h3>Missing is not zero.</h3>
             <p>
@@ -1327,7 +1525,10 @@ export function Leaderboard({
               <ArrowRight size={12} />
             </a>
           </div>
-          <div className="transparency-card">
+          <div
+              className="transparency-card transparency-card--spotlight"
+              onPointerMove={setSpotlight}
+            >
             <Gauge size={18} />
             <h3>Human votes are not tests.</h3>
             <p>
@@ -1342,7 +1543,10 @@ export function Leaderboard({
               <ArrowRight size={12} />
             </a>
           </div>
-          <div className="transparency-card transparency-card--weight">
+          <div
+              className="transparency-card transparency-card--weight transparency-card--spotlight"
+              onPointerMove={setSpotlight}
+            >
             <CircleDollarSign size={18} />
             <h3>Weights are visible.</h3>
             <div className="transparency-weights">

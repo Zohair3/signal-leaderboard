@@ -39,6 +39,8 @@ import {
 import type { Profile } from '../lib/profiles'
 import type { ScoreSet, ScoredModel } from '../lib/scoring'
 import { RadarChart, type RadarSeries } from '../components/charts'
+import { ModelCombobox } from '../components/ModelCombobox'
+import { useToast } from '../lib/toast'
 import {
   CreatorGlyph,
   EvidenceBadge,
@@ -252,7 +254,7 @@ function CompareCard({
         <CreatorGlyph creator={model.creator} size="lg" />
         <div>
           <span className="eyebrow">{model.creator.name}</span>
-          <a href={`#/model/${model.slug}`} className="compare-card__name">
+          <a href={`/model/${model.slug}`} className="compare-card__name">
             {model.name}
             <ArrowUpRight size={14} />
           </a>
@@ -463,7 +465,7 @@ function HeadToHead({ results, profile }: { results: ScoredModel[]; profile: Pro
               <div className="head-to-head__identity">
                 <CreatorGlyph creator={result.model.creator} size="lg" />
                 <div>
-                  <a href={`#/model/${result.model.slug}`} className="head-to-head__name">
+                  <a href={`/model/${result.model.slug}`} className="head-to-head__name">
                     {result.model.name}
                     <ArrowUpRight size={12} />
                   </a>
@@ -924,6 +926,7 @@ export function Compare({
   onCompareChange: (slugs: string[]) => void
   onOpenStudio: () => void
 }) {
+  const { toast } = useToast()
   const results = compare
     .map((slug) => scoreSet.bySlug[slug])
     .filter((result): result is ScoredModel => result != null)
@@ -945,6 +948,12 @@ export function Compare({
   const addModel = (slug: string) => {
     if (!slug || compare.includes(slug) || compare.length >= 4) return
     onCompareChange([...compare, slug])
+    const model = scoreSet.bySlug[slug]?.model
+    toast({
+      title: `${model?.name ?? 'Model'} added`,
+      description: `${compare.length + 1} of 4 comparison slots used.`,
+      tone: 'success',
+    })
   }
 
   const removeModel = (slug: string) => {
@@ -1025,7 +1034,7 @@ export function Compare({
             <SlidersHorizontal size={14} />
             Tune the lens
           </button>
-          <a href="#/method" className="text-link">
+          <a href="/method" className="text-link">
             How to read the comparison
             <ArrowRight size={12} />
           </a>
@@ -1066,26 +1075,11 @@ export function Compare({
           })}
         </div>
         <div className="compare-builder__add">
-          <label className="field field--inline">
-            <span className="field__label">
-              <Plus size={13} /> Add model
-            </span>
-            <select
-              className="select"
-              value=""
-              disabled={compare.length >= 4}
-              onChange={(event) => addModel(event.target.value)}
-            >
-              <option value="" disabled>
-                {compare.length >= 4 ? 'Four slots filled' : 'Choose a model…'}
-              </option>
-              {available.map((result) => (
-                <option key={result.model.slug} value={result.model.slug}>
-                  {result.model.name} · {result.model.creator.name} · {formatScore(result.score)}
-                </option>
-              ))}
-            </select>
-          </label>
+          <ModelCombobox
+            options={available}
+            onSelect={addModel}
+            disabled={compare.length >= 4}
+          />
           <button
             type="button"
             className="text-button"
@@ -1146,7 +1140,7 @@ export function Compare({
               </p>
               <div className="compare-radar-legend">
                 {results.map((result, index) => (
-                  <a href={`#/model/${result.model.slug}`} key={result.model.slug}>
+                  <a href={`/model/${result.model.slug}`} key={result.model.slug}>
                     <span style={{ background: COMPARE_COLORS[index] }} />
                     {result.model.name}
                     <ArrowUpRight size={11} />
@@ -1217,7 +1211,7 @@ export function Compare({
             limit; the constraint is intentional.
           </p>
         </div>
-        <a href="#/" className="button button--dark">
+        <a href="/" className="button button--dark">
           Back to the board
           <ArrowRight size={14} />
         </a>

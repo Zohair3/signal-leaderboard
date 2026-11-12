@@ -3,6 +3,7 @@ import {
   GitCompareArrows,
   Menu,
   Moon,
+  Search,
   SlidersHorizontal,
   Sun,
   X,
@@ -14,12 +15,12 @@ import { SNAPSHOT } from '../lib/models'
 import { BrandMark } from './Brand'
 
 const NAV = [
-  { route: 'leaderboard' as const, label: 'Leaderboard', href: '#/' },
-  { route: 'lens' as const, label: 'Lens', href: '#/lens' },
-  { route: 'compare' as const, label: 'Compare', href: '#/compare' },
-  { route: 'harnesses' as const, label: 'Harnesses', href: '#/harnesses' },
-  { route: 'method' as const, label: 'Method', href: '#/method' },
-  { route: 'data' as const, label: 'Data', href: '#/data' },
+  { route: 'leaderboard' as const, label: 'Leaderboard', href: '/' },
+  { route: 'lens' as const, label: 'Lens', href: '/lens' },
+  { route: 'compare' as const, label: 'Compare', href: '/compare' },
+  { route: 'harnesses' as const, label: 'Harnesses', href: '/harnesses' },
+  { route: 'method' as const, label: 'Method', href: '/method' },
+  { route: 'data' as const, label: 'Data', href: '/data' },
 ]
 
 export function Header({
@@ -28,6 +29,7 @@ export function Header({
   profile,
   theme,
   onOpenProfile,
+  onOpenCommand,
   onToggleTheme,
 }: {
   route: Route
@@ -35,6 +37,7 @@ export function Header({
   profile: Profile
   theme: 'light' | 'dark'
   onOpenProfile: () => void
+  onOpenCommand: () => void
   onToggleTheme: () => void
 }) {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -76,7 +79,18 @@ export function Header({
           })}
         </nav>
         <div className="header-actions">
-          <a className="snapshot-status" href="#/data" title="Inspect the data snapshot">
+          <button
+            type="button"
+            className="header-search"
+            onClick={onOpenCommand}
+            aria-label="Search Signal (Command K)"
+            title="Search Signal (Ctrl or Cmd K)"
+          >
+            <Search size={14} />
+            <span>Search</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <a className="snapshot-status" href="/data" title="Inspect the data snapshot">
             <span className="snapshot-status__dot" />
             <span>{formatDate(SNAPSHOT.builtAt.slice(0, 10))}</span>
           </a>

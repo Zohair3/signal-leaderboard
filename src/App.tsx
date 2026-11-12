@@ -3,7 +3,9 @@ import { ArrowRight, X } from 'lucide-react'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { ProfileStudio } from './components/ProfileStudio'
+import { CommandPalette } from './components/CommandPalette'
 import { ScrollProgress } from './components/motion'
+import { useToast } from './lib/toast'
 import { CreatorGlyph } from './components/ui'
 import {
   DEFAULT_PROFILE,
@@ -169,6 +171,8 @@ function App() {
   )
   const [studioOpen, setStudioOpen] = useState(false)
   const [studioStartIn, setStudioStartIn] = useState<StudioStart>('auto')
+  const [commandOpen, setCommandOpen] = useState(false)
+  const { toast } = useToast()
 
   const profile = useMemo<Profile>(() => {
     const weights = {
@@ -249,15 +253,42 @@ function App() {
   }
 
   const toggleCompare = (slug: string) => {
-    if (!MODEL_BY_SLUG[slug]) return
+    const model = MODEL_BY_SLUG[slug]
+    if (!model) return
     if (compare.includes(slug)) {
       updateCompare(compare.filter((candidate) => candidate !== slug))
       trackEvent('compare_toggle', { slug, action: 'remove' })
+      toast({
+        title: `${model.name} removed`,
+        description: 'The comparison tray has been updated.',
+      })
     } else if (compare.length < 4) {
       updateCompare([...compare, slug])
       trackEvent('compare_toggle', { slug, action: 'add' })
+      toast({
+        title: `${model.name} added`,
+        description: `${compare.length + 1} of 4 comparison slots used.`,
+        tone: 'success',
+      })
+    } else {
+      toast({
+        title: 'Compare is full',
+        description: 'Remove a model before adding another.',
+        tone: 'warning',
+      })
     }
   }
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setCommandOpen((open) => !open)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -372,6 +403,7 @@ function App() {
       <Data
         scoreSet={scoreSet}
         profile={profile}
+        query={route.query}
         onOpenStudio={() => openStudio()}
       />
     ) : (
@@ -398,10 +430,19 @@ function App() {
         profile={profile}
         theme={theme}
         onOpenProfile={() => openStudio()}
+        onOpenCommand={() => setCommandOpen(true)}
         onToggleTheme={() => {
           const next = theme === 'light' ? 'dark' : 'light'
           setTheme(next)
           trackEvent('theme_toggle', { theme: next })
+          toast({
+            title: next === 'dark' ? 'Deep Mineral' : 'Bone & Ink',
+            description:
+              next === 'dark'
+                ? 'Dark ink-green surfaces are active.'
+                : 'Bone paper surfaces are active.',
+            tone: 'success',
+          })
         }}
       />
       <main id="main" className="site-main">
@@ -418,6 +459,29 @@ function App() {
         onChange={setStoredProfile}
         onClose={() => setStudioOpen(false)}
       />
+      {commandOpen && (
+        <CommandPalette
+          open={commandOpen}
+          onClose={() => setCommandOpen(false)}
+          profile={profile}
+          onProfileChange={setStoredProfile}
+          theme={theme}
+          onToggleTheme={() => {
+            const next = theme === 'light' ? 'dark' : 'light'
+            setTheme(next)
+            trackEvent('theme_toggle', { theme: next })
+            toast({
+              title: next === 'dark' ? 'Deep Mineral' : 'Bone & Ink',
+              description:
+                next === 'dark'
+                  ? 'Dark ink-green surfaces are active.'
+                  : 'Bone paper surfaces are active.',
+              tone: 'success',
+            })
+          }}
+          onOpenStudio={() => openStudio()}
+        />
+      )}
       {studioOpen && <span className="sr-only" aria-live="polite">Profile studio open</span>}
       <span className="sr-only" aria-live="polite">
         {compare.length ? `${compare.length} models selected for comparison` : ''}

@@ -435,8 +435,8 @@ function CoverageHeatmap({ scoreSet }: { scoreSet: ScoreSet }) {
   )
 }
 
-function BenchmarkCatalog() {
-  const [query, setQuery] = useState('')
+function BenchmarkCatalog({ initialQuery = '' }: { initialQuery?: string }) {
+  const [query, setQuery] = useState(initialQuery)
   const [dimension, setDimension] = useState('all')
   const [kind, setKind] = useState('all')
 
@@ -850,10 +850,12 @@ function ModelCoverageTable({ scoreSet }: { scoreSet: ScoreSet }) {
 export function Data({
   scoreSet,
   profile,
+  query,
   onOpenStudio,
 }: {
   scoreSet: ScoreSet
   profile: Profile
+  query?: string
   onOpenStudio: () => void
 }) {
   const totalVotes = MODELS.reduce(
@@ -1010,7 +1012,7 @@ export function Data({
             </p>
           </div>
         </div>
-        <BenchmarkCatalog />
+        <BenchmarkCatalog key={query ?? 'catalog'} initialQuery={query ?? ''} />
       </section>
 
       <section className="data-section" aria-labelledby="models-title">

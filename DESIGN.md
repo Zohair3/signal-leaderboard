@@ -178,6 +178,32 @@ console with inverted reading guide · switchable alternate-board panel · Carbo
 inverted founder strip with X link · source cards · evidence strips · method anchor strip · mobile
 drawer.
 
+## Component layer — Astryx / Origin / Aceternity / Magic UI
+
+The product now carries a curated component layer inspired by four systems, rebuilt in Signal's
+own CSS and tokens rather than pasted as incompatible Tailwind blocks:
+
+- **Command palette** (Origin command / Astryx dialog): `Ctrl/Cmd+K`, grouped search across pages,
+  models, benchmarks and actions, roving keyboard selection, focus trap, focus restoration, body lock
+  and `aria-activedescendant`.
+- **Toasts** (Origin/Astryx feedback): inverted-surface notifications for compare actions, theme
+  changes, private-only mode and clipboard actions; `role="status"`, manual dismiss, 4.4s auto-dismiss.
+- **Sortable leaderboard table** (Astryx data table): clickable headers for rank, Signal, human, task
+  time, cost and context; `aria-sort`; actual model rank remains visible when sorting by another column.
+- **Density control** (Astryx toggle-button group): comfortable/compact table rows, persisted locally.
+- **Searchable model combobox** (Origin combobox): replaces the native Compare select; keyboard
+  navigation, listbox semantics, creator glyphs, rank and score in the option rows.
+- **Hero atmosphere** (Aceternity spotlight/beams + Magic grid): pointer-following spotlight, slow
+  diagonal beam and masked grid behind the hero, disabled under reduced motion.
+- **Bento evidence grid** (Aceternity/Magic bento): wide speed card, two medium evidence cards and a
+  wide inverted weights card; pointer spotlight on hover.
+- **Source marquee** (Magic marquee): a pause-on-hover/focus strip of evidence sources under the hero;
+  reduced motion makes it a static scrollable row.
+- **Border beam** (Aceternity moving border / Magic shine): a slow conic-gradient beam around the
+  compact lens instrument, reduced-motion safe.
+- **Pointer spotlight cards** (Magic card): quick cards and bento cards light up under the pointer
+  without moving data.
+
 ## Waivers from anti-slop detectors
 
 - 80px calibration grid at 2.8% royal ink: functional measurement metaphor, not decorative graph paper.
