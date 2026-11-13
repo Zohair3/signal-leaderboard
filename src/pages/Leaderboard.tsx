@@ -28,7 +28,6 @@ import {
 import {
   DIMENSIONS,
   DIMENSION_BY_ID,
-  GROUP_META,
   type DimensionId,
 } from '../lib/benchmarks'
 import {
@@ -43,6 +42,7 @@ import { navigate, usePersistentState } from '../lib/hooks'
 import { trackEvent } from '../lib/analytics'
 import { CountUp } from '../components/motion'
 import { HeroAtmosphere } from '../components/Atmosphere'
+import { LensGroupChips, LensInstrument } from '../components/LensInstrument'
 import { Marquee } from '../components/Marquee'
 import { SNAPSHOT } from '../lib/models'
 import {
@@ -53,12 +53,7 @@ import {
   providerTimeSpread,
   taskCost,
 } from '../lib/operations'
-import {
-  GROUP_DIMENSIONS,
-  GROUP_ORDER,
-  scoringWeights,
-  type Profile,
-} from '../lib/profiles'
+import { scoringWeights, type Profile } from '../lib/profiles'
 import {
   groupContributions,
   type ScoreSet,
@@ -215,7 +210,7 @@ function QuickPicks({
   }
 
   return (
-    <div className="quick-picks" data-reveal>
+    <div className="quick-picks">
       {cards.map((card) => {
         const Icon = card.icon
         if (!card.result) {
@@ -337,6 +332,50 @@ function SourceMarquee() {
   )
 }
 
+function BoardLensReceipt({
+  profile,
+  onChange,
+  onOpen,
+}: {
+  profile: Profile
+  onChange: (profile: Profile) => void
+  onOpen: () => void
+}) {
+  return (
+    <div className="board-lens" data-reveal>
+      <div className="board-lens__identity">
+        <span className="eyebrow">Your lens</span>
+        <b>{profile.name}</b>
+      </div>
+      <LensGroupChips profile={profile} className="board-lens__groups" />
+      <button
+        type="button"
+        className={`board-lens__private${profile.privateOnly ? ' is-on' : ''}`}
+        onClick={() => {
+          const next = !profile.privateOnly
+          onChange({ ...profile, privateOnly: next })
+          trackEvent('filter_private_only', { active: next, surface: 'board_receipt' })
+        }}
+        aria-pressed={profile.privateOnly}
+        title="Score only controlled held-out evaluations, provider telemetry and modeled proxies."
+      >
+        <Lock size={11} />
+        Private only
+      </button>
+      <div className="board-lens__actions">
+        <button type="button" className="text-button" onClick={onOpen}>
+          Change lens
+          <ArrowRight size={11} />
+        </button>
+        <a className="text-link" href="/lens?mode=benchmarks">
+          Benchmark mix
+          <ArrowRight size={11} />
+        </a>
+      </div>
+    </div>
+  )
+}
+
 function SortHeader({
   label,
   sortKey,
@@ -385,87 +424,6 @@ function SortHeader({
         </span>
       </button>
     </th>
-  )
-}
-
-function CompactLensBar({
-  profile,
-  onChange,
-  onOpen,
-}: {
-  profile: Profile
-  onChange: (profile: Profile) => void
-  onOpen: () => void
-}) {
-  const weights = scoringWeights(profile)
-  const groups = GROUP_ORDER.map((groupId) => ({
-    id: groupId,
-    label: GROUP_META[groupId].short,
-    value: GROUP_DIMENSIONS[groupId].reduce(
-      (sum, dimensionId) => sum + weights[dimensionId],
-      0,
-    ),
-    color: GROUP_META[groupId].color,
-  }))
-
-  return (
-    <aside className="compact-lens hero-enter-card">
-      <span className="compact-lens__beam" aria-hidden="true" />
-      <div className="compact-lens__head">
-        <span className="eyebrow">Your lens</span>
-        <span className="compact-lens__status">
-          <span className="live-dot" />
-          Live
-        </span>
-      </div>
-      <div className="compact-lens__title">
-        <h2>{profile.name}</h2>
-        <button type="button" className="text-button" onClick={onOpen}>
-          Tune
-          <ArrowRight size={11} />
-        </button>
-      </div>
-      <div className="compact-lens__groups">
-        {groups.map((group) => (
-          <span className="compact-lens__group" key={group.id}>
-            <i style={{ background: group.color }} />
-            {group.label}
-            <b>{formatPct(group.value, 0)}</b>
-          </span>
-        ))}
-      </div>
-      <button
-        type="button"
-        className={`compact-lens__private${profile.privateOnly ? ' is-on' : ''}`}
-        onClick={() => {
-          const next = !profile.privateOnly
-          onChange({ ...profile, privateOnly: next })
-          trackEvent('filter_private_only', { active: next, surface: 'compact_lens' })
-        }}
-        aria-pressed={profile.privateOnly}
-      >
-        <Lock size={12} />
-        <span className="compact-lens__private-copy">
-          <b>Private benchmarks only</b>
-          <small>
-            {profile.privateOnly ? 'On · public evidence ignored' : 'Off · all evidence included'}
-          </small>
-        </span>
-        <span className="compact-lens__switch" aria-hidden="true">
-          <span />
-        </span>
-      </button>
-      <div className="compact-lens__links">
-        <a href="/lens" className="text-link">
-          Full lens
-          <ArrowRight size={11} />
-        </a>
-        <a href="/lens?mode=benchmarks" className="text-link">
-          Benchmark mix
-          <ArrowRight size={11} />
-        </a>
-      </div>
-    </aside>
   )
 }
 
@@ -906,68 +864,58 @@ export function Leaderboard({
       <section className="leaderboard-hero page-shell" ref={heroRef}>
         <HeroAtmosphere targetRef={heroRef} />
         <div className="hero-copy hero-enter">
-          <SectionLabel index="01">Independent model index · Nov 2026</SectionLabel>
+          <SectionLabel index="01">
+            Your lens · {profile.name} · Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}
+          </SectionLabel>
           <h1>
-            Every model.
+            A leaderboard
             <br />
-            <em>Your</em> priorities.
+            <em>you aim.</em>
           </h1>
           <p className="hero-deck">
-            Benchmark capability and human preference, fused into one transparent score. Tune
-            what matters, see what changes, and open every claim to its source.
+            {scoreSet.cohortSize} frontier models, scored against the work you actually do. Your
+            lens sets what counts; the board below re-ranks around it.
           </p>
-          <div className="hero-meta">
-            <span>
-              <b>
-                <CountUp value={scoreSet.cohortSize} format={(value) => String(Math.round(value))} />
-              </b>{' '}
-              frontier models
-            </span>
-            <span>
-              <b>
-                <CountUp value={DIMENSIONS.length} format={(value) => String(Math.round(value))} />
-              </b>{' '}
-              scoring dimensions
-            </span>
-            <span>
-              <b>
-                <CountUp value={58} format={(value) => String(Math.round(value))} />
-              </b>{' '}
-              provider endpoints
-            </span>
-            <span className="hero-meta__source">Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}</span>
-          </div>
           <div className="hero-actions">
-            <a href="/method" className="button button--dark">
-              How the score works
+            <button
+              type="button"
+              className="button button--dark"
+              onClick={() => onOpenStudio()}
+            >
+              Change lens
               <ArrowRight size={15} />
-            </a>
-            <button type="button" className="button button--ghost" onClick={onOpenAssistant}>
-              <Sparkles size={14} />
-              Build my lens
             </button>
+            <a href="/method" className="button button--ghost">
+              How the score works
+            </a>
           </div>
+          <p className="hero-note">
+            <span className="live-dot" />
+            Current lens: <b>{profile.name}</b>. Change it and the board re-ranks.
+          </p>
         </div>
-        <CompactLensBar
-          profile={profile}
-          onChange={onProfileChange}
-          onOpen={() => onOpenStudio()}
-        />
+        <div className="hero-instrument hero-enter-card">
+          <LensInstrument
+            profile={profile}
+            results={scoreSet.results}
+            label="Your lens"
+            note="The top three under this lens. Not a universal ranking."
+            facts={`${scoreSet.cohortSize} models · ${DIMENSIONS.length} dimensions · 58 endpoints`}
+            size="md"
+          />
+        </div>
       </section>
-
-      <SourceMarquee />
 
       <section className="board-section page-shell" aria-labelledby="board-title">
         <div className="board-heading" data-reveal>
           <div>
             <SectionLabel index="02">The board</SectionLabel>
-            <h2 id="board-title">
-              Ranked for <span>{profile.name.toLowerCase()}</span>.
+            <h2 id="board-title" tabIndex={-1}>
+              This is one lens. <span>Not the ranking.</span>
             </h2>
             <p>
-              Percentiles are fixed across all {scoreSet.cohortSize} models. Ranks respond to your
-              filters and weights. This is the all-round board under your lens — cost, speed, value
-              and human preference are ranked separately below.
+              Ranks respond to your lens and filters. Percentiles are fixed across all{' '}
+              {scoreSet.cohortSize} models; change the lens and the order changes.
             </p>
           </div>
           <div className="board-heading__actions">
@@ -998,10 +946,14 @@ export function Leaderboard({
           </div>
         </div>
 
+        <BoardLensReceipt
+          profile={profile}
+          onChange={onProfileChange}
+          onOpen={() => onOpenStudio()}
+        />
+
         <div className="board-layout board-layout--simple">
           <div className="board-main">
-            <QuickPicks results={visible} onCompare={onToggleCompare} compare={compare} />
-
             <div className="board-filters">
               <div className="filter-search">
                 <Search size={15} strokeWidth={1.8} />
@@ -1051,20 +1003,6 @@ export function Leaderboard({
                   aria-pressed={profile.openOnly}
                 >
                   Open weights
-                </button>
-                <button
-                  type="button"
-                  className={`filter-chip${profile.privateOnly ? ' is-active' : ''}`}
-                  onClick={() => {
-                    const next = !profile.privateOnly
-                    onProfileChange({ ...profile, privateOnly: next })
-                    trackEvent('filter_private_only', { active: next, surface: 'board_filter' })
-                  }}
-                  aria-pressed={profile.privateOnly}
-                  title="Score only controlled held-out evaluations, provider telemetry and modeled proxies."
-                >
-                  <Lock size={12} />
-                  Private only
                 </button>
                 <button
                   type="button"
@@ -1371,6 +1309,21 @@ export function Leaderboard({
         </div>
       </section>
 
+      <section
+        className="board-readout page-shell"
+        aria-labelledby="board-readout-title"
+        data-reveal
+      >
+        <div className="board-readout__head">
+          <div>
+            <span className="eyebrow">From the board above</span>
+            <h3 id="board-readout-title">Four readings from this lens.</h3>
+          </div>
+          <p>Not a second ranking — the same evidence read four ways.</p>
+        </div>
+        <QuickPicks results={visible} onCompare={onToggleCompare} compare={compare} />
+      </section>
+
       <AlternateBoards scoreSet={scoreSet} />
 
       <section
@@ -1568,6 +1521,7 @@ export function Leaderboard({
       </section>
 
       <FoundersSection />
+      <SourceMarquee />
     </>
   )
 }

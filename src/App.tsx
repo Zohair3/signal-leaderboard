@@ -4,6 +4,7 @@ import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { ProfileStudio } from './components/ProfileStudio'
 import { CommandPalette } from './components/CommandPalette'
+import { LensGate } from './components/LensGate'
 import { ScrollProgress } from './components/motion'
 import { useToast } from './lib/toast'
 import { CreatorGlyph } from './components/ui'
@@ -11,9 +12,11 @@ import {
   DEFAULT_PROFILE,
   GROUP_ORDER,
   VOICE_OPTIONS,
+  applyPreset,
   lensIsValid,
   normalizeLensShares,
   sharesToWeights,
+  type PresetId,
   type Profile,
 } from './lib/profiles'
 import {
@@ -155,6 +158,11 @@ function App() {
     DEFAULT_PROFILE,
     isProfile,
   )
+  const [lensChosen, setLensChosen] = usePersistentState<boolean>(
+    'signal:lens-chosen:v1',
+    false,
+    (value): value is boolean => typeof value === 'boolean',
+  )
   const [theme, setTheme] = usePersistentState<Theme>(
     'signal:theme:v1',
     'dark',
@@ -242,6 +250,56 @@ function App() {
     setStudioOpen(true)
   }
 
+  const gateOpen = route.name === 'leaderboard' && !lensChosen
+
+  const chooseProfile = (next: Profile) => {
+    setStoredProfile(next)
+    if (!lensChosen) setLensChosen(true)
+  }
+
+  const scrollToBoard = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.setTimeout(() => {
+      const target = document.getElementById('board-title')
+      if (!target) return
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+      window.setTimeout(
+        () => target.focus({ preventScroll: true }),
+        reduce ? 0 : 700,
+      )
+    }, 80)
+  }
+
+  const chooseLens = (preset: PresetId) => {
+    const next = applyPreset(preset)
+    chooseProfile(next)
+    setLensChosen(true)
+    trackEvent('lens_gate_choice', { preset })
+    toast({
+      title: `${next.name} lens set`,
+      description: 'The board is now ranked around your priorities.',
+      tone: 'success',
+    })
+    scrollToBoard()
+  }
+
+  const skipLensGate = () => {
+    setLensChosen(true)
+    trackEvent('lens_gate_skip', { lens: profile.name })
+    toast({
+      title: `${profile.name} lens kept`,
+      description: 'The board is ready. Change the lens any time.',
+      tone: 'success',
+    })
+    scrollToBoard()
+  }
+
+  const customLens = () => {
+    setLensChosen(true)
+    trackEvent('lens_gate_custom', {})
+    openStudio('guided')
+  }
+
   const updateCompare = (slugs: string[]) => {
     const clean = Array.from(new Set(slugs))
       .filter((slug) => MODEL_BY_SLUG[slug] != null)
@@ -280,6 +338,7 @@ function App() {
   }
 
   useEffect(() => {
+    if (gateOpen) return
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
@@ -288,7 +347,7 @@ function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [gateOpen])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -378,7 +437,7 @@ function App() {
       <Lens
         key={route.mode ?? 'lens'}
         profile={profile}
-        onChange={setStoredProfile}
+        onChange={chooseProfile}
         onOpenStudio={openStudio}
         initialMode={route.mode}
       />
@@ -410,7 +469,7 @@ function App() {
       <Leaderboard
         scoreSet={scoreSet}
         profile={profile}
-        onProfileChange={setStoredProfile}
+        onProfileChange={chooseProfile}
         compare={compare}
         onToggleCompare={toggleCompare}
         onOpenStudio={openStudio}
@@ -419,7 +478,12 @@ function App() {
     )
 
   return (
-    <div className={`app app--${route.name}`}>
+    <>
+      <div
+        className={`app app--${route.name}`}
+        aria-hidden={gateOpen || undefined}
+        inert={gateOpen}
+      >
       <ScrollProgress />
       <a className="skip-link" href="#main">
         Skip to content
@@ -456,7 +520,7 @@ function App() {
         open={studioOpen}
         startIn={studioStartIn}
         profile={profile}
-        onChange={setStoredProfile}
+        onChange={chooseProfile}
         onClose={() => setStudioOpen(false)}
       />
       {commandOpen && (
@@ -464,7 +528,7 @@ function App() {
           open={commandOpen}
           onClose={() => setCommandOpen(false)}
           profile={profile}
-          onProfileChange={setStoredProfile}
+          onProfileChange={chooseProfile}
           theme={theme}
           onToggleTheme={() => {
             const next = theme === 'light' ? 'dark' : 'light'
@@ -486,7 +550,16 @@ function App() {
       <span className="sr-only" aria-live="polite">
         {compare.length ? `${compare.length} models selected for comparison` : ''}
       </span>
-    </div>
+      </div>
+      {gateOpen && (
+        <LensGate
+          currentLens={profile.name}
+          onChoose={chooseLens}
+          onSkip={skipLensGate}
+          onCustom={customLens}
+        />
+      )}
+    </>
   )
 }
 

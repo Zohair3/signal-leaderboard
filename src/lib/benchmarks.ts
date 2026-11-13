@@ -680,6 +680,28 @@ export const METRICS: Record<string, MetricDef> = {
     caveat:
       'Only 8/32 models report it. Treat it as a domain probe; do not let it dominate a general agentic lens.',
   },
+  crosssearch: {
+    id: 'crosssearch',
+    dimension: 'agentic',
+    label: 'CrossSearch pass^3',
+    shortLabel: 'CrossSearch',
+    benchmark: 'AfterQuery CrossSearch',
+    description:
+      'Agentic tasks that require cross-referencing local files with live web evidence. Scored as pass^3, the share of tasks where all three attempts receive full credit.',
+    path: 'scores.crossSearch',
+    kind: 'controlled',
+    source: 'AfterQuery CrossSearch',
+    sourceUrl: 'https://www.afterquery.com/blog/crosssearch',
+    unit: 'percent',
+    better: 'higher',
+    sample: '100 tasks · pass^3',
+    weight: 0.08,
+    tier: 'specialist',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      '8/33 coverage in this snapshot. Only exact published model names are mapped; Gemini 4 Argon, GPT-5.6 Sol, Grok 4.6, Opus 5, Kimi K3 and Sonnet 5 are not in this cohort. A measured 0% is retained; missing models stay unrated. Do not over-weight this thin specialist signal.',
+  },
   hle: {
     id: 'hle',
     dimension: 'knowledge',
@@ -1619,6 +1641,7 @@ export const DIMENSIONS: DimensionDef[] = [
       'analyst-agent',
       'harvey-lab',
       'tau3-banking',
+      'crosssearch',
     ],
   },
   {

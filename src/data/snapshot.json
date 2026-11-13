@@ -1,20 +1,26 @@
 {
-  "builtAt": "2026-11-10T12:00:00.000Z",
-  "modelCount": 32,
+  "builtAt": "2026-11-13T12:00:00.000Z",
+  "modelCount": 33,
   "withArena": 22,
   "withProviders": 4,
   "openWeights": 14,
   "sources": [
     {
-      "name": "Artificial Analysis Intelligence Index v5.0",
+      "name": "Artificial Analysis Intelligence Index v5.0.1",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-11-03",
+      "snapshot": "2026-11-13",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "Artificial Analysis expanded benchmark suite",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-11-03",
+      "snapshot": "2026-11-13",
+      "license": "Artificial Analysis data terms"
+    },
+    {
+      "name": "Artificial Analysis model pages (gap fill)",
+      "url": "https://artificialanalysis.ai/models",
+      "snapshot": "2026-11-13",
       "license": "Artificial Analysis data terms"
     },
     {
@@ -82,6 +88,12 @@
       "url": "https://www.designarena.ai/leaderboard",
       "snapshot": "2026-11-10",
       "license": "DesignArena terms"
+    },
+    {
+      "name": "AfterQuery CrossSearch",
+      "url": "https://www.afterquery.com/blog/crosssearch",
+      "snapshot": "2026-11-12",
+      "license": "AfterQuery terms"
     }
   ],
   "coverage": {
@@ -90,7 +102,7 @@
     "cyber": 14,
     "spatial": 25,
     "providers": 4,
-    "cost": 30,
-    "context": 32
+    "cost": 31,
+    "context": 33
   }
 }

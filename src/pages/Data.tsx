@@ -86,7 +86,7 @@ function downloadCsv(filename: string, rows: Array<Array<unknown>>) {
 }
 
 const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string }> = {
-  'Artificial Analysis Intelligence Index v5.0': {
+  'Artificial Analysis Intelligence Index v5.0.1': {
     role: 'Capability, agentic, science and professional-domain results',
     covers: `${MODELS.length} models · 40+ benchmark signals`,
     note: 'A third-party composite and evaluation suite. Normalised here; never re-labelled as our own test.',
@@ -100,6 +100,11 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
     role: 'Throughput, TTFT, prices and provider endpoints',
     covers: `${SNAPSHOT.coverage.providers} models · 58 endpoints`,
     note: 'Endpoint-level telemetry, not a service-level guarantee. Duplicate providers can be different variants.',
+  },
+  'AfterQuery CrossSearch': {
+    role: 'Agentic cross-referencing of local files against live web evidence',
+    covers: `${MODELS.filter((model) => model.scores.crossSearch != null).length} models · 100 tasks · pass^3`,
+    note: 'Independent AfterQuery evaluation. Only exact published model names are mapped; unmatched models stay unrated, and a measured 0% is retained.',
   },
   'Arena text leaderboard (style-controlled)': {
     role: 'Human preference ratings and category Elo',
@@ -1299,7 +1304,7 @@ export function Data({
           Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} models ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
           matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
-          licensing and reuse terms. Last full source snapshot: 10 November 2026.
+          licensing and reuse terms. Last full source snapshot: 13 November 2026.
         </span>
       </div>
     </div>

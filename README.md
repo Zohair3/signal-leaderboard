@@ -20,9 +20,11 @@ Signal is an independent, single-page React prototype that fuses Artificial Anal
 
 ## What is in the prototype
 
-- **32 frontier models** from the 10 November 2026 snapshot, with 15 scoring dimensions, 67 catalogued signals (62 scored + 5 display-only) and nine clearly labelled modeled proxies.
-- **Latest additions:** Claude Fable 5.2, Claude Mythos 5.2, Muse Ember and Inkling 2 Small. Kimi K3.1 Pro is now marked open-weight after its 5 November weights release.
-- **DesignArena, first-class.** A new Design dimension carries six human-preference boards — Overall, Website, Web Apps, Full-Stack, Game Dev and 3D Design — with scores for 27 models and an explicit preference-not-correctness caveat.
+- **33 frontier models** from the 13 November 2026 snapshot, with 15 scoring dimensions, 68 catalogued signals (63 scored + 5 display-only) and nine clearly labelled modeled proxies.
+- **Latest additions:** Gemini 4 Hydrogen, CrossSearch, Claude Fable 5.2, Claude Mythos 5.2, Muse Ember and Inkling 2 Small. Gemini 4 Hydrogen is the 12 November release; CrossSearch is AfterQuery's 12 November agentic file-plus-web benchmark; Claude Fable 5.2, Muse Ember and Inkling 2 Small received sourced gap-fills. Kimi K3.1 Pro is now marked open-weight after its 5 November weights release.
+- **Lens-first entry.** A first visit opens a focused lens gate: one statement, six starting lenses and a live top-three preview. The board is not presented as the ranking until you choose a lens; the chosen lens stays visible in a board receipt with its group weights, private-only toggle and Change lens action.
+- **DesignArena, first-class.** A new Design dimension carries six human-preference boards - Overall, Website, Web Apps, Full-Stack, Game Dev and 3D Design - with scores for 27 models and an explicit preference-not-correctness caveat.
+- **CrossSearch, specialist.** AfterQuery's 12 November agentic benchmark is included as a pass^3 signal for eight exact model matches, with a visible 8/33 coverage caveat. It is a thin specialist signal, not a universal ranking.
 - **Three-level custom lens plus a direct benchmark mix.** Set category, parameter and benchmark shares, or give any number of scored benchmarks a global share of the total. Every level must total 100%; unresolved totals pause scoring instead of being silently redistributed. A persisted **Private benchmarks only** mode scores just controlled held-out suites, provider telemetry and modeled proxies, drops dimensions without private evidence and renormalises the rest.
 - **Cohort-percentile scoring.** Raw metrics are oriented, converted to percentiles within the visible cohort, renormalised over reported evidence, then combined with your category, parameter and benchmark weights.
 - **Eight presets plus a guided setup.** Start with a short mode choice, a guided workflow, a preset, or the full fine-tune editor. Every choice is persisted locally.

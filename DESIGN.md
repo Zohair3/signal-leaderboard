@@ -101,7 +101,7 @@ paper. No decorative glows, glass, texture overlays or gradient spectacle.
   fine-tune controls live on `/lens` and in the studio. The score-anatomy column is merged into the
   Signal cell as a small contribution bar.
 - **Alternate leaderboards:** one switchable panel after the main table with six views — All-round,
-  Best value, Fastest, Cheapest, Human-rated, Open weights. Same 32-model cohort, same evidence,
+  Best value, Fastest, Cheapest, Human-rated, Open weights. Same 33-model cohort, same evidence,
   different question. The panel shows one top-five board at a time, not six stacked cards.
 - Lens: hero + two mode cards (active = pale lavender with royal inset); editor sheet; paper summary
   rail; one primary action. The editor and the board rail expose a persisted **Private benchmarks only**
@@ -201,12 +201,38 @@ own CSS and tokens rather than pasted as incompatible Tailwind blocks:
   diagonal beam and masked grid behind the hero, disabled under reduced motion.
 - **Bento evidence grid** (Aceternity/Magic bento): wide speed card, two medium evidence cards and a
   wide inverted weights card; pointer spotlight on hover.
-- **Source marquee** (Magic marquee): a pause-on-hover/focus strip of evidence sources under the hero;
-  reduced motion makes it a static scrollable row.
-- **Border beam** (Aceternity moving border / Magic shine): a slow conic-gradient beam around the
-  compact lens instrument, reduced-motion safe.
+- **Source marquee** (Magic marquee): a pause-on-hover/focus strip of evidence sources above the
+  footer; reduced motion makes it a static scrollable row.
 - **Pointer spotlight cards** (Magic card): quick cards and bento cards light up under the pointer
   without moving data.
+
+## Lens-first entry (13 November 2026)
+
+The home route no longer presents a default leaderboard as if it were the ranking. A first visit
+opens a focused lens gate:
+
+- **One statement.** “Every ranking is an answer. What was the question?” sets the product idea
+  before any table appears.
+- **One explicit choice.** Six curated starting lenses (Build software, Research & analyse, Defend
+  systems, Make visual things, Write & think, See the whole field). The gate cannot be skipped
+  silently; the top bar offers an explicit “Skip with [current lens]”, and the board is not shown
+  as authoritative until a lens is chosen.
+- **A live preview, not a decoration.** Hovering or focusing a lens recomputes its top three and
+  rotates the lens instrument's weight ring. The ring is a conic gradient of capability / human /
+  practice weights; the tick ring rotates slowly and stops under reduced motion.
+- **A persistent receipt.** After choosing, the board carries a lens receipt with the lens name,
+  the three group weights, the private-only scoring toggle, Change lens and Benchmark mix. The board
+  heading states “This is one lens. Not the ranking.”
+- **Calmer hierarchy.** The home hero is now copy plus the current lens instrument. Quick picks move
+  below the table as a board readout; the source marquee moves above the footer. The first screen is
+  statement, current lens and one action, not a table, four cards and a filter deck.
+- **Keyboard and screen-reader safe.** The gate is a modal dialog with a focus trap, panel focus,
+  Escape-to-skip, body lock, `inert`/`aria-hidden` background and a distinct focus style. The board
+  heading receives focus after selection without a visible box.
+
+The 13 November data refresh adds Gemini 4 Hydrogen (12 November, Xhigh), fills sourced nulls for
+Claude Fable 5.2, Muse Ember, Inkling 2 Small and other models, and adds AfterQuery CrossSearch as a
+specialist agentic pass^3 signal with 8/33 coverage. Missing values stay missing.
 
 ## Waivers from anti-slop detectors
 

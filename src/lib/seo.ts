@@ -17,7 +17,7 @@ const STATIC_SEO: Record<Exclude<Route['name'], 'model'>, SeoEntry> = {
   leaderboard: {
     title: 'Signal — a leaderboard that shows its work',
     description:
-      'Rank 32 AI models with a tunable lens that blends capability, human preference, speed and cost. Every Signal score shows its formula, sources and gaps.',
+      'Rank 33 AI models with a tunable lens that blends capability, human preference, speed and cost. Every Signal score shows its formula, sources and gaps.',
     path: '/',
   },
   lens: {

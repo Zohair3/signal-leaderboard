@@ -1,6 +1,6 @@
 # Signal — Full Project Context & Handoff
 
-**Last updated:** 10 November 2026  
+**Last updated:** 13 November 2026  
 **Product:** Signal — “A leaderboard that shows its work.”  
 **Status:** Working React prototype, production build passing, browser-QAed at desktop and mobile widths.  
 **Design status:** The live app uses **The Mineral Instrument** (11 November 2026): deep ink-green
@@ -34,6 +34,13 @@ may replace the look, but it must preserve the functionality and meaning describ
 > toasts, sortable leaderboard columns with `aria-sort`, persisted comfortable/compact density,
 > searchable Compare model combobox, hero spotlight/beam/grid atmosphere, spotlight bento evidence
 > grid, evidence-source marquee and a reduced-motion-safe border beam on the lens instrument.
+>
+> **Lens-first entry and 13 November data refresh:** first visits now open a lens gate with six
+> explicit starting lenses and a live top-three preview; the board is not presented as the ranking
+> until a lens is chosen. The board carries a persistent lens receipt. Gemini 4 Hydrogen (12 November,
+> Xhigh) is added from Artificial Analysis model-page data. Sourced nulls are filled for Claude Fable
+> 5.2, Muse Ember, Inkling 2 Small and other models. AfterQuery CrossSearch is a specialist agentic
+> pass^3 signal with 8/33 coverage; missing values stay missing and measured zeroes are retained.
 
 ---
 
@@ -161,9 +168,9 @@ Page titles:
 
 **Snapshot date:** 10 November 2026  
 **Built at:** `2026-11-10T12:00:00.000Z`  
-**Cohort:** 32 models  
-**Signals:** 67 benchmark/price/spec signals (62 scored metrics + 5 display-only metrics); 4 operating methods are documented separately. Nine of the scored metrics are transparent modeled proxies for this frozen future snapshot.
-**Sources:** 13  
+**Cohort:** 33 models  
+**Signals:** 68 benchmark/price/spec signals (63 scored metrics + 5 display-only metrics); 4 operating methods are documented separately. Nine of the scored metrics are transparent modeled proxies for this frozen future snapshot.
+**Sources:** 15  
 **Arena matches:** 22 models, 422,843 human votes  
 **DesignArena matches:** 27 models across 6 human-vote boards  
 **Provider endpoints:** 58 across 4 models  
@@ -254,8 +261,8 @@ DesignArena publishes one Muse Wonder (max) row; both Muse Wonder rows in this c
 - **Monthly cost coverage:** 30/32.
 - **Task-clock coverage:** 28/32.
 - **Cyber:** 14/32.
-- **Spatial:** 25/32 models have at least one spatial metric; AA 3D Arena alone is 15/32.
-- **DesignArena:** 27/32 models have at least one board; Overall 26/32, Website 27/32, Web Apps 13/32, Full-Stack 7/32, Game Dev 26/32, 3D Design 26/32.
+- **Spatial:** 25/33 models have at least one spatial metric; AA 3D Arena alone is 17/33.
+- **DesignArena:** 27/33 models have at least one board; Overall 26/33, Website 27/33, Web Apps 13/33, Full-Stack 7/33, Game Dev 26/33, 3D Design 26/33.
 - **Modeled benchmarks:** 32/32 for ARC-AGI-2, SWE-bench Verified, LiveCodeBench, OSWorld, BFCL v3, SimpleQA, AIME 2026 and FACTS Grounding; 23/32 for IFEval.
 
 Important: zero prices and missing values are not rendered as `$0` or zero performance. K2 Horizon’s zero prices are treated as unknown; Muse Wonder Full has no speed/cost/published clock.
@@ -273,7 +280,7 @@ Each metric declares `better: 'higher' | 'lower'`. Lower-is-better metrics are i
 
 ### 5.2 Cohort percentile
 
-Each reported metric value becomes a 0-100 midrank percentile within the 32-model cohort:
+Each reported metric value becomes a 0-100 midrank percentile within the 33-model cohort:
 
 ```text
 p = 100 × (strictly below + 0.5 × ties) / (n − 1)
@@ -602,7 +609,7 @@ The manual studio has:
   - **Recommended** reset for that parameter only.
   - Benchmark total and gap action.
 - **Benchmark mix** editor (benchmark mode):
-  - 62 scored benchmarks grouped by category and dimension.
+  - 63 scored benchmarks grouped by category and dimension.
   - Any number can be active; zero-weight rows are allowed.
   - Global percentage input, slider, per-row gap action and benchmark brief.
   - Recommended global share per row (`Rec. <1%` when a tiny default rounds below 1%).
@@ -808,7 +815,7 @@ Default weights are within-dimension relative weights. Coverage is out of 32.
 
 These nine are **modeled proxies**, not independently run evaluations. The catalogue, benchmark briefs and Method page all say so; the derivation formulas live in `src/lib/benchmarks.ts`.
 
-DesignArena is a separate human-preference source, not a modeled proxy. Its six boards — Overall, Website, Web Apps, Full-Stack, Game Dev and 3D Design — use Bradley–Terry Elo and cover 26/27/13/7/26/26 of 32 models. The Design dimension weights them 28/22/18/16/8/8. Preference is not correctness, and family-level values can differ by effort setting.
+DesignArena is a separate human-preference source, not a modeled proxy. Its six boards - Overall, Website, Web Apps, Full-Stack, Game Dev and 3D Design - use Bradley-Terry Elo and cover 26/27/13/7/26/26 of 33 models. The Design dimension weights them 28/22/18/16/8/8. Preference is not correctness, and family-level values can differ by effort setting.
 
 ### 7.4 Display-only metrics
 
@@ -1173,7 +1180,7 @@ On model pages:
 
 Sections:
 1. Hero: “Every model. Your priorities.”
-   - 32 models / 15 dimensions / 58 provider endpoints / snapshot date.
+   - 33 models / 15 dimensions / 58 provider endpoints / snapshot date.
    - “How the score works” and “Build my lens”.
    - Lens cover card: profile name, category bars, top four weights, "Tune this lens" and "Weight benchmarks directly" link to `/lens`.
 2. The board:
@@ -1273,7 +1280,7 @@ Current visuals:
 
 Sections:
 1. Sources / snapshot.
-2. Benchmark catalogue (67 signals): search, dimension filter, provenance filter, tier/new/display tags, coverage, default weight, sample, source. Nine scored benchmarks carry the **Modeled** provenance badge.
+2. Benchmark catalogue (68 signals): search, dimension filter, provenance filter, tier/new/display tags, coverage, default weight, sample, source. Nine scored benchmarks carry the **Modeled** provenance badge.
 3. Model coverage: Arena, task time, cost/task, monthly, context, availability, inputs.
 4. Benchmark agreement matrix: 15×15 Pearson correlations, redundant and complementary pairs.
 5. Operating methods: task clock, monthly bill, availability, task-clock range.
@@ -1525,7 +1532,7 @@ src/
     hooks.ts               hash routing, persistence, escape, body lock, copy
     types.ts               Model, scores, providers, snapshot types
   data/
-    models.json            32-model snapshot
+    models.json            33-model snapshot
     snapshot.json          source list, date, coverage counts
 scripts/
   build-data.cjs           merge raw AA/Arena captures into models.json/snapshot.json
@@ -1625,7 +1632,7 @@ If rerunning the pipeline, ensure the temp raw captures still exist. GDPx scores
   - Volume chart axes exactly Capability/Cost/Time.
   - Ternary chart renders 25 points, labels, creator lines, hollow open-weight rings.
   - Harnesses page 19 plans, 13 coding-agent stacks, fit notes.
-  - Data catalogue 67 signals, 13 sources; 62 scored metrics and 5 display-only.
+  - Data catalogue 68 signals, 15 sources; 63 scored metrics and 5 display-only.
   - Mobile guided steps 2×2; mobile harness page fits.
   - Direct benchmark mix 30/30/20/20 (FrontierCode/GDPx/AA 3D/Analyst) produces dimension weights Code 30, Agents 50, Spatial 20, all others 0.
   - The resulting model receipt shows Agents 50%, Code 30%, Spatial 20% and the matching contributions.
@@ -1639,14 +1646,14 @@ If rerunning the pipeline, ensure the temp raw captures still exist. GDPx scores
   - Benchmark mix mobile layout fits at 390px with no horizontal overflow.
   - The blocking guard is portaled above the modal, stays centered when the long mix editor is scrolled, and focuses “Fix totals now”.
   - Disabled primary buttons are visibly faded; the invalid “Use this lens” state is clear.
-  - Data catalogue reports 67 signals: 62 scored + 5 display-only.
-  - Cohort is 32 models and 13 sources; Claude Fable 5.2, Claude Mythos 5.2, Muse Ember and Inkling 2 Small are added, Kimi K3.1 Pro is updated to open weights, and DesignArena is added as a human-preference source.
-  - Coverage: 22 Arena, 27 DesignArena, 14 cyber, 25 spatial (any metric), 4 provider tables, 30 cost, 32 context.
+  - Data catalogue reports 68 signals: 63 scored + 5 display-only.
+  - Cohort is 33 models and 15 sources; Gemini 4 Hydrogen, CrossSearch, Claude Fable 5.2, Claude Mythos 5.2, Muse Ember and Inkling 2 Small are added, Kimi K3.1 Pro is updated to open weights, and DesignArena is added as a human-preference source.
+  - Coverage: 22 Arena, 27 DesignArena, 14 cyber, 25 spatial (any metric), 4 provider tables, 31 cost, 33 context.
   - Nine modeled benchmarks (ARC-AGI-2, SWE-bench Verified, LiveCodeBench, OSWorld, BFCL v3, SimpleQA, AIME 2026, FACTS Grounding, IFEval) render with Modeled provenance, stated formulas and 32/32 or 23/32 coverage.
   - Benchmark agreement matrix renders 15×15 Pearson correlations, top redundant pairs and top complementary pairs without overflow.
   - Compare head-to-head renders dimension wins, benchmark wins, cost/time/context/evidence edges and a lens-specific verdict.
   - Existing hierarchy profiles migrate safely: newly added benchmarks start at 0, so old benchmark totals stay at 100; hierarchy profiles saved before Design existed get a Design share carved proportionally from the human group, while benchmark-mode profiles keep Design at 0 so the saved mix stays at 100.
-  - Method page reports 62 scored metrics from 67 catalogued signals and renders eight provenance cards including Modeled.
+  - Method page reports 63 scored metrics from 68 catalogued signals and renders eight provenance cards including Modeled.
   - The default lens still totals 56/25/19; Design sits inside the human group at 16% of it (4% of the total score).
   - Header nav includes Lens; `/lens` renders two mode cards, the inline dense editor and the 62-row benchmark mix; no overflow at 1440px or 390px.
   - Leaderboard rail stays sticky at scrollY 1112: sticky panel top 86px, rail height 1865px; light and dark themes both show the Benchmark lens CTA and no blank column.

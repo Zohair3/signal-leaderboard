@@ -47,7 +47,7 @@
       "omniscienceHallucination": 0.11421725239616613,
       "gdpPdfAllPass": 0.284,
       "mmluPro": null,
-      "mlcrOverall": null,
+      "mlcrOverall": 0.194444444444444,
       "lcr": 0.793333333333333,
       "healthbench": null,
       "healthbenchProfessional": null,
@@ -61,6 +61,7 @@
       "personality": null,
       "opennessIndex": null,
       "gdpX": 10.9,
+      "crossSearch": null,
       "designArena": {
         "overall": null,
         "website": null,
@@ -220,7 +221,7 @@
       "economics": 60.9652
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": null
     }
@@ -295,6 +296,7 @@
       },
       "opennessIndex": null,
       "gdpX": 12,
+      "crossSearch": 0.57,
       "designArena": {
         "overall": 1382,
         "website": 1324,
@@ -462,10 +464,11 @@
       "economics": 62.327375
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
@@ -537,6 +540,7 @@
       },
       "opennessIndex": null,
       "gdpX": 9.6,
+      "crossSearch": 0.6,
       "designArena": {
         "overall": 1387,
         "website": 1332,
@@ -704,10 +708,11 @@
       "economics": 58.3217166666667
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "b25ac058-1e33-4c31-bbc9-a20c3ad0717a",
@@ -779,6 +784,7 @@
       },
       "opennessIndex": null,
       "gdpX": 8.4,
+      "crossSearch": 0.59,
       "designArena": {
         "overall": 1355,
         "website": 1309,
@@ -939,10 +945,11 @@
       "economics": 57.423675
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
@@ -1014,6 +1021,7 @@
       },
       "opennessIndex": null,
       "gdpX": 8.2,
+      "crossSearch": null,
       "designArena": {
         "overall": 1347,
         "website": 1315,
@@ -1174,10 +1182,11 @@
       "economics": 56.04435
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
@@ -1240,6 +1249,7 @@
       "personality": null,
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1300,
         "website": 1287,
@@ -1305,10 +1315,11 @@
       "economics": 49.3229333333333
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": null,
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2",
@@ -1372,6 +1383,7 @@
       "personality": null,
       "opennessIndex": null,
       "gdpX": 9,
+      "crossSearch": null,
       "designArena": {
         "overall": 1383,
         "website": 1367,
@@ -1607,6 +1619,7 @@
       },
       "opennessIndex": null,
       "gdpX": 8.5,
+      "crossSearch": null,
       "designArena": {
         "overall": 1329,
         "website": 1305,
@@ -1774,10 +1787,11 @@
       "economics": 58.9331416666667
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
@@ -1849,6 +1863,7 @@
       },
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1349,
         "website": 1320,
@@ -1921,10 +1936,11 @@
       "economics": 51.3096583333333
     },
     "source": {
-      "aaSnapshot": "2026-11-10",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": null,
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
@@ -1996,6 +2012,7 @@
       },
       "opennessIndex": null,
       "gdpX": 6.8,
+      "crossSearch": 0.42,
       "designArena": {
         "overall": 1383,
         "website": 1367,
@@ -2156,10 +2173,11 @@
       "economics": 50.886375
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "7d064a11-6e78-4030-b535-cdf940615041",
@@ -2231,6 +2249,7 @@
       },
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1277,
         "website": 1257,
@@ -2391,10 +2410,11 @@
       "economics": 44.34815
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "59627802-1546-422c-9a65-65b61c022d36",
@@ -2466,6 +2486,7 @@
       },
       "opennessIndex": null,
       "gdpX": 3.9,
+      "crossSearch": null,
       "designArena": {
         "overall": 1268,
         "website": 1245,
@@ -2633,10 +2654,11 @@
       "economics": 47.5843333333333
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "b112af07-3bd5-4647-b09f-b23204361bb2",
@@ -2708,6 +2730,7 @@
       },
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1288,
         "website": 1271,
@@ -2868,10 +2891,11 @@
       "economics": 44.2351666666667
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
@@ -2943,6 +2967,7 @@
       },
       "opennessIndex": 44.44444444444444,
       "gdpX": 5.4,
+      "crossSearch": null,
       "designArena": {
         "overall": 1314,
         "website": 1305,
@@ -3463,10 +3488,11 @@
       "economics": 40.3106833333333
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "cd684ea4-b475-4269-b001-d469d06d8a7a",
@@ -3538,6 +3564,7 @@
       },
       "opennessIndex": 33.333333333333336,
       "gdpX": 2.7,
+      "crossSearch": null,
       "designArena": {
         "overall": 1290,
         "website": 1286,
@@ -4122,10 +4149,11 @@
       "economics": 39.3159666666667
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
@@ -4197,6 +4225,7 @@
       },
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": 0.29,
       "designArena": {
         "overall": 1297,
         "website": 1296,
@@ -4364,10 +4393,11 @@
       "economics": 40.8194916666667
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -4439,6 +4469,7 @@
       },
       "opennessIndex": 52.77777777777778,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1311,
         "website": 1304,
@@ -4606,10 +4637,11 @@
       "economics": 37.6554833333333
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "539ed227-38f4-4bea-a015-117057c14b18",
@@ -4672,6 +4704,7 @@
       "personality": null,
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1299,
         "website": 1285,
@@ -4737,10 +4770,11 @@
       "economics": 38.4070333333333
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": null,
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "d49c8680-e29b-400e-9511-824f7ddebe07",
@@ -4812,6 +4846,7 @@
       },
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1294,
         "website": 1276,
@@ -4877,10 +4912,11 @@
       "economics": 38.8334666666667
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": null,
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "094ea3e3-ce41-419e-8bd1-723389663158",
@@ -4952,6 +4988,7 @@
       },
       "opennessIndex": 33.333333333333336,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": null,
         "website": null,
@@ -5194,6 +5231,7 @@
       },
       "opennessIndex": null,
       "gdpX": 5.1,
+      "crossSearch": null,
       "designArena": {
         "overall": 1262,
         "website": 1265,
@@ -5361,10 +5399,11 @@
       "economics": 35.4847583333333
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
@@ -5413,7 +5452,7 @@
       "omniscienceHallucination": 0.281981981981982,
       "gdpPdfAllPass": 0.176,
       "mmluPro": null,
-      "mlcrOverall": null,
+      "mlcrOverall": 0.177777777777778,
       "lcr": null,
       "healthbench": null,
       "healthbenchProfessional": null,
@@ -5427,6 +5466,7 @@
       "personality": null,
       "opennessIndex": 38.888888888888886,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1253,
         "website": 1253,
@@ -5610,10 +5650,11 @@
       "economics": 36.853175
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "3661c8fb-caf7-4118-aa18-65b84fea8e44",
@@ -5685,6 +5726,7 @@
       },
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1298,
         "website": 1301,
@@ -5750,10 +5792,11 @@
       "economics": 40.58185
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": null,
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "b01dee41-c62b-48ed-8d16-984adc405e5c",
@@ -5825,6 +5868,7 @@
       },
       "opennessIndex": 38.888888888888886,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": null,
         "website": null,
@@ -6137,10 +6181,11 @@
       "economics": 35.1885
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": null
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "bb3d7e75-8e22-4082-b9d6-1db0803e042f",
@@ -6212,6 +6257,7 @@
       },
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": null,
         "website": null,
@@ -6277,10 +6323,11 @@
       "economics": 31.760525
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": null,
       "designArenaSnapshot": null
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "69468cce-7b5c-414a-b498-41df4c34df85",
@@ -6352,6 +6399,7 @@
       },
       "opennessIndex": 38.888888888888886,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1231,
         "website": 1243,
@@ -6519,10 +6567,11 @@
       "economics": 27.7575416666667
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
@@ -6594,6 +6643,7 @@
       },
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1150,
         "website": 1166,
@@ -6754,10 +6804,11 @@
       "economics": 26.9616333333333
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "0de09623-2b1a-4c8d-86ef-7f5245d4e24b",
@@ -6829,6 +6880,7 @@
       },
       "opennessIndex": null,
       "gdpX": null,
+      "crossSearch": 0,
       "designArena": {
         "overall": 1201,
         "website": 1221,
@@ -6989,10 +7041,11 @@
       "economics": 24.893275
     },
     "source": {
-      "aaSnapshot": "2026-11-03",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": "2026-10-28",
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "7ea23878-3977-4ac9-89c9-1594f135a31d",
@@ -7023,8 +7076,8 @@
       "critptHard": 0.66,
       "gpqa": 0.95,
       "frontierCode20": 0.491,
-      "frontierCode": null,
-      "scicode": null,
+      "frontierCode": 0.562128333333333,
+      "scicode": 0.677083333333333,
       "livecodebench": null,
       "terminalBench40": 0.676,
       "terminalBenchScience": 0.746,
@@ -7042,11 +7095,11 @@
       "omniscienceHallucination": 0.55,
       "gdpPdfAllPass": 0.3,
       "mmluPro": null,
-      "mlcrOverall": null,
+      "mlcrOverall": 0.438888888888889,
       "lcr": 0.88,
-      "healthbench": null,
-      "healthbenchProfessional": null,
-      "aa3dElo": null,
+      "healthbench": 0.5955742028993666,
+      "healthbenchProfessional": 0.6765943696339888,
+      "aa3dElo": 1271.4151,
       "code2videoElo": null,
       "mmmuPro": 0.89,
       "cyberIndex": null,
@@ -7055,6 +7108,7 @@
       "math500": null,
       "personality": null,
       "opennessIndex": null,
+      "crossSearch": 0.56,
       "designArena": {
         "overall": null,
         "website": 1289,
@@ -7073,12 +7127,12 @@
     },
     "cost": {
       "perTask": 5,
-      "input": null,
-      "output": null,
-      "reasoning": null,
-      "answer": null,
-      "cacheRead": null,
-      "cacheWrite": null,
+      "input": 15.64678043132377,
+      "output": 10.891777372657142,
+      "reasoning": 7.666608882155873,
+      "answer": 3.225168490501267,
+      "cacheRead": 8.52535562933377,
+      "cacheWrite": 7.050314019003696,
       "inputPrice": 8,
       "outputPrice": 40,
       "cacheHitPrice": 0.8,
@@ -7086,11 +7140,11 @@
       "blended": 16
     },
     "tokens": {
-      "reasoning": null,
-      "answer": null,
-      "total": null
+      "reasoning": 192700.52895423025,
+      "answer": 81075.43138606165,
+      "total": 273775.9603402919
     },
-    "publishedTimePerTask": null,
+    "publishedTimePerTask": 2803.052671537577,
     "speed": {
       "median": 89,
       "p05": null,
@@ -7111,12 +7165,20 @@
       "min": null,
       "max": null
     },
-    "capabilities": null,
+    "capabilities": {
+      "financeAndAccounting": 64.7468411781953,
+      "strategyAndOps": 67.3544866956992,
+      "legal": 63.296409078231,
+      "healthcareAndMedical": 65.4150489558416,
+      "engineering": 72.638859469697,
+      "economics": 66.5243666666667
+    },
     "source": {
-      "aaSnapshot": "2026-11-10",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": null,
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "0fc8e893-ea34-41cc-9d7a-b013be0eaf09",
@@ -7179,6 +7241,7 @@
       "math500": null,
       "personality": null,
       "opennessIndex": null,
+      "crossSearch": null,
       "designArena": {
         "overall": null,
         "website": null,
@@ -7267,15 +7330,15 @@
     "intelligenceIndex": 36,
     "intelligenceEstimated": null,
     "scores": {
-      "hleDiamond": null,
-      "critptHard": null,
+      "hleDiamond": 0.251,
+      "critptHard": 0.39,
       "gpqa": null,
       "frontierCode20": 0.272,
       "frontierCode": null,
       "scicode": null,
       "livecodebench": null,
       "terminalBench40": 0.409,
-      "terminalBenchScience": null,
+      "terminalBenchScience": 0.2,
       "automationBench": 0.378,
       "enterpriseOpsGym": null,
       "briefcaseElo": 1521,
@@ -7290,7 +7353,7 @@
       "omniscienceHallucination": 0.174,
       "gdpPdfAllPass": 0.228,
       "mmluPro": null,
-      "mlcrOverall": null,
+      "mlcrOverall": 0.183333333333333,
       "lcr": null,
       "healthbench": null,
       "healthbenchProfessional": null,
@@ -7303,6 +7366,7 @@
       "math500": null,
       "personality": null,
       "opennessIndex": null,
+      "crossSearch": null,
       "designArena": {
         "overall": 1344,
         "website": 1330,
@@ -7321,12 +7385,12 @@
     },
     "cost": {
       "perTask": 0.14,
-      "input": null,
-      "output": null,
-      "reasoning": null,
-      "answer": null,
-      "cacheRead": null,
-      "cacheWrite": null,
+      "input": 0.09369478422989014,
+      "output": 0.042240832668746175,
+      "reasoning": 0.02608364024232229,
+      "answer": 0.016157192426423883,
+      "cacheRead": 0.06647789743748768,
+      "cacheWrite": 0.026583566167402466,
       "inputPrice": 0.1,
       "outputPrice": 0.5,
       "cacheHitPrice": 0.004,
@@ -7334,13 +7398,13 @@
       "blended": 0.2
     },
     "tokens": {
-      "reasoning": null,
-      "answer": null,
-      "total": null
+      "reasoning": 52167.28048464458,
+      "answer": 32314.38485284776,
+      "total": 84481.66533749233
     },
-    "publishedTimePerTask": null,
+    "publishedTimePerTask": 187.4955157083636,
     "speed": {
-      "median": null,
+      "median": 450.57965796311504,
       "p05": null,
       "p95": null,
       "providerMin": null,
@@ -7348,7 +7412,7 @@
       "providerMedian": null
     },
     "ttft": {
-      "median": null,
+      "median": 4.932444359394187,
       "p05": null,
       "p95": null,
       "reasoningTime": null
@@ -7359,12 +7423,20 @@
       "min": null,
       "max": null
     },
-    "capabilities": null,
+    "capabilities": {
+      "financeAndAccounting": 44.5758091851376,
+      "strategyAndOps": 48.6835689495361,
+      "legal": 38.4688470067695,
+      "healthcareAndMedical": 41.2810632156272,
+      "engineering": 41.7630534090909,
+      "economics": 40.9526333333333
+    },
     "source": {
-      "aaSnapshot": "2026-11-10",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": null,
       "designArenaSnapshot": "2026-11-10"
-    }
+    },
+    "publiclyAvailable": true
   },
   {
     "id": "cecff40b-19f4-4ff0-aff5-be6fcd6eec50",
@@ -7392,34 +7464,34 @@
     "intelligenceEstimated": null,
     "scores": {
       "hleDiamond": 0.287,
-      "critptHard": null,
+      "critptHard": 0.35,
       "gpqa": 0.93,
       "frontierCode20": 0.254,
       "frontierCode": null,
-      "scicode": null,
+      "scicode": 0.523148148148148,
       "livecodebench": null,
       "terminalBench40": 0.131,
-      "terminalBenchScience": null,
+      "terminalBenchScience": 0.0571428571428571,
       "automationBench": 0.46,
-      "enterpriseOpsGym": null,
+      "enterpriseOpsGym": 0.468218442256043,
       "briefcaseElo": 1527,
-      "gdpvalElo": null,
+      "gdpvalElo": 1630.23,
       "apexAgents": null,
       "itBenchSre": null,
-      "analystAgent": null,
+      "analystAgent": 0.5125,
       "harveyLab": null,
-      "tauBanking": null,
+      "tauBanking": 0.404123711340206,
       "gdpX": null,
       "omniscienceAccuracy": 0.34,
       "omniscienceHallucination": 0.27,
       "gdpPdfAllPass": 0.252,
       "mmluPro": null,
-      "mlcrOverall": null,
-      "lcr": null,
+      "mlcrOverall": 0.205555555555556,
+      "lcr": 0.833333333333333,
       "healthbench": null,
       "healthbenchProfessional": null,
-      "aa3dElo": null,
-      "code2videoElo": null,
+      "aa3dElo": 1027.2784,
+      "code2videoElo": 1019.96,
       "mmmuPro": 0.816,
       "cyberIndex": null,
       "ifbench": null,
@@ -7427,6 +7499,7 @@
       "math500": null,
       "personality": null,
       "opennessIndex": null,
+      "crossSearch": 0.23,
       "designArena": {
         "overall": 1380,
         "website": 1334,
@@ -7445,12 +7518,12 @@
     },
     "cost": {
       "perTask": 1.02,
-      "input": null,
-      "output": null,
-      "reasoning": null,
-      "answer": null,
-      "cacheRead": null,
-      "cacheWrite": null,
+      "input": 1.0286501181560297,
+      "output": 0.14977801680576897,
+      "reasoning": 0.08829321409375365,
+      "answer": 0.06148480271201531,
+      "cacheRead": 0.8728304362941124,
+      "cacheWrite": 0.1541503234619172,
       "inputPrice": 0.3,
       "outputPrice": 1,
       "cacheHitPrice": 0.03,
@@ -7458,11 +7531,11 @@
       "blended": 0.475
     },
     "tokens": {
-      "reasoning": null,
-      "answer": null,
-      "total": null
+      "reasoning": 88293.21409375366,
+      "answer": 61484.80271201531,
+      "total": 149778.01680576897
     },
-    "publishedTimePerTask": null,
+    "publishedTimePerTask": 1709.9217649635316,
     "speed": {
       "median": 118,
       "p05": null,
@@ -7472,7 +7545,7 @@
       "providerMedian": null
     },
     "ttft": {
-      "median": null,
+      "median": 63.828874330670935,
       "p05": null,
       "p95": null,
       "reasoningTime": null
@@ -7483,11 +7556,151 @@
       "min": null,
       "max": null
     },
-    "capabilities": null,
+    "capabilities": {
+      "financeAndAccounting": 44.3418190999067,
+      "strategyAndOps": 43.459245992875,
+      "legal": 41.5795714308089,
+      "healthcareAndMedical": 40.7587640311103,
+      "engineering": 38.8741721320346,
+      "economics": 43.3912333333333
+    },
     "source": {
-      "aaSnapshot": "2026-11-10",
+      "aaSnapshot": "2026-11-13",
       "arenaSnapshot": null,
       "designArenaSnapshot": "2026-11-10"
+    },
+    "publiclyAvailable": true
+  },
+  {
+    "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
+    "slug": "gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "fullName": "Gemini 4 Hydrogen (Xhigh)",
+    "variant": "Xhigh",
+    "creator": {
+      "name": "Google",
+      "slug": "google",
+      "color": "#34A853"
+    },
+    "releaseDate": "2026-11-12",
+    "isOpenWeights": false,
+    "publiclyAvailable": true,
+    "license": "Proprietary",
+    "parameters": null,
+    "contextWindow": 1000000,
+    "isReasoning": true,
+    "modalities": {
+      "image": true,
+      "speech": true,
+      "video": true
+    },
+    "intelligenceIndex": 53.9192287317542,
+    "intelligenceEstimated": null,
+    "scores": {
+      "hleDiamond": 0.588,
+      "critptHard": 0.66,
+      "gpqa": null,
+      "frontierCode20": 0.389591919191919,
+      "frontierCode": null,
+      "scicode": null,
+      "livecodebench": null,
+      "terminalBench40": 0.535353535353535,
+      "terminalBenchScience": 0.495238095238095,
+      "automationBench": 0.7614416852922641,
+      "enterpriseOpsGym": null,
+      "briefcaseElo": 1566.85,
+      "gdpvalElo": null,
+      "apexAgents": null,
+      "itBenchSre": null,
+      "analystAgent": null,
+      "harveyLab": null,
+      "tauBanking": null,
+      "omniscienceAccuracy": 0.5046666666666667,
+      "omniscienceHallucination": 0.0847913862718708,
+      "gdpPdfAllPass": 0.276,
+      "mmluPro": null,
+      "mlcrOverall": null,
+      "lcr": null,
+      "healthbench": null,
+      "healthbenchProfessional": null,
+      "aa3dElo": null,
+      "code2videoElo": null,
+      "mmmuPro": null,
+      "cyberIndex": null,
+      "ifbench": null,
+      "aime25": null,
+      "math500": null,
+      "personality": null,
+      "opennessIndex": null,
+      "gdpX": null,
+      "crossSearch": null,
+      "designArena": {
+        "overall": null,
+        "website": null,
+        "webapps": null,
+        "fullstack": null,
+        "game": null,
+        "threeD": null
+      }
+    },
+    "cyberDetail": null,
+    "sampleSizes": {
+      "automationTasks": null,
+      "automationToolCalls": null,
+      "agentTurns": null,
+      "arenaVotes": null
+    },
+    "cost": {
+      "perTask": 3.1601590757006157,
+      "input": 2.0021170072582803,
+      "output": 1.158042068442335,
+      "reasoning": 0.7267632376061763,
+      "answer": 0.4312788308361587,
+      "cacheRead": 1.2078948993714356,
+      "cacheWrite": 0.7484166376618447,
+      "inputPrice": 1.5,
+      "outputPrice": 7.5,
+      "cacheHitPrice": 0.075,
+      "cacheWritePrice": null,
+      "blended": 3
+    },
+    "tokens": {
+      "reasoning": 96901.76501415684,
+      "answer": 57503.84411148782,
+      "total": 154405.60912564467
+    },
+    "publishedTimePerTask": 779.21217837177,
+    "speed": {
+      "median": 198.15605224277715,
+      "p05": null,
+      "p95": null,
+      "providerMin": null,
+      "providerMax": null,
+      "providerMedian": null
+    },
+    "ttft": {
+      "median": 41.113529580779996,
+      "p05": null,
+      "p95": null,
+      "reasoningTime": null
+    },
+    "arena": null,
+    "providers": null,
+    "providerCost": {
+      "min": null,
+      "max": null
+    },
+    "capabilities": {
+      "financeAndAccounting": 58.0535003156912,
+      "strategyAndOps": 57.7373650748108,
+      "legal": 56.7378628482429,
+      "engineering": 60.1027968614719,
+      "economics": 55.04665
+    },
+    "source": {
+      "aaSnapshot": "2026-11-13",
+      "arenaSnapshot": null,
+      "designArenaSnapshot": null
     }
   }
 ]
