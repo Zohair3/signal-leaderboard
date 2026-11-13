@@ -20,15 +20,17 @@ export function HeroAtmosphere({ targetRef }: { targetRef: RefObject<HTMLElement
       frame = requestAnimationFrame(() => {
         frame = 0
         const rect = target.getBoundingClientRect()
-        const x = ((event.clientX - rect.left) / rect.width) * 100
-        const y = ((event.clientY - rect.top) / rect.height) * 100
+        const x = Math.min(100, Math.max(0, ((event.clientX - rect.left) / rect.width) * 100))
+        const y = Math.min(100, Math.max(0, ((event.clientY - rect.top) / rect.height) * 100))
         target.style.setProperty('--spot-x', `${x}%`)
         target.style.setProperty('--spot-y', `${y}%`)
+        target.style.setProperty('--spot-alpha', '1')
       })
     }
     const onLeave = () => {
-      target.style.setProperty('--spot-x', '78%')
-      target.style.setProperty('--spot-y', '18%')
+      target.style.setProperty('--spot-x', '50%')
+      target.style.setProperty('--spot-y', '50%')
+      target.style.setProperty('--spot-alpha', '0')
     }
 
     target.addEventListener('pointermove', onMove)
