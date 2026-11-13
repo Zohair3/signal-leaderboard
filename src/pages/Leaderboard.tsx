@@ -624,6 +624,7 @@ export function Leaderboard({
   onToggleCompare,
   onOpenStudio,
   onOpenAssistant,
+  onReplayIntro,
 }: {
   scoreSet: ScoreSet
   profile: Profile
@@ -632,6 +633,7 @@ export function Leaderboard({
   onToggleCompare: (slug: string) => void
   onOpenStudio: () => void
   onOpenAssistant: () => void
+  onReplayIntro: () => void
 }) {
   const [query, setQuery] = useState('')
   const [creator, setCreator] = useState('all')
@@ -888,6 +890,14 @@ export function Leaderboard({
             <a href="/method" className="button button--ghost">
               How the score works
             </a>
+            <button
+              type="button"
+              className="text-button hero-replay"
+              onClick={onReplayIntro}
+            >
+              Replay introduction
+              <ArrowRight size={12} />
+            </button>
           </div>
           <p className="hero-note">
             <span className="live-dot" />

@@ -3719,6 +3719,9 @@ select {
   width: 100%;
   max-width: 980px;
 }
+.hero-replay {
+  font-size: 10px;
+}
 .signal-wave {
   position: absolute;
   right: 0;

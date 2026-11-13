@@ -159,10 +159,11 @@ function App() {
     isProfile,
   )
   const [introSeen, setIntroSeen] = usePersistentState<boolean>(
-    'signal:intro-seen:v2',
+    'signal:intro-seen:v3',
     false,
     (value): value is boolean => typeof value === 'boolean',
   )
+  const [replayIntro, setReplayIntro] = useState(false)
   const [theme, setTheme] = usePersistentState<Theme>(
     'signal:theme:v1',
     'dark',
@@ -250,7 +251,7 @@ function App() {
     setStudioOpen(true)
   }
 
-  const gateOpen = route.name === 'leaderboard' && !introSeen
+  const gateOpen = route.name === 'leaderboard' && (!introSeen || replayIntro)
 
   const chooseProfile = (next: Profile) => {
     setStoredProfile(next)
@@ -274,6 +275,7 @@ function App() {
     const next = applyPreset(preset)
     chooseProfile(next)
     setIntroSeen(true)
+    setReplayIntro(false)
     trackEvent('lens_gate_choice', { preset })
     toast({
       title: `${next.name} lens set`,
@@ -285,6 +287,7 @@ function App() {
 
   const skipLensGate = () => {
     setIntroSeen(true)
+    setReplayIntro(false)
     trackEvent('lens_gate_skip', { lens: profile.name })
     toast({
       title: `${profile.name} lens kept`,
@@ -296,6 +299,7 @@ function App() {
 
   const customLens = () => {
     setIntroSeen(true)
+    setReplayIntro(false)
     trackEvent('lens_gate_custom', {})
     openStudio('guided')
   }
@@ -474,6 +478,7 @@ function App() {
         onToggleCompare={toggleCompare}
         onOpenStudio={openStudio}
         onOpenAssistant={() => openStudio('guided')}
+        onReplayIntro={() => setReplayIntro(true)}
       />
     )
 
