@@ -158,8 +158,8 @@ function App() {
     DEFAULT_PROFILE,
     isProfile,
   )
-  const [lensChosen, setLensChosen] = usePersistentState<boolean>(
-    'signal:lens-chosen:v1',
+  const [introSeen, setIntroSeen] = usePersistentState<boolean>(
+    'signal:intro-seen:v2',
     false,
     (value): value is boolean => typeof value === 'boolean',
   )
@@ -250,11 +250,11 @@ function App() {
     setStudioOpen(true)
   }
 
-  const gateOpen = route.name === 'leaderboard' && !lensChosen
+  const gateOpen = route.name === 'leaderboard' && !introSeen
 
   const chooseProfile = (next: Profile) => {
     setStoredProfile(next)
-    if (!lensChosen) setLensChosen(true)
+    if (!introSeen) setIntroSeen(true)
   }
 
   const scrollToBoard = () => {
@@ -273,7 +273,7 @@ function App() {
   const chooseLens = (preset: PresetId) => {
     const next = applyPreset(preset)
     chooseProfile(next)
-    setLensChosen(true)
+    setIntroSeen(true)
     trackEvent('lens_gate_choice', { preset })
     toast({
       title: `${next.name} lens set`,
@@ -284,7 +284,7 @@ function App() {
   }
 
   const skipLensGate = () => {
-    setLensChosen(true)
+    setIntroSeen(true)
     trackEvent('lens_gate_skip', { lens: profile.name })
     toast({
       title: `${profile.name} lens kept`,
@@ -295,7 +295,7 @@ function App() {
   }
 
   const customLens = () => {
-    setLensChosen(true)
+    setIntroSeen(true)
     trackEvent('lens_gate_custom', {})
     openStudio('guided')
   }

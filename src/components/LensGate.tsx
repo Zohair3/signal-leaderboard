@@ -11,16 +11,11 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
-import {
-  DIMENSIONS,
-  GROUP_META,
-  METRICS,
-} from '../lib/benchmarks'
+import { GROUP_META, METRICS } from '../lib/benchmarks'
 import { formatDate } from '../lib/format'
 import { useEscape, useLockBody } from '../lib/hooks'
 import { MODELS, SNAPSHOT } from '../lib/models'
 import {
-  DEFAULT_PROFILE,
   GROUP_DIMENSIONS,
   GROUP_ORDER,
   applyPreset,
@@ -31,7 +26,7 @@ import {
 import { trackEvent } from '../lib/analytics'
 import { HeroAtmosphere } from './Atmosphere'
 import { BrandMark } from './Brand'
-import { LensInstrument } from './LensInstrument'
+import { SignalWave } from './SignalWave'
 import { SectionLabel } from './ui'
 
 type GateStep = 'manifesto' | 'method' | 'lens'
@@ -128,7 +123,6 @@ export function LensGate({
   )
 
   const modelCount = MODELS.length
-  const dimensionCount = DIMENSIONS.length
   const signalCount = Object.keys(METRICS).length
   const sourceCount = SNAPSHOT.sources.length
   const snapshotDate = formatDate(SNAPSHOT.builtAt.slice(0, 10))
@@ -217,7 +211,8 @@ export function LensGate({
 
         {step === 'manifesto' && (
           <div className="lens-gate__body lens-gate__body--intro" key="manifesto">
-            <div className="lens-gate__copy">
+            <SignalWave variant="gate" />
+            <div className="lens-gate__copy lens-gate__copy--manifesto">
               <SectionLabel>Signal · model intelligence</SectionLabel>
               <h1 ref={headingRef} tabIndex={-1} id="lens-gate-title">
                 There is no best model.
@@ -251,18 +246,6 @@ export function LensGate({
                 <span>GDPx</span>
                 <span>AfterQuery</span>
               </div>
-            </div>
-            <div className="lens-gate__visual">
-              <LensInstrument
-                profile={{ ...DEFAULT_PROFILE, name: 'Your lens' }}
-                results={[]}
-                showTop={false}
-                label="A lens, not a ranking"
-                subline="The question comes first."
-                note="The lens decides what counts. The board never exists without one."
-                facts={`${modelCount} models · ${dimensionCount} dimensions · ${sourceCount} sources`}
-                size="lg"
-              />
             </div>
           </div>
         )}

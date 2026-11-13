@@ -129,8 +129,8 @@ paper. No decorative glows, glass, texture overlays or gradient spectacle.
 
 One authored moment, then quiet feedback.
 
-- **Focal entrance:** the hero copy enters in a 40–240ms stagger, then the lens instrument arrives
-  with a single low-opacity sheen. It runs once, never on route re-entry.
+- **Focal entrance:** the hero copy enters in a 40-240ms stagger while the signal trace and a single
+  low-opacity sheen settle in. It runs once, never on route re-entry.
 - **Scroll progress:** a 2px blue→yellow→violet readout at the top of the viewport, updated with
   `requestAnimationFrame` and transform only.
 - **Scroll reveals:** major board sections (heading, quick picks, table, alternate boards, charts,
@@ -213,23 +213,24 @@ opens a focused lens gate:
 
 - **One statement.** “Every ranking is an answer. What was the question?” sets the product idea
   before any table appears.
-- **Three steps, in order.** Manifesto → Method → Lens. The first screen explains the product and
-  shows an abstract weight-ring instrument with no model names or ranks. The second opens the score
-  anatomy: evidence, lens, weighted percentile, coverage adjustment, score receipt. The third shows
-  the six curated starting lenses (Build software, Research & analyse, Defend systems, Make visual
-  things, Write & think, See the whole field) with capability/human/practical weight bars.
-- **No preview leaderboard.** The gate never shows a model ranking. The first screen's instrument is
-  a composition of weights, not a top-three. The board is not shown as authoritative until a lens is
-  chosen. The gate can be skipped explicitly with "Skip to board", which keeps the current lens.
-- **The ring is an instrument.** The weight ring is a conic gradient of capability / human / practical
-  weights; the tick ring rotates slowly and stops under reduced motion. The step-two receipt is the
-  distinctive visual: a bone/ink panel that opens the formula instead of hiding it.
+- **Three steps, in order.** Manifesto → Method → Lens. The first screen explains the product over a
+  full-width signal trace, with no model names, ranks or wheel. The second opens the score anatomy:
+  evidence, lens, weighted percentile, coverage adjustment, score receipt. The third shows the six
+  curated starting lenses (Build software, Research & analyse, Defend systems, Make visual things,
+  Write & think, See the whole field) with capability/human/practical weight bars.
+- **No preview leaderboard or preview wheel.** The gate never shows a model ranking or a lens ring.
+  The first screen is a signal trace. The board is not shown as authoritative until a lens is chosen.
+  The gate can be skipped explicitly with "Skip to board", which keeps the current lens.
+- **The signal trace is the visual.** A slow pulse travels across a full-width waveform; it stops
+  under reduced motion. The step-two receipt is the distinctive explanatory visual: a bone/ink panel
+  that opens the formula instead of hiding it.
 - **A persistent receipt.** After choosing, the board carries a lens receipt with the lens name,
   the three group weights, the private-only scoring toggle, Change lens and Benchmark mix. The board
   heading states “This is one lens. Not the ranking.”
-- **Calmer hierarchy.** The home hero is now copy plus the current lens instrument. Quick picks move
-  below the table as a board readout; the source marquee moves above the footer. The first screen is
-  statement, current lens and one action, not a table, four cards and a filter deck.
+- **Calmer hierarchy.** The home hero is now a single-column statement over a full-width signal
+  trace, with the current lens in a receipt below. Quick picks move below the table as a board
+  readout; the source marquee moves above the footer. The first screen is statement, current lens and
+  one action, not a table, four cards, a filter deck or a wheel.
 - **Keyboard and screen-reader safe.** The gate is a modal dialog with a focus trap, step-heading
   focus, Escape to go back or skip, body lock, `inert`/`aria-hidden` background and distinct focus
   styles. The board heading receives focus after selection without a visible box.

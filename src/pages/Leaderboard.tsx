@@ -32,6 +32,7 @@ import {
 } from '../lib/benchmarks'
 import {
   formatContext,
+  formatDate,
   formatDuration,
   formatPct,
   formatScore,
@@ -41,8 +42,9 @@ import { navigate, usePersistentState } from '../lib/hooks'
 import { trackEvent } from '../lib/analytics'
 import { CountUp } from '../components/motion'
 import { HeroAtmosphere } from '../components/Atmosphere'
-import { LensGroupChips, LensInstrument } from '../components/LensInstrument'
+import { LensGroupChips } from '../components/LensInstrument'
 import { Marquee } from '../components/Marquee'
+import { SignalWave } from '../components/SignalWave'
 import { SNAPSHOT } from '../lib/models'
 import {
   modelAvailability,
@@ -862,6 +864,7 @@ export function Leaderboard({
     <>
       <section className="leaderboard-hero page-shell" ref={heroRef}>
         <HeroAtmosphere targetRef={heroRef} />
+        <SignalWave />
         <div className="hero-copy hero-enter">
           <SectionLabel index="01">Your lens · {profile.name}</SectionLabel>
           <h1>
@@ -892,16 +895,20 @@ export function Leaderboard({
               Current lens: <b>{profile.name}</b>. Change it and the board re-ranks.
             </span>
           </p>
-        </div>
-        <div className="hero-instrument hero-enter-card">
-          <LensInstrument
-            profile={profile}
-            results={scoreSet.results}
-            label="Your lens"
-            note="The top three under this lens. Not a universal ranking."
-            facts={`${scoreSet.cohortSize} models · ${DIMENSIONS.length} dimensions · 58 endpoints`}
-            size="md"
-          />
+          <div className="hero-meta">
+            <span>
+              <b>{scoreSet.cohortSize}</b> models
+            </span>
+            <span>
+              <b>{DIMENSIONS.length}</b> dimensions
+            </span>
+            <span>
+              <b>{SNAPSHOT.sources.length}</b> sources
+            </span>
+            <span className="hero-meta__source">
+              Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}
+            </span>
+          </div>
         </div>
       </section>
 

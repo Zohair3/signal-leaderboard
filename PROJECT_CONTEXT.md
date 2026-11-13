@@ -33,7 +33,7 @@ may replace the look, but it must preserve the functionality and meaning describ
 > Aceternity UI / Magic UI layer rebuilt in Signal's own CSS: `Ctrl/Cmd+K` command palette, accessible
 > toasts, sortable leaderboard columns with `aria-sort`, persisted comfortable/compact density,
 > searchable Compare model combobox, hero spotlight/beam/grid atmosphere, spotlight bento evidence
-> grid, evidence-source marquee and a reduced-motion-safe border beam on the lens instrument.
+> grid, evidence-source marquee and a reduced-motion-safe signal trace.
 >
 > **Lens-first entry and 13 November data refresh:** first visits now open a three-step gate —
 > manifesto, score anatomy, then six explicit starting lenses. The gate never shows a preview
