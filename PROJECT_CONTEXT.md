@@ -35,12 +35,14 @@ may replace the look, but it must preserve the functionality and meaning describ
 > searchable Compare model combobox, hero spotlight/beam/grid atmosphere, spotlight bento evidence
 > grid, evidence-source marquee and a reduced-motion-safe border beam on the lens instrument.
 >
-> **Lens-first entry and 13 November data refresh:** first visits now open a lens gate with six
-> explicit starting lenses and a live top-three preview; the board is not presented as the ranking
-> until a lens is chosen. The board carries a persistent lens receipt. Gemini 4 Hydrogen (12 November,
-> Xhigh) is added from Artificial Analysis model-page data. Sourced nulls are filled for Claude Fable
-> 5.2, Muse Ember, Inkling 2 Small and other models. AfterQuery CrossSearch is a specialist agentic
-> pass^3 signal with 8/33 coverage; missing values stay missing and measured zeroes are retained.
+> **Lens-first entry and 13 November data refresh:** first visits now open a three-step gate —
+> manifesto, score anatomy, then six explicit starting lenses. The gate never shows a preview
+> leaderboard; the board is not presented as the ranking until a lens is chosen. The board carries a
+> persistent lens receipt. Gemini 4 Hydrogen (12 November, Xhigh) is added from Artificial Analysis
+> model-page data. Sourced nulls are filled for Claude Fable 5.2, Muse Ember, Inkling 2 Small and
+> other models. AfterQuery CrossSearch is a specialist agentic pass^3 signal with 8/33 coverage;
+> missing values stay missing and measured zeroes are retained. The app is checked at 300–390px with
+> no hard 320px minimum.
 
 ---
 

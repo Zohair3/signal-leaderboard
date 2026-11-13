@@ -49,6 +49,8 @@ export function LensInstrument({
   label = 'Your lens',
   note,
   facts,
+  subline,
+  showTop = true,
   size = 'md',
 }: {
   profile: Profile
@@ -56,6 +58,8 @@ export function LensInstrument({
   label?: string
   note?: string
   facts?: string
+  subline?: string
+  showTop?: boolean
   size?: 'lg' | 'md'
 }) {
   const groups = groupValues(profile)
@@ -69,7 +73,7 @@ export function LensInstrument({
       className={`lens-instrument lens-instrument--${size}`}
       style={{ '--lens-ring': ring } as CSSProperties}
       role="group"
-      aria-label={`Preview of the ${profile.name} lens`}
+      aria-label={`${label}: ${profile.name}`}
     >
       <div className="lens-instrument__stage">
         <span className="lens-instrument__crosshair lens-instrument__crosshair--x" aria-hidden="true" />
@@ -83,26 +87,30 @@ export function LensInstrument({
           <span className="lens-instrument__label">{label}</span>
           <strong className="lens-instrument__name">{profile.name}</strong>
           <span className="lens-instrument__rule" aria-hidden="true" />
-          <ol
-            className="lens-instrument__top"
-            aria-label={`Top three models under the ${profile.name} lens`}
-          >
-            {top.map((result) => (
-              <li key={result.model.slug}>
-                <span className="lens-instrument__rank">
-                  {String(result.rank).padStart(2, '0')}
-                </span>
-                <i
-                  className="lens-instrument__dot"
-                  style={{ background: result.model.creator.color }}
-                  aria-hidden="true"
-                />
-                <span className="lens-instrument__model">{result.model.name}</span>
-                <b>{formatScore(result.score)}</b>
-              </li>
-            ))}
-            {!top.length && <li className="lens-instrument__empty">No models in this view.</li>}
-          </ol>
+          {showTop ? (
+            <ol
+              className="lens-instrument__top"
+              aria-label={`Top three models under the ${profile.name} lens`}
+            >
+              {top.map((result) => (
+                <li key={result.model.slug}>
+                  <span className="lens-instrument__rank">
+                    {String(result.rank).padStart(2, '0')}
+                  </span>
+                  <i
+                    className="lens-instrument__dot"
+                    style={{ background: result.model.creator.color }}
+                    aria-hidden="true"
+                  />
+                  <span className="lens-instrument__model">{result.model.name}</span>
+                  <b>{formatScore(result.score)}</b>
+                </li>
+              ))}
+              {!top.length && <li className="lens-instrument__empty">No models in this view.</li>}
+            </ol>
+          ) : (
+            <p className="lens-instrument__subline">{subline}</p>
+          )}
         </div>
       </div>
       <div className="lens-instrument__caption">

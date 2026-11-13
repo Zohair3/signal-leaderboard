@@ -213,22 +213,29 @@ opens a focused lens gate:
 
 - **One statement.** “Every ranking is an answer. What was the question?” sets the product idea
   before any table appears.
-- **One explicit choice.** Six curated starting lenses (Build software, Research & analyse, Defend
-  systems, Make visual things, Write & think, See the whole field). The gate cannot be skipped
-  silently; the top bar offers an explicit “Skip with [current lens]”, and the board is not shown
-  as authoritative until a lens is chosen.
-- **A live preview, not a decoration.** Hovering or focusing a lens recomputes its top three and
-  rotates the lens instrument's weight ring. The ring is a conic gradient of capability / human /
-  practice weights; the tick ring rotates slowly and stops under reduced motion.
+- **Three steps, in order.** Manifesto → Method → Lens. The first screen explains the product and
+  shows an abstract weight-ring instrument with no model names or ranks. The second opens the score
+  anatomy: evidence, lens, weighted percentile, coverage adjustment, score receipt. The third shows
+  the six curated starting lenses (Build software, Research & analyse, Defend systems, Make visual
+  things, Write & think, See the whole field) with capability/human/practical weight bars.
+- **No preview leaderboard.** The gate never shows a model ranking. The first screen's instrument is
+  a composition of weights, not a top-three. The board is not shown as authoritative until a lens is
+  chosen. The gate can be skipped explicitly with "Skip to board", which keeps the current lens.
+- **The ring is an instrument.** The weight ring is a conic gradient of capability / human / practical
+  weights; the tick ring rotates slowly and stops under reduced motion. The step-two receipt is the
+  distinctive visual: a bone/ink panel that opens the formula instead of hiding it.
 - **A persistent receipt.** After choosing, the board carries a lens receipt with the lens name,
   the three group weights, the private-only scoring toggle, Change lens and Benchmark mix. The board
   heading states “This is one lens. Not the ranking.”
 - **Calmer hierarchy.** The home hero is now copy plus the current lens instrument. Quick picks move
   below the table as a board readout; the source marquee moves above the footer. The first screen is
   statement, current lens and one action, not a table, four cards and a filter deck.
-- **Keyboard and screen-reader safe.** The gate is a modal dialog with a focus trap, panel focus,
-  Escape-to-skip, body lock, `inert`/`aria-hidden` background and a distinct focus style. The board
-  heading receives focus after selection without a visible box.
+- **Keyboard and screen-reader safe.** The gate is a modal dialog with a focus trap, step-heading
+  focus, Escape to go back or skip, body lock, `inert`/`aria-hidden` background and distinct focus
+  styles. The board heading receives focus after selection without a visible box.
+- **Small-screen safe.** The app no longer has a hard 320px minimum. The entry and board are checked
+  at 300, 320, 360 and 390px; headings use `text-wrap: balance`, the hero no longer clips its own
+  type, the gate respects safe-area insets, and the source names keep their brand casing.
 
 The 13 November data refresh adds Gemini 4 Hydrogen (12 November, Xhigh), fills sourced nulls for
 Claude Fable 5.2, Muse Ember, Inkling 2 Small and other models, and adds AfterQuery CrossSearch as a

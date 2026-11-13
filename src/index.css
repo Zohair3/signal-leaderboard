@@ -135,7 +135,6 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
   min-height: 100vh;
   background:
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 80px,

@@ -32,7 +32,6 @@ import {
 } from '../lib/benchmarks'
 import {
   formatContext,
-  formatDate,
   formatDuration,
   formatPct,
   formatScore,
@@ -864,9 +863,7 @@ export function Leaderboard({
       <section className="leaderboard-hero page-shell" ref={heroRef}>
         <HeroAtmosphere targetRef={heroRef} />
         <div className="hero-copy hero-enter">
-          <SectionLabel index="01">
-            Your lens · {profile.name} · Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}
-          </SectionLabel>
+          <SectionLabel index="01">Your lens · {profile.name}</SectionLabel>
           <h1>
             A leaderboard
             <br />
@@ -891,7 +888,9 @@ export function Leaderboard({
           </div>
           <p className="hero-note">
             <span className="live-dot" />
-            Current lens: <b>{profile.name}</b>. Change it and the board re-ranks.
+            <span>
+              Current lens: <b>{profile.name}</b>. Change it and the board re-ranks.
+            </span>
           </p>
         </div>
         <div className="hero-instrument hero-enter-card">

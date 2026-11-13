@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ComponentType, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Box,
@@ -10,21 +11,30 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
-import { DIMENSIONS } from '../lib/benchmarks'
+import {
+  DIMENSIONS,
+  GROUP_META,
+  METRICS,
+} from '../lib/benchmarks'
 import { formatDate } from '../lib/format'
 import { useEscape, useLockBody } from '../lib/hooks'
 import { MODELS, SNAPSHOT } from '../lib/models'
 import {
+  DEFAULT_PROFILE,
+  GROUP_DIMENSIONS,
+  GROUP_ORDER,
   applyPreset,
   getPreset,
+  scoringWeights,
   type PresetId,
-  type Profile,
 } from '../lib/profiles'
-import { computeScores, type ScoreSet } from '../lib/scoring'
+import { trackEvent } from '../lib/analytics'
 import { HeroAtmosphere } from './Atmosphere'
 import { BrandMark } from './Brand'
 import { LensInstrument } from './LensInstrument'
 import { SectionLabel } from './ui'
+
+type GateStep = 'manifesto' | 'method' | 'lens'
 
 interface GateLens {
   preset: PresetId
@@ -33,7 +43,11 @@ interface GateLens {
   icon: ComponentType<{ size?: number; strokeWidth?: number }>
 }
 
-type GatePresetId = GateLens['preset']
+const STEPS: Array<{ id: GateStep; label: string }> = [
+  { id: 'manifesto', label: 'Manifesto' },
+  { id: 'method', label: 'Method' },
+  { id: 'lens', label: 'Lens' },
+]
 
 const GATE_LENSES: GateLens[] = [
   {
@@ -74,6 +88,19 @@ const GATE_LENSES: GateLens[] = [
   },
 ]
 
+function lensGroups(preset: PresetId) {
+  const profile = applyPreset(preset)
+  const weights = scoringWeights(profile)
+  return GROUP_ORDER.map((id) => ({
+    id,
+    color: GROUP_META[id].color,
+    value: GROUP_DIMENSIONS[id].reduce(
+      (sum, dimensionId) => sum + weights[dimensionId],
+      0,
+    ),
+  }))
+}
+
 export function LensGate({
   currentLens,
   onChoose,
@@ -85,37 +112,53 @@ export function LensGate({
   onSkip: () => void
   onCustom: () => void
 }) {
-  const [activePreset, setActivePreset] = useState<GatePresetId>('ship-code')
+  const [step, setStep] = useState<GateStep>('manifesto')
   const backdropRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
 
-  const previews = useMemo(() => {
-    const entries = GATE_LENSES.map((lens) => {
-      const profile = applyPreset(lens.preset)
-      return [
-        lens.preset,
-        { profile, scoreSet: computeScores(MODELS, profile) },
-      ] as const
-    })
-    return Object.fromEntries(entries) as Record<
-      GatePresetId,
-      { profile: Profile; scoreSet: ScoreSet }
-    >
-  }, [])
+  const cards = useMemo(
+    () =>
+      GATE_LENSES.map((lens) => ({
+        ...lens,
+        meta: getPreset(lens.preset),
+        groups: lensGroups(lens.preset),
+      })),
+    [],
+  )
 
-  const active = previews[activePreset]
+  const modelCount = MODELS.length
+  const dimensionCount = DIMENSIONS.length
+  const signalCount = Object.keys(METRICS).length
+  const sourceCount = SNAPSHOT.sources.length
+  const snapshotDate = formatDate(SNAPSHOT.builtAt.slice(0, 10))
+  const stepIndex = STEPS.findIndex((item) => item.id === step)
+
+  const goToStep = (next: GateStep) => {
+    setStep(next)
+    trackEvent('lens_gate_step', { step: next })
+  }
+
+  const goBack = () => {
+    const next: GateStep = step === 'lens' ? 'method' : 'manifesto'
+    goToStep(next)
+  }
 
   useLockBody(true)
-  useEscape(onSkip, true)
+  useEscape(() => {
+    if (step === 'manifesto') onSkip()
+    else goBack()
+  }, true)
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
-    const timer = window.setTimeout(() => panelRef.current?.focus(), 80)
-    return () => {
-      window.clearTimeout(timer)
-      previous?.focus()
-    }
+    return () => previous?.focus()
   }, [])
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => headingRef.current?.focus(), 80)
+    return () => window.clearTimeout(timer)
+  }, [step])
 
   const trapFocus = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Tab') return
@@ -142,111 +185,259 @@ export function LensGate({
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="lens-gate-title"
+        aria-label="Signal introduction"
         tabIndex={-1}
         onKeyDown={trapFocus}
       >
         <header className="lens-gate__top">
           <BrandMark compact />
-          <span className="lens-gate__meta">
-            Independent model index · Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}
-          </span>
-          <button type="button" className="lens-gate__skip" onClick={onSkip}>
-            Skip with {currentLens}
+          <div className="lens-gate__progress" aria-label={`Step ${stepIndex + 1} of 3`}>
+            {STEPS.map((item, index) => (
+              <span
+                key={item.id}
+                className={step === item.id ? 'is-active' : ''}
+                aria-current={step === item.id ? 'step' : undefined}
+              >
+                <b>{String(index + 1).padStart(2, '0')}</b>
+                {item.label}
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="lens-gate__skip"
+            onClick={onSkip}
+            aria-label={`Skip to the board with the ${currentLens} lens`}
+            title={`Keep the ${currentLens} lens`}
+          >
+            Skip <span className="lens-gate__skip-extra">to board</span>
             <ArrowRight size={13} />
           </button>
         </header>
 
-        <div className="lens-gate__body">
-          <div className="lens-gate__copy">
-            <SectionLabel index="00">Signal · model intelligence</SectionLabel>
-            <h1 id="lens-gate-title">
-              Every ranking is an answer.
-              <br />
-              <em>What was the question?</em>
-            </h1>
-            <p className="lens-gate__deck">
-              Signal ranks {MODELS.length} frontier models against the work you actually do. Pick a
-              lens — the board re-ranks itself around your priorities. No universal score. No hidden
-              default.
-            </p>
-            <div className="lens-gate__steps">
-              <span>
-                <b>01</b> Pick a lens
-              </span>
-              <span>
-                <b>02</b> Watch the board re-rank
-              </span>
-              <span>
-                <b>03</b> Open every claim
-              </span>
-            </div>
-          </div>
-
-          <div className="lens-gate__visual">
-            <div className="lens-gate__visual-head">
-              <span className="eyebrow">Live preview</span>
-              <span>Top three under this lens</span>
-            </div>
-            <LensInstrument
-              profile={active.profile}
-              results={active.scoreSet.results}
-              label="Preview lens"
-              note="Hover a lens to see the top three change. Choose it to set the board."
-              facts={`${MODELS.length} models · ${DIMENSIONS.length} dimensions`}
-              size="lg"
-            />
-          </div>
-        </div>
-
-        <div className="lens-gate__choices">
-          <div className="lens-gate__choices-head">
-            <span className="eyebrow">Choose what matters</span>
-            <span>Six starting points. Tune every weight later.</span>
-          </div>
-          <div className="lens-gate__grid">
-            {GATE_LENSES.map((lens) => {
-              const Icon = lens.icon
-              const preset = getPreset(lens.preset)
-              const selected = activePreset === lens.preset
-              return (
+        {step === 'manifesto' && (
+          <div className="lens-gate__body lens-gate__body--intro" key="manifesto">
+            <div className="lens-gate__copy">
+              <SectionLabel>Signal · model intelligence</SectionLabel>
+              <h1 ref={headingRef} tabIndex={-1} id="lens-gate-title">
+                There is no best model.
+                <br />
+                <em>
+                  Only the best model
+                  <br />
+                  for your work.
+                </em>
+              </h1>
+              <p className="lens-gate__deck">
+                Signal is not another benchmark. It is a lens over {modelCount} frontier models and{' '}
+                {signalCount} evidence signals, built to show its work.
+              </p>
+              <p className="lens-gate__aside">No universal score. No hidden default.</p>
+              <div className="lens-gate__actions">
                 <button
                   type="button"
-                  key={lens.preset}
-                  className={`lens-choice${selected ? ' is-active' : ''}`}
-                  onMouseEnter={() => setActivePreset(lens.preset)}
-                  onFocus={() => setActivePreset(lens.preset)}
-                  onClick={() => onChoose(lens.preset)}
-                  aria-label={`Choose the ${preset.name} lens: ${lens.job}`}
+                  className="button button--dark"
+                  onClick={() => goToStep('method')}
                 >
-                  <span className="lens-choice__head">
-                    <span className="lens-choice__icon" aria-hidden="true">
-                      <Icon size={15} />
-                    </span>
-                    <span className="lens-choice__kicker">{preset.kicker}</span>
-                  </span>
-                  <b>{lens.job}</b>
-                  <small>{lens.note}</small>
-                  <span className="lens-choice__action">
-                    Set lens
-                    <ArrowRight size={11} />
-                  </span>
+                  See how it works
+                  <ArrowRight size={15} />
                 </button>
-              )
-            })}
+              </div>
+              <div className="lens-gate__sources" aria-label="Evidence sources">
+                <span>Built on</span>
+                <span>Artificial Analysis</span>
+                <span>LMArena</span>
+                <span>DesignArena</span>
+                <span>GDPx</span>
+                <span>AfterQuery</span>
+              </div>
+            </div>
+            <div className="lens-gate__visual">
+              <LensInstrument
+                profile={{ ...DEFAULT_PROFILE, name: 'Your lens' }}
+                results={[]}
+                showTop={false}
+                label="A lens, not a ranking"
+                subline="The question comes first."
+                note="The lens decides what counts. The board never exists without one."
+                facts={`${modelCount} models · ${dimensionCount} dimensions · ${sourceCount} sources`}
+                size="lg"
+              />
+            </div>
           </div>
-          <div className="lens-gate__foot">
-            <span>
-              {MODELS.length} models · {DIMENSIONS.length} dimensions · 58 endpoints · Snapshot{' '}
-              {formatDate(SNAPSHOT.builtAt.slice(0, 10))}
-            </span>
-            <button type="button" className="lens-gate__custom" onClick={onCustom}>
-              <Sparkles size={13} />
-              Build a custom lens
-              <ArrowRight size={12} />
-            </button>
+        )}
+
+        {step === 'method' && (
+          <div className="lens-gate__body lens-gate__body--method" key="method">
+            <div className="lens-gate__copy">
+              <SectionLabel>How Signal works</SectionLabel>
+              <h2 ref={headingRef} tabIndex={-1} id="lens-gate-method-title">
+                A score is a claim.
+                <br />
+                <em>We show the claim.</em>
+              </h2>
+              <p className="lens-gate__deck">
+                Signal does not add another leaderboard. It gives you a lens over evidence that
+                already exists — and shows every step from source to score.
+              </p>
+              <div className="lens-gate__proofs">
+                <div>
+                  <span className="lens-gate__proof-mark" aria-hidden="true" />
+                  <h3>Your lens</h3>
+                  <p>Capability, human preference and practicality. Set the mix; the board re-ranks.</p>
+                </div>
+                <div>
+                  <span className="lens-gate__proof-mark" aria-hidden="true" />
+                  <h3>Every claim</h3>
+                  <p>Open the formula, source, sample and date behind any score.</p>
+                </div>
+                <div>
+                  <span className="lens-gate__proof-mark" aria-hidden="true" />
+                  <h3>The gaps</h3>
+                  <p>Missing evidence stays missing, with a penalty you can inspect.</p>
+                </div>
+              </div>
+              <div className="lens-gate__actions">
+                <button
+                  type="button"
+                  className="button button--dark"
+                  onClick={() => goToStep('lens')}
+                >
+                  Choose your lens
+                  <ArrowRight size={15} />
+                </button>
+                <button type="button" className="text-button" onClick={() => goToStep('manifesto')}>
+                  <ArrowLeft size={12} />
+                  Back
+                </button>
+              </div>
+            </div>
+            <div className="lens-gate__anatomy">
+              <div className="gate-anatomy">
+                <div className="gate-anatomy__head">
+                  <span className="eyebrow">The score, opened</span>
+                  <span>Example anatomy</span>
+                </div>
+                <div className="gate-anatomy__flow">
+                  <div className="gate-anatomy__node">
+                    <span className="gate-anatomy__kicker">01 · Evidence</span>
+                    <b>{signalCount} signals</b>
+                    <small>AA · LMArena · DesignArena · GDPx · AfterQuery</small>
+                  </div>
+                  <span className="gate-anatomy__connector" aria-hidden="true">↓</span>
+                  <div className="gate-anatomy__node">
+                    <span className="gate-anatomy__kicker">02 · Your lens</span>
+                    <b>Capability · Human · Practical</b>
+                    <div className="gate-anatomy__weights" aria-hidden="true">
+                      <i style={{ width: '43%', background: GROUP_META.capability.color }} />
+                      <i style={{ width: '25%', background: GROUP_META.human.color }} />
+                      <i style={{ width: '32%', background: GROUP_META.operations.color }} />
+                    </div>
+                    <small>Every weight is editable.</small>
+                  </div>
+                  <span className="gate-anatomy__connector" aria-hidden="true">↓</span>
+                  <div className="gate-anatomy__node">
+                    <span className="gate-anatomy__kicker">03 · Weighted percentile</span>
+                    <b>Scored against the {modelCount}-model cohort</b>
+                  </div>
+                  <span className="gate-anatomy__connector" aria-hidden="true">↓</span>
+                  <div className="gate-anatomy__node gate-anatomy__node--penalty">
+                    <span className="gate-anatomy__kicker">04 · Coverage adjustment</span>
+                    <b>Missing data is shown, not zeroed</b>
+                  </div>
+                </div>
+                <div className="gate-anatomy__result">
+                  <span>Signal score</span>
+                  <b>+ receipt</b>
+                </div>
+                <p className="gate-anatomy__foot">Every input opens to its source, sample and date.</p>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
+
+        {step === 'lens' && (
+          <div className="lens-gate__body lens-gate__body--lens" key="lens">
+            <div className="lens-gate__copy lens-gate__copy--wide">
+              <SectionLabel>Set the question</SectionLabel>
+              <h2 ref={headingRef} tabIndex={-1} id="lens-gate-lens-title">
+                What kind of work do you do?
+              </h2>
+              <p className="lens-gate__deck">
+                Pick a starting lens. Every weight is editable later; the board will re-rank around
+                it.
+              </p>
+              <div className="lens-gate__legend">
+                <span>
+                  <i style={{ background: GROUP_META.capability.color }} aria-hidden="true" />
+                  Capability
+                </span>
+                <span>
+                  <i style={{ background: GROUP_META.human.color }} aria-hidden="true" />
+                  Human
+                </span>
+                <span>
+                  <i style={{ background: GROUP_META.operations.color }} aria-hidden="true" />
+                  Practical
+                </span>
+              </div>
+            </div>
+            <div className="lens-gate__grid">
+              {cards.map((card) => {
+                const Icon = card.icon
+                return (
+                  <button
+                    type="button"
+                    key={card.preset}
+                    className="lens-choice"
+                    onClick={() => onChoose(card.preset)}
+                    aria-label={`Choose the ${card.meta.name} lens: ${card.job}`}
+                  >
+                    <span className="lens-choice__head">
+                      <span className="lens-choice__icon" aria-hidden="true">
+                        <Icon size={15} />
+                      </span>
+                      <span className="lens-choice__kicker">{card.meta.kicker}</span>
+                    </span>
+                    <b>{card.job}</b>
+                    <small>{card.note}</small>
+                    <span className="lens-choice__weights" aria-hidden="true">
+                      {card.groups.map((group) => (
+                        <i
+                          key={group.id}
+                          style={{ width: `${group.value}%`, background: group.color }}
+                        />
+                      ))}
+                    </span>
+                    <span className="lens-choice__action">
+                      Set lens
+                      <ArrowRight size={11} />
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+            <div className="lens-gate__foot">
+              <button type="button" className="lens-gate__custom" onClick={onCustom}>
+                <Sparkles size={13} />
+                Build a custom lens
+                <ArrowRight size={12} />
+              </button>
+              <button type="button" className="text-button" onClick={() => goToStep('method')}>
+                <ArrowLeft size={12} />
+                Back
+              </button>
+            </div>
+          </div>
+        )}
+
+        <footer className="lens-gate__meta-foot">
+          <span>
+            {modelCount} models · {signalCount} signals · {sourceCount} sources · Snapshot{' '}
+            {snapshotDate}
+          </span>
+          <span>No universal score. Every rank is conditional.</span>
+        </footer>
       </div>
     </div>
   )
