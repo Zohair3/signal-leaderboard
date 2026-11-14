@@ -23,6 +23,7 @@ export type DimensionGroup = 'capability' | 'human' | 'operations'
 export type MetricKind =
   | 'public'
   | 'controlled'
+  | 'independent'
   | 'human'
   | 'provider'
   | 'price'
@@ -120,7 +121,7 @@ export const BENCHMARK_TIERS: Record<
  * private-only lens keeps these and drops public benchmarks, human votes,
  * list prices and model specs.
  */
-const PRIVATE_METRIC_KINDS = new Set<MetricKind>(['controlled', 'provider', 'modeled'])
+const PRIVATE_METRIC_KINDS = new Set<MetricKind>(['controlled', 'independent', 'provider', 'modeled'])
 
 export function isPrivateMetric(metric: MetricDef): boolean {
   return PRIVATE_METRIC_KINDS.has(metric.kind)
@@ -138,6 +139,13 @@ export const PROVENANCE: Record<MetricKind, ProvenanceMeta> = {
     short: 'AA-run',
     tone: 'violet',
     description: 'An evaluation run by Artificial Analysis with its own harness or held-out task set.',
+  },
+  independent: {
+    label: 'Independent evaluation',
+    short: 'Independent',
+    tone: 'violet',
+    description:
+      'A held-out evaluation published by an independent lab, not Artificial Analysis or a model provider.',
   },
   human: {
     label: 'Human vote',
@@ -195,6 +203,7 @@ const DESIGN_ARENA_GAME =
   'https://www.designarena.ai/leaderboard?section=game-dev&board=game-dev'
 const DESIGN_ARENA_3D =
   'https://www.designarena.ai/leaderboard?section=3d&board=3d-design'
+const GAMEFEEL = 'https://kodasdream.github.io/gamefeel-benchmark/'
 
 function clamp01(value: number): number {
   return Math.max(0, Math.min(1, value))
@@ -689,7 +698,7 @@ export const METRICS: Record<string, MetricDef> = {
     description:
       'Agentic tasks that require cross-referencing local files with live web evidence. Scored as pass^3, the share of tasks where all three attempts receive full credit.',
     path: 'scores.crossSearch',
-    kind: 'controlled',
+    kind: 'independent',
     source: 'AfterQuery CrossSearch',
     sourceUrl: 'https://www.afterquery.com/blog/crosssearch',
     unit: 'percent',
@@ -970,6 +979,28 @@ export const METRICS: Record<string, MetricDef> = {
     released: '2026',
     caveat:
       'Preference is not correctness. Style, verbosity and prompt distribution can all move the rating.',
+  },
+  gamefeel: {
+    id: 'gamefeel',
+    dimension: 'design',
+    label: 'GameFeel v1.5',
+    shortLabel: 'GameFeel',
+    benchmark: 'GameFeel Benchmark v1.5',
+    description:
+      'Each model adds content and balance changes to 12 unpublished games, scored on coding, gamefeel, creativity and reverse-evaluation. This is the overall v1.5 average out of 100.',
+    path: 'scores.gamefeel',
+    kind: 'independent',
+    source: 'GameFeel Benchmark v1.5',
+    sourceUrl: GAMEFEEL,
+    unit: 'percent',
+    better: 'higher',
+    sample: '12 unpublished games · 7 areas',
+    weight: 0.12,
+    tier: 'specialist',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      '9/33 coverage in this snapshot. Only exact effort matches and base-name Max rows are mapped; Fable 5.2 High and Gemini 4 Hydrogen High are not mapped because this cohort uses Xhigh. Missing models stay unrated. A thin specialist design signal; do not over-weight it.',
   },
   'designarena-overall': {
     id: 'designarena-overall',
@@ -1703,8 +1734,8 @@ export const DIMENSIONS: DimensionDef[] = [
     label: 'Design',
     shortLabel: 'Design',
     description:
-      'Human preference for generated websites, web apps, full-stack builds, games and 3D scenes.',
-    question: 'Does the output look and work like something a person would choose?',
+      'Human preference and game-development evaluation for generated websites, web apps, full-stack builds, games and 3D scenes.',
+    question: 'Does the output look, play and work like something a person would choose?',
     group: 'human',
     color: '#8a5a83',
     metrics: [
@@ -1714,6 +1745,7 @@ export const DIMENSIONS: DimensionDef[] = [
       'designarena-fullstack',
       'designarena-game',
       'designarena-3d',
+      'gamefeel',
     ],
   },
   {

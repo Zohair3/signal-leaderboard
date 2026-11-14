@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-13T12:00:00.000Z",
+  "builtAt": "2026-11-14T12:00:00.000Z",
   "modelCount": 33,
   "withArena": 22,
   "withProviders": 4,
@@ -94,6 +94,12 @@
       "url": "https://www.afterquery.com/blog/crosssearch",
       "snapshot": "2026-11-12",
       "license": "AfterQuery terms"
+    },
+    {
+      "name": "GameFeel Benchmark v1.5",
+      "url": "https://kodasdream.github.io/gamefeel-benchmark/",
+      "snapshot": "2026-11-13",
+      "license": "GameFeel public data"
     }
   ],
   "coverage": {

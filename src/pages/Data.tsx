@@ -106,6 +106,11 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
     covers: `${MODELS.filter((model) => model.scores.crossSearch != null).length} models · 100 tasks · pass^3`,
     note: 'Independent AfterQuery evaluation. Only exact published model names are mapped; unmatched models stay unrated, and a measured 0% is retained.',
   },
+  'GameFeel Benchmark v1.5': {
+    role: 'Game development creativity, balance and coding on 12 unpublished games',
+    covers: `${MODELS.filter((model) => model.scores.gamefeel != null).length} models · 12 games · 7 areas`,
+    note: 'The overall v1.5 average out of 100. Only exact effort matches and base-name Max rows are mapped; Fable 5.2 High and Gemini 4 Hydrogen High are excluded because this cohort uses Xhigh. Missing models stay unrated.',
+  },
   'Arena text leaderboard (style-controlled)': {
     role: 'Human preference ratings and category Elo',
     covers: `${SNAPSHOT.coverage.arena} models`,
@@ -554,6 +559,7 @@ function BenchmarkCatalog({ initialQuery = '' }: { initialQuery?: string }) {
             <option value="all">All classes</option>
             <option value="public">Public benchmark</option>
             <option value="controlled">Controlled evaluation</option>
+            <option value="independent">Independent evaluation</option>
             <option value="human">Human vote</option>
             <option value="provider">Provider telemetry</option>
             <option value="price">List price</option>
@@ -957,7 +963,7 @@ export function Data({
           </div>
           <span className="data-freshness">
             <span className="live-dot" />
-            Snapshot frozen 10 Nov 2026
+            Snapshot frozen 14 Nov 2026
           </span>
         </div>
         <div className="source-grid">
@@ -1304,7 +1310,7 @@ export function Data({
           Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} models ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
           matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
-          licensing and reuse terms. Last full source snapshot: 13 November 2026.
+          licensing and reuse terms. Last full source snapshot: 14 November 2026.
         </span>
       </div>
     </div>

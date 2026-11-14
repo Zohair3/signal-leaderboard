@@ -97,6 +97,7 @@ export interface ModelScores {
   personality: PersonalityScores | null
   opennessIndex: number | null
   crossSearch: number | null
+  gamefeel: number | null
   designArena: DesignArenaScores
 }
 
