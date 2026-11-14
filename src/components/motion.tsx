@@ -44,7 +44,7 @@ export function ScrollProgress() {
 export function CountUp({
   value,
   format,
-  duration = 760,
+  duration = 560,
   className,
 }: {
   value: number

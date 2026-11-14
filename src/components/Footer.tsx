@@ -31,12 +31,12 @@ export function Footer() {
           </div>
           <div className="site-footer__col">
             <span className="footer-label">Explore</span>
-            <a href="#/">Leaderboard</a>
-            <a href="#/lens">Lens &amp; benchmarks</a>
-            <a href="#/compare">Compare models</a>
-            <a href="#/harnesses">Harnesses</a>
-            <a href="#/method">Method</a>
-            <a href="#/data">Data &amp; sources</a>
+            <a href="/">Leaderboard</a>
+            <a href="/lens">Lens &amp; benchmarks</a>
+            <a href="/compare">Compare models</a>
+            <a href="/harnesses">Harnesses</a>
+            <a href="/method">Method</a>
+            <a href="/data">Data &amp; sources</a>
           </div>
           <div className="site-footer__col">
             <span className="footer-label">Evidence</span>
@@ -54,7 +54,7 @@ export function Footer() {
               <br />
               {SNAPSHOT.modelCount} models · {SNAPSHOT.sources.length} sources.
             </p>
-            <a href="#/method" className="text-link">
+            <a href="/method" className="text-link">
               Read the limitations
               <ArrowUpRight size={12} />
             </a>

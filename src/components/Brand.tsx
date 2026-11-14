@@ -1,6 +1,6 @@
 export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
-    <a className={`brand${compact ? ' brand--compact' : ''}`} href="#/">
+    <a className={`brand${compact ? ' brand--compact' : ''}`} href="/">
       <span className="brand__mark" aria-hidden="true">
         <svg viewBox="0 0 38 26" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path

@@ -220,11 +220,11 @@ export function Harnesses() {
             paying the meter. This page compares the published plans, credits and BYOK paths.
           </p>
           <div className="page-hero__actions">
-            <a href="#/method" className="button button--ghost">
+            <a href="/method" className="button button--ghost">
               <Info size={14} />
               How Signal handles costs
             </a>
-            <a href="#/data" className="button button--ghost">
+            <a href="/data" className="button button--ghost">
               <Server size={14} />
               Data provenance
             </a>
