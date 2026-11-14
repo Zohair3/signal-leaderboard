@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-14T12:00:00.000Z",
+  "builtAt": "2026-11-14T18:00:00.000Z",
   "modelCount": 33,
   "withArena": 22,
   "withProviders": 4,
@@ -100,6 +100,18 @@
       "url": "https://kodasdream.github.io/gamefeel-benchmark/",
       "snapshot": "2026-11-13",
       "license": "GameFeel public data"
+    },
+    {
+      "name": "LiveBench 2.0",
+      "url": "https://livebench.ai/",
+      "snapshot": "2026-11-06",
+      "license": "LiveBench public data"
+    },
+    {
+      "name": "FrontierMemory v1.1",
+      "url": "https://www.frontiermemory.com/",
+      "snapshot": "2026-11-13",
+      "license": "FrontierMemory public data"
     }
   ],
   "coverage": {

@@ -70,6 +70,20 @@
         "fullstack": null,
         "game": null,
         "threeD": null
+      },
+      "frontierMemory": 0.711,
+      "vialsScore": 0.639751552795031,
+      "mkaClimbWsr": 0.5434311169966699,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.835,
+        "longAgentic": 0.727,
+        "coding": 0.91,
+        "reasoning": 0.906,
+        "browser": 0.8,
+        "dataAnalysis": 0.865,
+        "research": 0.925,
+        "design": 0.802
       }
     },
     "cyberDetail": null,
@@ -306,6 +320,20 @@
         "fullstack": 1415,
         "game": 1429,
         "threeD": 1461
+      },
+      "frontierMemory": 0.733,
+      "vialsScore": 0.6149068322981367,
+      "mkaClimbWsr": 0.5301120328350177,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.834,
+        "longAgentic": 0.728,
+        "coding": 0.871,
+        "reasoning": 0.922,
+        "browser": 0.884,
+        "dataAnalysis": 0.803,
+        "research": 0.889,
+        "design": 0.833
       }
     },
     "cyberDetail": {
@@ -551,6 +579,20 @@
         "fullstack": 1346,
         "game": 1465,
         "threeD": 1505
+      },
+      "frontierMemory": null,
+      "vialsScore": 0.6273291925465838,
+      "mkaClimbWsr": 0.5024483143341066,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.845,
+        "longAgentic": 0.756,
+        "coding": 0.875,
+        "reasoning": 0.927,
+        "browser": 0.913,
+        "dataAnalysis": 0.83,
+        "research": 0.906,
+        "design": 0.8
       }
     },
     "cyberDetail": {
@@ -796,6 +838,20 @@
         "fullstack": null,
         "game": 1408,
         "threeD": 1426
+      },
+      "frontierMemory": 0.511,
+      "vialsScore": 0.5900621118012422,
+      "mkaClimbWsr": 0.47715669949990014,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.814,
+        "longAgentic": 0.656,
+        "coding": 0.821,
+        "reasoning": 0.926,
+        "browser": 0.933,
+        "dataAnalysis": 0.827,
+        "research": 0.9,
+        "design": 0.796
       }
     },
     "cyberDetail": null,
@@ -1034,6 +1090,20 @@
         "fullstack": null,
         "game": 1395,
         "threeD": 1398
+      },
+      "frontierMemory": null,
+      "vialsScore": 0.5962732919254659,
+      "mkaClimbWsr": 0.5199259979111622,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.77,
+        "longAgentic": 0.634,
+        "coding": 0.772,
+        "reasoning": 0.916,
+        "browser": 0.893,
+        "dataAnalysis": 0.595,
+        "research": 0.88,
+        "design": 0.813
       }
     },
     "cyberDetail": null,
@@ -1263,6 +1333,20 @@
         "fullstack": null,
         "game": 1329,
         "threeD": 1303
+      },
+      "frontierMemory": 0.467,
+      "vialsScore": 0.6024844720496895,
+      "mkaClimbWsr": 0.43755021366952485,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.788,
+        "longAgentic": 0.562,
+        "coding": 0.892,
+        "reasoning": 0.887,
+        "browser": 0.931,
+        "dataAnalysis": 0.823,
+        "research": 0.791,
+        "design": 0.797
       }
     },
     "cyberDetail": null,
@@ -1398,6 +1482,20 @@
         "fullstack": null,
         "game": 1407,
         "threeD": 1431
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
       }
     },
     "cyberDetail": null,
@@ -1635,6 +1733,20 @@
         "fullstack": 1311,
         "game": 1368,
         "threeD": 1391
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.84,
+        "longAgentic": 0.742,
+        "coding": 0.897,
+        "reasoning": 0.917,
+        "browser": 0.898,
+        "dataAnalysis": 0.803,
+        "research": 0.885,
+        "design": 0.816
       }
     },
     "cyberDetail": {
@@ -1880,6 +1992,20 @@
         "fullstack": 1334,
         "game": 1404,
         "threeD": 1441
+      },
+      "frontierMemory": 0.556,
+      "vialsScore": 0.453416149068323,
+      "mkaClimbWsr": 0.43859188154676043,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.687,
+        "longAgentic": 0.387,
+        "coding": 0.678,
+        "reasoning": 0.911,
+        "browser": 0.759,
+        "dataAnalysis": 0.791,
+        "research": 0.821,
+        "design": 0.737
       }
     },
     "cyberDetail": {
@@ -2030,6 +2156,20 @@
         "fullstack": null,
         "game": 1407,
         "threeD": 1431
+      },
+      "frontierMemory": 0.489,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.707,
+        "longAgentic": 0.462,
+        "coding": 0.749,
+        "reasoning": 0.906,
+        "browser": 0.6,
+        "dataAnalysis": 0.816,
+        "research": 0.93,
+        "design": 0.709
       }
     },
     "cyberDetail": null,
@@ -2268,6 +2408,20 @@
         "fullstack": null,
         "game": 1313,
         "threeD": 1327
+      },
+      "frontierMemory": 0.689,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.689,
+        "longAgentic": 0.479,
+        "coding": 0.776,
+        "reasoning": 0.824,
+        "browser": 0.695,
+        "dataAnalysis": 0.531,
+        "research": 0.843,
+        "design": 0.793
       }
     },
     "cyberDetail": null,
@@ -2506,6 +2660,20 @@
         "fullstack": null,
         "game": 1309,
         "threeD": 1254
+      },
+      "frontierMemory": 0.378,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.679,
+        "longAgentic": 0.453,
+        "coding": 0.731,
+        "reasoning": 0.827,
+        "browser": 0.493,
+        "dataAnalysis": 0.769,
+        "research": 0.895,
+        "design": 0.75
       }
     },
     "cyberDetail": {
@@ -2751,6 +2919,20 @@
         "fullstack": 1290,
         "game": 1308,
         "threeD": 1322
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.609,
+        "longAgentic": 0.266,
+        "coding": 0.609,
+        "reasoning": 0.882,
+        "browser": 0.494,
+        "dataAnalysis": 0.784,
+        "research": 0.728,
+        "design": 0.766
       }
     },
     "cyberDetail": null,
@@ -2989,6 +3171,20 @@
         "fullstack": null,
         "game": 1324,
         "threeD": 1346
+      },
+      "frontierMemory": 0.711,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.703,
+        "longAgentic": 0.388,
+        "coding": 0.804,
+        "reasoning": 0.891,
+        "browser": 0.672,
+        "dataAnalysis": 0.795,
+        "research": 0.786,
+        "design": 0.798
       }
     },
     "cyberDetail": {
@@ -3587,6 +3783,20 @@
         "fullstack": null,
         "game": 1293,
         "threeD": 1304
+      },
+      "frontierMemory": 0.689,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
       }
     },
     "cyberDetail": {
@@ -4249,6 +4459,20 @@
         "fullstack": 1227,
         "game": 1298,
         "threeD": 1279
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.573,
+        "longAgentic": 0.165,
+        "coding": 0.733,
+        "reasoning": 0.893,
+        "browser": 0.451,
+        "dataAnalysis": 0.54,
+        "research": 0.794,
+        "design": 0.697
       }
     },
     "cyberDetail": {
@@ -4494,6 +4718,20 @@
         "fullstack": null,
         "game": 1309,
         "threeD": 1322
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.661,
+        "longAgentic": 0.364,
+        "coding": 0.645,
+        "reasoning": 0.796,
+        "browser": 0.773,
+        "dataAnalysis": 0.723,
+        "research": 0.848,
+        "design": 0.743
       }
     },
     "cyberDetail": {
@@ -4730,6 +4968,20 @@
         "fullstack": null,
         "game": 1305,
         "threeD": 1324
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
       }
     },
     "cyberDetail": null,
@@ -4873,6 +5125,20 @@
         "fullstack": null,
         "game": 1308,
         "threeD": 1321
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.637,
+        "longAgentic": 0.257,
+        "coding": 0.688,
+        "reasoning": 0.829,
+        "browser": 0.806,
+        "dataAnalysis": 0.714,
+        "research": 0.767,
+        "design": 0.712
       }
     },
     "cyberDetail": null,
@@ -5016,6 +5282,20 @@
         "fullstack": null,
         "game": null,
         "threeD": null
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.549,
+        "longAgentic": 0.194,
+        "coding": 0.676,
+        "reasoning": 0.838,
+        "browser": 0.248,
+        "dataAnalysis": 0.635,
+        "research": 0.755,
+        "design": 0.708
       }
     },
     "cyberDetail": {
@@ -5260,6 +5540,20 @@
         "fullstack": 1148,
         "game": 1255,
         "threeD": 1197
+      },
+      "frontierMemory": 0.289,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.604,
+        "longAgentic": 0.247,
+        "coding": 0.708,
+        "reasoning": 0.818,
+        "browser": 0.703,
+        "dataAnalysis": 0.734,
+        "research": 0.485,
+        "design": 0.761
       }
     },
     "cyberDetail": {
@@ -5496,6 +5790,20 @@
         "fullstack": null,
         "game": 1218,
         "threeD": 1238
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.603,
+        "longAgentic": 0.247,
+        "coding": 0.794,
+        "reasoning": 0.852,
+        "browser": 0.174,
+        "dataAnalysis": 0.766,
+        "research": 0.803,
+        "design": 0.763
       }
     },
     "cyberDetail": {
@@ -5757,6 +6065,20 @@
         "fullstack": null,
         "game": 1254,
         "threeD": 1259
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.485,
+        "longAgentic": 0.121,
+        "coding": 0.551,
+        "reasoning": 0.737,
+        "browser": 0.262,
+        "dataAnalysis": 0.602,
+        "research": 0.827,
+        "design": 0.581
       }
     },
     "cyberDetail": null,
@@ -5900,6 +6222,20 @@
         "fullstack": null,
         "game": null,
         "threeD": null
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.54,
+        "longAgentic": 0.159,
+        "coding": 0.693,
+        "reasoning": 0.8,
+        "browser": 0.242,
+        "dataAnalysis": 0.766,
+        "research": 0.613,
+        "design": 0.724
       }
     },
     "cyberDetail": {
@@ -6290,6 +6626,20 @@
         "fullstack": null,
         "game": null,
         "threeD": null
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
       }
     },
     "cyberDetail": null,
@@ -6433,6 +6783,20 @@
         "fullstack": null,
         "game": 1198,
         "threeD": 1128
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
       }
     },
     "cyberDetail": {
@@ -6678,6 +7042,20 @@
         "fullstack": null,
         "game": 1103,
         "threeD": 1120
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.47,
+        "longAgentic": 0.12,
+        "coding": 0.541,
+        "reasoning": 0.746,
+        "browser": 0.216,
+        "dataAnalysis": 0.646,
+        "research": 0.671,
+        "design": 0.6
       }
     },
     "cyberDetail": null,
@@ -6916,6 +7294,20 @@
         "fullstack": null,
         "game": 1160,
         "threeD": 1144
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.443,
+        "longAgentic": 0.098,
+        "coding": 0.487,
+        "reasoning": 0.783,
+        "browser": 0.12,
+        "dataAnalysis": 0.728,
+        "research": 0.603,
+        "design": 0.552
       }
     },
     "cyberDetail": null,
@@ -7145,6 +7537,20 @@
         "fullstack": null,
         "game": null,
         "threeD": null
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.849,
+        "longAgentic": 0.829,
+        "coding": 0.792,
+        "reasoning": 0.888,
+        "browser": 0.869,
+        "dataAnalysis": 0.815,
+        "research": 0.945,
+        "design": 0.851
       }
     },
     "cyberDetail": null,
@@ -7279,6 +7685,20 @@
         "fullstack": null,
         "game": null,
         "threeD": null
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
       }
     },
     "cyberDetail": null,
@@ -7405,6 +7825,20 @@
         "fullstack": null,
         "game": 1329,
         "threeD": 1374
+      },
+      "frontierMemory": 0.422,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
       }
     },
     "cyberDetail": null,
@@ -7539,6 +7973,20 @@
         "fullstack": null,
         "game": 1423,
         "threeD": 1453
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
       }
     },
     "cyberDetail": null,
@@ -7674,6 +8122,20 @@
         "fullstack": null,
         "game": null,
         "threeD": null
+      },
+      "frontierMemory": 0.644,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": 0.77,
+        "longAgentic": 0.618,
+        "coding": 0.785,
+        "reasoning": 0.886,
+        "browser": 0.771,
+        "dataAnalysis": 0.832,
+        "research": 0.868,
+        "design": 0.773
       }
     },
     "cyberDetail": null,

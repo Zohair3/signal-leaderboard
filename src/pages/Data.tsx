@@ -91,6 +91,11 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
     covers: `${MODELS.length} models · 40+ benchmark signals`,
     note: 'A third-party composite and evaluation suite. Normalised here; never re-labelled as our own test.',
   },
+  'Artificial Analysis expanded benchmark suite': {
+    role: 'Additional AA evaluations outside the Intelligence Index',
+    covers: '11–31 models depending on evaluation',
+    note: 'HealthBench, MLCR-AA, VIALS-AA and MKA are scored. IFBench and Global-MMLU-Lite are display-only because AA publishes no rows for this cohort. AA runs or collects each evaluation; the harness is theirs.',
+  },
   'Artificial Analysis Cyber Index v1': {
     role: 'Cyber Index and its three sub-benchmarks',
     covers: `${SNAPSHOT.coverage.cyber} models`,
@@ -110,6 +115,16 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
     role: 'Game development creativity, balance and coding on 12 unpublished games',
     covers: `${MODELS.filter((model) => model.scores.gamefeel != null).length} models · 12 games · 7 areas`,
     note: 'The overall v1.5 average out of 100. Only exact effort matches and base-name Max rows are mapped; Fable 5.2 High and Gemini 4 Hydrogen High are excluded because this cohort uses Xhigh. Missing models stay unrated.',
+  },
+  'LiveBench 2.0': {
+    role: 'Agentic, coding, reasoning, browser, data-analysis, research and design suites',
+    covers: `${MODELS.filter((model) => model.scores.livebench.overall != null).length} models · 7 suites`,
+    note: '6 November 2026 release. Only exact model configurations are mapped. Overall is LiveBench’s weighted mean: long agentic 2×, coding and design 1.5×, the rest 1×.',
+  },
+  'FrontierMemory v1.1': {
+    role: 'Memory generation from past agent trajectories, scored by downstream task solve rate',
+    covers: `${MODELS.filter((model) => model.scores.frontierMemory != null).length} models · 15 tasks · 3 runs`,
+    note: 'Letta-run benchmark. Only exact effort matches are mapped; Fable 5.2 and Inkling 2 Small are Xhigh here while the source rows are Max, so they stay unrated. Kimi K3 and Gemini 4 Argon are not in this cohort.',
   },
   'Arena text leaderboard (style-controlled)': {
     role: 'Human preference ratings and category Elo',

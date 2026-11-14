@@ -59,6 +59,17 @@ export interface DesignArenaScores {
   threeD: number | null
 }
 
+export interface LiveBenchScores {
+  overall: number | null
+  longAgentic: number | null
+  coding: number | null
+  reasoning: number | null
+  browser: number | null
+  dataAnalysis: number | null
+  research: number | null
+  design: number | null
+}
+
 export interface ModelScores {
   hleDiamond: number | null
   critptHard: number | null
@@ -87,6 +98,9 @@ export interface ModelScores {
   lcr: number | null
   healthbench: number | null
   healthbenchProfessional: number | null
+  vialsScore: number | null
+  mkaClimbWsr: number | null
+  globalMmluLite: number | null
   aa3dElo: number | null
   code2videoElo: number | null
   mmmuPro: number | null
@@ -98,7 +112,9 @@ export interface ModelScores {
   opennessIndex: number | null
   crossSearch: number | null
   gamefeel: number | null
+  frontierMemory: number | null
   designArena: DesignArenaScores
+  livebench: LiveBenchScores
 }
 
 export interface CyberDetail {
