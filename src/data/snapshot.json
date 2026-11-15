@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-14T18:00:00.000Z",
+  "builtAt": "2026-11-15T12:00:00.000Z",
   "modelCount": 33,
   "withArena": 22,
   "withProviders": 4,
@@ -112,6 +112,24 @@
       "url": "https://www.frontiermemory.com/",
       "snapshot": "2026-11-13",
       "license": "FrontierMemory public data"
+    },
+    {
+      "name": "Xplore RWE-bench",
+      "url": "https://xplore.ai/rwe-bench",
+      "snapshot": "2026-11-12",
+      "license": "Xplore RWE-bench public data"
+    },
+    {
+      "name": "Andon Labs Vending-Bench 2",
+      "url": "https://andonlabs.com/evals/vending-bench-2",
+      "snapshot": "2026-11-10",
+      "license": "Andon Labs public data"
+    },
+    {
+      "name": "Scale Labs MCP Atlas",
+      "url": "https://labs.scale.com/leaderboard/mcp_atlas",
+      "snapshot": "2026-11-06",
+      "license": "Scale Labs public data"
     }
   ],
   "coverage": {

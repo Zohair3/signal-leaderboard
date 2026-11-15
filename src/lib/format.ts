@@ -36,12 +36,17 @@ export function formatElo(value: number | null | undefined): string {
 }
 
 export function formatUsd(value: number | null | undefined, precise = false): string {
-  if (value == null || !Number.isFinite(value)) return '—'
+  if (value == null || !Number.isFinite(value)) return '-'
   if (value === 0) return '$0'
-  if (value < 0.01) return `$${value.toFixed(3)}`
-  if (value < 1) return `$${value.toFixed(precise ? 3 : 2)}`
-  if (value < 10) return `$${value.toFixed(precise ? 2 : 2)}`
-  return `$${value.toFixed(precise ? 1 : 1)}`
+  const sign = value < 0 ? '-' : ''
+  const abs = Math.abs(value)
+  if (abs >= 1000) {
+    return `${sign}$${abs.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
+  }
+  if (abs < 0.01) return `${sign}$${abs.toFixed(3)}`
+  if (abs < 1) return `${sign}$${abs.toFixed(precise ? 3 : 2)}`
+  if (abs < 10) return `${sign}$${abs.toFixed(2)}`
+  return `${sign}$${abs.toFixed(precise ? 1 : 1)}`
 }
 
 export function formatSpeed(value: number | null | undefined): string {

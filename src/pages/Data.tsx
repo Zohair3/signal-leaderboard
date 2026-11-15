@@ -126,6 +126,21 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
     covers: `${MODELS.filter((model) => model.scores.frontierMemory != null).length} models · 15 tasks · 3 runs`,
     note: 'Letta-run benchmark. Only exact effort matches are mapped; Fable 5.2 and Inkling 2 Small are Xhigh here while the source rows are Max, so they stay unrated. Kimi K3 and Gemini 4 Argon are not in this cohort.',
   },
+  'Xplore RWE-bench': {
+    role: 'Real-world mechanical, electrical and aerospace engineering tasks',
+    covers: `${MODELS.filter((model) => model.scores.rweBench != null).length} models · 20 tasks · 3 domains`,
+    note: 'Xplore’s native harness at max effort, graded by deterministic verifiers with no LLM judge. Only exact effort matches are mapped; Fable 5.2 and Qwen3.8 Max stay unrated because their source rows do not match this cohort’s effort.',
+  },
+  'Andon Labs Vending-Bench 2': {
+    role: 'Long-horizon business management in a simulated vending machine company',
+    covers: `${MODELS.filter((model) => model.scores.vendingBench2 != null).length} models · 1 simulated year`,
+    note: 'Mean final bank balance after one year; higher is better. Negative balances are retained. The supplier simulation and harness are Andon Labs’ own.',
+  },
+  'Scale Labs MCP Atlas': {
+    role: 'Multi-step tool use across real Model Context Protocol servers',
+    covers: `${MODELS.filter((model) => model.scores.mcpAtlas != null).length} models · 1,000 tasks · 36 servers`,
+    note: 'Scale Labs’ default-configuration pass rate. Only exact published rows are mapped; Muse Spark Open is not mapped because Scale publishes Muse Spark and Muse Spark 1.1.',
+  },
   'Arena text leaderboard (style-controlled)': {
     role: 'Human preference ratings and category Elo',
     covers: `${SNAPSHOT.coverage.arena} models`,
@@ -978,7 +993,7 @@ export function Data({
           </div>
           <span className="data-freshness">
             <span className="live-dot" />
-            Snapshot frozen 14 Nov 2026
+            Snapshot frozen 15 Nov 2026
           </span>
         </div>
         <div className="source-grid">
@@ -1325,7 +1340,7 @@ export function Data({
           Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} models ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
           matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
-          licensing and reuse terms. Last full source snapshot: 14 November 2026.
+          licensing and reuse terms. Last full source snapshot: 15 November 2026.
         </span>
       </div>
     </div>

@@ -113,6 +113,9 @@ export interface ModelScores {
   crossSearch: number | null
   gamefeel: number | null
   frontierMemory: number | null
+  rweBench: number | null
+  vendingBench2: number | null
+  mcpAtlas: number | null
   designArena: DesignArenaScores
   livebench: LiveBenchScores
 }
