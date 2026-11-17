@@ -981,7 +981,7 @@ export function Compare({
             <h2>Nothing selected yet.</h2>
             <p>
               Start with the top of your current board, or add any two models from the{' '}
-              {scoreSet.cohortSize}-model cohort. Your comparison is kept locally.
+              {scoreSet.cohortSize}-configuration cohort. Your comparison is kept locally.
             </p>
             <button
               type="button"
@@ -1163,7 +1163,7 @@ export function Compare({
                 <SectionLabel index="04">Dimension by dimension</SectionLabel>
                 <h2>Score anatomy.</h2>
                 <p>
-                  Percentiles are computed across all {scoreSet.cohortSize} models, not just this
+                  Percentiles are computed across all {scoreSet.cohortSize} configurations, not just this
                   selection. The trophy marks the highest score in the comparison.
                 </p>
               </div>

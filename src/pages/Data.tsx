@@ -114,7 +114,7 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   'GameFeel Benchmark v1.5': {
     role: 'Game development creativity, balance and coding on 12 unpublished games',
     covers: `${MODELS.filter((model) => model.scores.gamefeel != null).length} models · 12 games · 7 areas`,
-    note: 'The overall v1.5 average out of 100. Only exact effort matches and base-name Max rows are mapped; Fable 5.2 High and Gemini 4 Hydrogen High are excluded because this cohort uses Xhigh. Missing models stay unrated.',
+    note: 'The overall v1.5 average out of 100. Exact effort matches are mapped, including Fable 5.2 High and Gemini 4 Hydrogen High. Missing configurations stay unrated.',
   },
   'LiveBench 2.0': {
     role: 'Agentic, coding, reasoning, browser, data-analysis, research and design suites',
@@ -124,12 +124,12 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   'FrontierMemory v1.1': {
     role: 'Memory generation from past agent trajectories, scored by downstream task solve rate',
     covers: `${MODELS.filter((model) => model.scores.frontierMemory != null).length} models · 15 tasks · 3 runs`,
-    note: 'Letta-run benchmark. Only exact effort matches are mapped; Fable 5.2 and Inkling 2 Small are Xhigh here while the source rows are Max, so they stay unrated. Kimi K3 and Gemini 4 Argon are not in this cohort.',
+    note: 'Letta-run benchmark. Exact effort matches are mapped, including Fable 5.2 Max. Inkling 2 Small Max stays unrated because AA publishes no Max variant for it. Kimi K3 and Gemini 4 Argon are not in this cohort.',
   },
   'Xplore RWE-bench': {
     role: 'Real-world mechanical, electrical and aerospace engineering tasks',
     covers: `${MODELS.filter((model) => model.scores.rweBench != null).length} models · 20 tasks · 3 domains`,
-    note: 'Xplore’s native harness at max effort, graded by deterministic verifiers with no LLM judge. Only exact effort matches are mapped; Fable 5.2 and Qwen3.8 Max stay unrated because their source rows do not match this cohort’s effort.',
+    note: 'Xplore’s native harness at max effort, graded by deterministic verifiers with no LLM judge. Fable 5.2 Max and Qwen3.8 Max Xhigh are mapped; Gemini 4 Argon is not in this cohort.',
   },
   'Andon Labs Vending-Bench 2': {
     role: 'Long-horizon business management in a simulated vending machine company',
@@ -144,7 +144,7 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   LisanBench: {
     role: 'Word-chain planning, vocabulary depth and constraint adherence',
     covers: `${MODELS.filter((model) => model.scores.lisanBench != null).length} models · 50 words · 3 trials`,
-    note: 'Leaderboard read 17 November 2026. Only exact effort matches are mapped; lower-effort rows stay unrated. The asterisk on Muse Wonder Full marks an incomplete run (49/50 words, 134/150 trials). Chains are validated against a pinned SCOWL dictionary, with no LLM judge.',
+    note: 'Leaderboard read 17 November 2026. Exact effort rows are mapped across every published level; Max rows absent from the source stay unrated. The asterisk on Muse Wonder Full marks an incomplete run (49/50 words, 134/150 trials). Chains are validated against a pinned SCOWL dictionary, with no LLM judge.',
   },
   'Arena text leaderboard (style-controlled)': {
     role: 'Human preference ratings and category Elo',
@@ -153,17 +153,17 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   },
   'DesignArena (Intelligence.ai)': {
     role: 'Human preference for generated websites, web apps, full-stack builds, games and 3D scenes',
-    covers: `${SNAPSHOT.coverage.design} models · 6 leaderboards`,
-    note: 'Blind pairwise votes with a Bradley–Terry Elo. DesignArena lists one Muse Wonder (max) entry; both Muse Wonder rows in this cohort share it. Family-level values can be measured at a different effort setting.',
+    covers: `${SNAPSHOT.coverage.design} configurations · 6 leaderboards`,
+    note: 'Blind pairwise votes with a Bradley–Terry Elo. DesignArena lists one Muse Wonder (max) entry; the Muse Wonder variants share it. Family-level values can be measured at a different effort setting.',
   },
   'Anthropic Claude Fable 5.2 and Mythos 5.2': {
     role: 'Claude Fable 5.2 and Mythos 5.2 specs, vendor benchmarks and pricing',
-    covers: '2 models',
+    covers: '2 model families',
     note: 'Vendor-run benchmarks are labelled; independent AA scores are a separate source. Mythos is restricted to verified organizations.',
   },
   'Meta Muse Ember': {
     role: 'Muse Ember specs, vendor benchmarks and pricing',
-    covers: '1 model',
+    covers: '1 model family',
     note: 'The launch table mixes Meta-run and AA-run results; provenance is labelled per metric.',
   },
   'Thinking Machines Inkling 2 Small': {
@@ -691,6 +691,12 @@ function BenchmarkCatalog({ initialQuery = '' }: { initialQuery?: string }) {
   )
 }
 
+function previewNames(names: string[], limit = 8): string {
+  if (!names.length) return 'None'
+  if (names.length <= limit) return names.join(', ')
+  return `${names.slice(0, limit).join(', ')} +${names.length - limit} more`
+}
+
 function ModelCoverageTable({ scoreSet }: { scoreSet: ScoreSet }) {
   const extraMissing = {
     arena: MODELS.filter((model) => !model.arena).map((model) => model.name),
@@ -860,13 +866,13 @@ function ModelCoverageTable({ scoreSet }: { scoreSet: ScoreSet }) {
         <div className="missing-summary__card">
           <span className="eyebrow">Arena unrated</span>
           <strong>{extraMissing.arena.length} of {MODELS.length}</strong>
-          <p>{extraMissing.arena.join(', ')}</p>
+          <p>{previewNames(extraMissing.arena)}</p>
           <span className="missing-summary__note">Blank human signal. No borrowed scores.</span>
         </div>
         <div className="missing-summary__card">
           <span className="eyebrow">Task clock missing</span>
           <strong>{extraMissing.clock.length} of {MODELS.length}</strong>
-          <p>{extraMissing.clock.join(', ') || 'None'}</p>
+          <p>{previewNames(extraMissing.clock)}</p>
           <span className="missing-summary__note">No wall-clock estimates without measured throughput.</span>
         </div>
         <div className="missing-summary__card">
@@ -876,9 +882,11 @@ function ModelCoverageTable({ scoreSet }: { scoreSet: ScoreSet }) {
             {MODELS.length}
           </strong>
           <p>
-            {MODELS.filter((model) => monthlyCost(model, STANDARD_USAGE) == null)
-              .map((model) => model.name)
-              .join(', ') || 'None'}
+            {previewNames(
+              MODELS.filter((model) => monthlyCost(model, STANDARD_USAGE) == null).map(
+                (model) => model.name,
+              ),
+            )}
           </p>
           <span className="missing-summary__note">Absent list prices stay blank, not zero.</span>
         </div>
@@ -915,7 +923,9 @@ export function Data({
     ? [...automationSamples].sort((a, b) => a - b)[Math.floor(automationSamples.length / 2)]
     : null
   const arenaDiffs = MODELS.filter(
-    (model) => model.arena && model.arena.modelName !== model.name,
+    (model) =>
+      model.arena &&
+      model.arena.modelName !== model.name.replace(/\s*\((Max|Xhigh|High|Medium|Low|Minimal|Cyber)\)$/i, ''),
   )
 
   const exportRankings = () => {
@@ -977,7 +987,7 @@ export function Data({
           argue with it.
         </p>
         <div className="data-hero__meta">
-          <span><b>{SNAPSHOT.modelCount}</b> models</span>
+          <span><b>{SNAPSHOT.modelCount}</b> configurations</span>
           <span><b>{Object.keys(METRICS).length}</b> signals</span>
           <span><b>{SNAPSHOT.sources.length}</b> sources</span>
           <span><b>{SNAPSHOT.withArena}</b> Arena matches</span>
@@ -1035,6 +1045,8 @@ export function Data({
             <p>
               A blank is not a low score. The matrix below shows where each model has at least one
               reported input inside a dimension, and how complete that dimension’s evidence is.
+              Coverage is per configuration; Arena votes, DesignArena boards and provider tables
+              are attached to one anchor effort per model family.
             </p>
           </div>
           <span className="data-quality-chip">
@@ -1316,7 +1328,7 @@ export function Data({
           <div>
             <span>DesignArena coverage</span>
             <strong>{SNAPSHOT.coverage.design}/{MODELS.length}</strong>
-            <small>Six human-vote design boards</small>
+            <small>Six human-vote boards; one anchor effort per family</small>
           </div>
           <div>
             <span>Task clock + cost complete</span>
@@ -1342,7 +1354,7 @@ export function Data({
       <div className="data-footnote">
         <Info size={14} />
         <span>
-          Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} models ·
+          Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} configurations ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
           matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
           licensing and reuse terms. Last full source snapshot: 17 November 2026.

@@ -224,7 +224,7 @@ export function LensGate({
                 </em>
               </h1>
               <p className="lens-gate__deck">
-                Signal is not another benchmark. It is a lens over {modelCount} frontier models and{' '}
+                Signal is not another benchmark. It is a lens over {modelCount} model configurations and{' '}
                 {signalCount} evidence signals, built to show its work.
               </p>
               <p className="lens-gate__aside">No universal score. No hidden default.</p>
@@ -321,7 +321,7 @@ export function LensGate({
                   <span className="gate-anatomy__connector" aria-hidden="true">↓</span>
                   <div className="gate-anatomy__node">
                     <span className="gate-anatomy__kicker">03 · Weighted percentile</span>
-                    <b>Scored against the {modelCount}-model cohort</b>
+                    <b>Scored against the {modelCount}-configuration cohort</b>
                   </div>
                   <span className="gate-anatomy__connector" aria-hidden="true">↓</span>
                   <div className="gate-anatomy__node gate-anatomy__node--penalty">
@@ -416,7 +416,7 @@ export function LensGate({
 
         <footer className="lens-gate__meta-foot">
           <span>
-            {modelCount} models · {signalCount} signals · {sourceCount} sources · Snapshot{' '}
+            {modelCount} configurations · {signalCount} signals · {sourceCount} sources · Snapshot{' '}
             {snapshotDate}
           </span>
           <span>No universal score. Every rank is conditional.</span>

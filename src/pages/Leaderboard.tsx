@@ -530,7 +530,7 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
         <p>
           The board above answers one question: best all-round under your current lens. Switch
           between the other boards to ask a different question of the same {scoreSet.cohortSize}{' '}
-          models and the same evidence.
+          configurations and the same evidence.
         </p>
       </div>
       <div className="alternate-boards__panel">
@@ -875,7 +875,7 @@ export function Leaderboard({
             <em>you aim.</em>
           </h1>
           <p className="hero-deck">
-            {scoreSet.cohortSize} frontier models, scored against the work you actually do. Your
+            {scoreSet.cohortSize} model configurations, scored against the work you actually do. Your
             lens sets what counts; the board below re-ranks around it.
           </p>
           <div className="hero-actions">
@@ -907,7 +907,7 @@ export function Leaderboard({
           </p>
           <div className="hero-meta">
             <span>
-              <b>{scoreSet.cohortSize}</b> models
+              <b>{scoreSet.cohortSize}</b> configurations
             </span>
             <span>
               <b>{DIMENSIONS.length}</b> dimensions
@@ -931,7 +931,7 @@ export function Leaderboard({
             </h2>
             <p>
               Ranks respond to your lens and filters. Percentiles are fixed across all{' '}
-              {scoreSet.cohortSize} models; change the lens and the order changes.
+              {scoreSet.cohortSize} configurations; change the lens and the order changes.
             </p>
           </div>
           <div className="board-heading__actions">
@@ -1389,7 +1389,7 @@ export function Leaderboard({
               </div>
               <span className="chart-panel__n">
                 {chartTab === 'stability'
-                  ? `${scoreSet.cohortSize} models`
+                  ? `${scoreSet.cohortSize} configurations`
                   : `${visible.length} in view`}
               </span>
             </div>
@@ -1500,7 +1500,7 @@ export function Leaderboard({
             <p>
               Arena preference is a useful, noisy signal. Only{' '}
               {scoreSet.results.filter((result) => result.model.arena).length} of{' '}
-              {scoreSet.cohortSize} models have a matched LMArena rating, and{' '}
+              {scoreSet.cohortSize} configurations have a matched LMArena rating, and{' '}
               {SNAPSHOT.coverage.design} have a DesignArena score. We never borrow an unrated
               model’s predecessor score.
             </p>

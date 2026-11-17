@@ -311,7 +311,7 @@ export function Method({
                   <h3>Convert to a cohort percentile.</h3>
                   <p>
                     Each result becomes a 0–100 midrank percentile inside the{' '}
-                    {scoreSet.cohortSize}-model cohort. Equal values share the average position.
+                    {scoreSet.cohortSize}-configuration cohort. Equal values share the average position.
                     Percentiles are relative to this snapshot; they are not absolute capability
                     claims.
                   </p>
@@ -617,7 +617,7 @@ export function Method({
                   If a model has no LMArena row, its LMArena metrics stay blank. DesignArena is a
                   separate human signal and is scored independently. We do not substitute a
                   predecessor, a sibling variant or an average. {scoreSet.cohortSize - ratedCount} of{' '}
-                  {scoreSet.cohortSize} models have no LMArena row;{' '}
+                  {scoreSet.cohortSize} configurations have no LMArena row;{' '}
                   {scoreSet.cohortSize - designRatedCount} have no DesignArena row.
                 </p>
               </div>
@@ -977,7 +977,7 @@ export function Method({
                   <li>Show the rating, 95% interval, vote count and category breakdown in the receipt.</li>
                   <li>Keep human preference as its own dimension, plus coding, design and multi-turn trust submetrics.</li>
                   <li>Treat DesignArena as design preference, not a correctness test: its six boards are separate inputs and a missing row stays unrated.</li>
-                  <li>Flag the {scoreSet.cohortSize - ratedCount} models with no matched LMArena row and the {scoreSet.cohortSize - designRatedCount} with no DesignArena row as unrated, not average.</li>
+                  <li>Flag the {scoreSet.cohortSize - ratedCount} configurations with no matched LMArena row and the {scoreSet.cohortSize - designRatedCount} with no DesignArena row as unrated, not average.</li>
                 </ul>
               </div>
               <div className="human-method__column">
@@ -1065,7 +1065,7 @@ export function Method({
               <div className="limit-item">
                 <span>01</span>
                 <div>
-                  <h3>A {scoreSet.cohortSize}-model cohort is a room, not the world.</h3>
+                  <h3>An {scoreSet.cohortSize}-configuration cohort is a room, not the world.</h3>
                   <p>
                     Percentiles are relative to this frontier snapshot. A new model, a missing
                     model or a different inclusion rule can move every score.
@@ -1152,7 +1152,7 @@ export function Method({
             <div className="repro-grid">
               <div className="repro-card">
                 <Database size={18} />
-                <h3>{SNAPSHOT.modelCount} models · {SNAPSHOT.sources.length} sources</h3>
+                <h3>{SNAPSHOT.modelCount} configurations · {SNAPSHOT.sources.length} sources</h3>
                 <p>Artificial Analysis, LMArena and DesignArena snapshots, merged by explicit model mappings.</p>
                 <a href="/data" className="text-link">Inspect the snapshot <ArrowRight size={12} /></a>
               </div>
@@ -1201,7 +1201,7 @@ export function Method({
             <span className="eyebrow">At a glance</span>
             <div className="method-aside__stat">
               <strong>{scoreSet.cohortSize}</strong>
-              <span>models in the cohort</span>
+              <span>configurations in the cohort</span>
             </div>
             <div className="method-aside__stat">
               <strong>{activeDimensions.length}</strong>

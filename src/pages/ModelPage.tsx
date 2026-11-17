@@ -817,7 +817,7 @@ function BenchmarksSection({ result, cohortSize }: { result: ScoredModel; cohort
           <h2>Every result, with its passport.</h2>
           <p>
             {available.length} reported results across {grouped.size} dimensions. Percentiles are
-            computed inside this {cohortSize}-model cohort, not against a rotating public pool.
+            computed inside this {cohortSize}-configuration cohort, not against a rotating public pool.
           </p>
         </div>
         <div className="benchmark-counts">
@@ -1385,7 +1385,7 @@ export function ModelPage({
             </div>
             <p className="receipt-panel__intro">
               Selected weights are shown as shares. Percentile scores are calculated against all{' '}
-              {scoreSet.cohortSize} models.
+              {scoreSet.cohortSize} configurations.
             </p>
             <div className="receipt-rows">
               {receiptRows.map((dimension) => {

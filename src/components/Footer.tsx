@@ -52,7 +52,7 @@ export function Footer() {
             <p>
               {formatDate(SNAPSHOT.builtAt.slice(0, 10))}.
               <br />
-              {SNAPSHOT.modelCount} models · {SNAPSHOT.sources.length} sources.
+              {SNAPSHOT.modelCount} configurations · {SNAPSHOT.sources.length} sources.
             </p>
             <a href="/method" className="text-link">
               Read the limitations
