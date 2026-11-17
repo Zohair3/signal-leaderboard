@@ -1008,7 +1008,7 @@ export function Data({
           </div>
           <span className="data-freshness">
             <span className="live-dot" />
-            Snapshot frozen 17 Nov 2026
+            Snapshot frozen 18 Nov 2026
           </span>
         </div>
         <div className="source-grid">
@@ -1357,7 +1357,7 @@ export function Data({
           Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} configurations ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
           matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
-          licensing and reuse terms. Last full source snapshot: 17 November 2026.
+          licensing and reuse terms. Last full source snapshot: 18 November 2026.
         </span>
       </div>
     </div>

@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-17T18:00:00.000Z",
-  "modelCount": 85,
+  "builtAt": "2026-11-18T12:00:00.000Z",
+  "modelCount": 95,
   "withArena": 22,
   "withProviders": 4,
   "openWeights": 19,
@@ -8,19 +8,19 @@
     {
       "name": "Artificial Analysis Intelligence Index v5.0.1",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-11-17",
+      "snapshot": "2026-11-18",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "Artificial Analysis expanded benchmark suite",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-11-17",
+      "snapshot": "2026-11-18",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "Artificial Analysis model pages (gap fill)",
       "url": "https://artificialanalysis.ai/models",
-      "snapshot": "2026-11-17",
+      "snapshot": "2026-11-18",
       "license": "Artificial Analysis data terms"
     },
     {
@@ -142,9 +142,9 @@
     "arena": 22,
     "design": 26,
     "cyber": 14,
-    "spatial": 56,
+    "spatial": 62,
     "providers": 4,
-    "cost": 84,
-    "context": 85
+    "cost": 94,
+    "context": 95
   }
 }
