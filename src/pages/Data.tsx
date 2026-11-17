@@ -141,6 +141,11 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
     covers: `${MODELS.filter((model) => model.scores.mcpAtlas != null).length} models · 1,000 tasks · 36 servers`,
     note: 'Scale Labs’ default-configuration pass rate. Only exact published rows are mapped; Muse Spark Open is not mapped because Scale publishes Muse Spark and Muse Spark 1.1.',
   },
+  LisanBench: {
+    role: 'Word-chain planning, vocabulary depth and constraint adherence',
+    covers: `${MODELS.filter((model) => model.scores.lisanBench != null).length} models · 50 words · 3 trials`,
+    note: 'Leaderboard read 17 November 2026. Only exact effort matches are mapped; lower-effort rows stay unrated. The asterisk on Muse Wonder Full marks an incomplete run (49/50 words, 134/150 trials). Chains are validated against a pinned SCOWL dictionary, with no LLM judge.',
+  },
   'Arena text leaderboard (style-controlled)': {
     role: 'Human preference ratings and category Elo',
     covers: `${SNAPSHOT.coverage.arena} models`,
@@ -993,7 +998,7 @@ export function Data({
           </div>
           <span className="data-freshness">
             <span className="live-dot" />
-            Snapshot frozen 15 Nov 2026
+            Snapshot frozen 17 Nov 2026
           </span>
         </div>
         <div className="source-grid">
@@ -1340,7 +1345,7 @@ export function Data({
           Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} models ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
           matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
-          licensing and reuse terms. Last full source snapshot: 15 November 2026.
+          licensing and reuse terms. Last full source snapshot: 17 November 2026.
         </span>
       </div>
     </div>

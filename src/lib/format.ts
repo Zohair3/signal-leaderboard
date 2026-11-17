@@ -26,7 +26,8 @@ export function formatPercent(
 }
 
 export function formatIndex(value: number | null | undefined, digits = 1): string {
-  if (value == null || !Number.isFinite(value)) return '—'
+  if (value == null || !Number.isFinite(value)) return '-'
+  if (Math.abs(value) >= 1000) return integer.format(value)
   return value.toFixed(digits)
 }
 

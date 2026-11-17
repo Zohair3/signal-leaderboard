@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-15T12:00:00.000Z",
+  "builtAt": "2026-11-17T12:00:00.000Z",
   "modelCount": 33,
   "withArena": 22,
   "withProviders": 4,
@@ -130,6 +130,12 @@
       "url": "https://labs.scale.com/leaderboard/mcp_atlas",
       "snapshot": "2026-11-06",
       "license": "Scale Labs public data"
+    },
+    {
+      "name": "LisanBench",
+      "url": "https://lisanbench.com/",
+      "snapshot": "2026-11-17",
+      "license": "LisanBench public data"
     }
   ],
   "coverage": {

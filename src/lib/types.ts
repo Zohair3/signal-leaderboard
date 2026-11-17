@@ -116,6 +116,7 @@ export interface ModelScores {
   rweBench: number | null
   vendingBench2: number | null
   mcpAtlas: number | null
+  lisanBench: number | null
   designArena: DesignArenaScores
   livebench: LiveBenchScores
 }

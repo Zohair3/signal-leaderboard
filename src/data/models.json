@@ -87,7 +87,8 @@
       },
       "rweBench": 0.2,
       "vendingBench2": 16484.21,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -340,7 +341,8 @@
       },
       "rweBench": 0.29,
       "vendingBench2": 9235.25,
-      "mcpAtlas": 0.854
+      "mcpAtlas": 0.854,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.583333333333333,
@@ -602,7 +604,8 @@
       },
       "rweBench": 0.37,
       "vendingBench2": 15514.7,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.633333333333333,
@@ -864,7 +867,8 @@
       },
       "rweBench": 0.25,
       "vendingBench2": 12860.61,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1119,7 +1123,8 @@
       },
       "rweBench": null,
       "vendingBench2": 11165.28,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1365,7 +1370,8 @@
       },
       "rweBench": 0.19,
       "vendingBench2": 9107.46,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1517,7 +1523,8 @@
       },
       "rweBench": null,
       "vendingBench2": 12291.56,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": 37152.17
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1771,7 +1778,8 @@
       },
       "rweBench": 0.07,
       "vendingBench2": 5421.56,
-      "mcpAtlas": 0.872
+      "mcpAtlas": 0.872,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.508333333333333,
@@ -2033,7 +2041,8 @@
       },
       "rweBench": 0.01,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.608333333333333,
@@ -2200,7 +2209,8 @@
       },
       "rweBench": 0,
       "vendingBench2": 9432.18,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": 27973.33
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -2455,7 +2465,8 @@
       },
       "rweBench": null,
       "vendingBench2": 3602.46,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -2710,7 +2721,8 @@
       },
       "rweBench": 0,
       "vendingBench2": 10536.83,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.683333333333333,
@@ -2972,7 +2984,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -3227,7 +3240,8 @@
       },
       "rweBench": 0,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": 21107.33
     },
     "cyberDetail": {
       "cweBench": 0.691666666666667,
@@ -3842,7 +3856,8 @@
       },
       "rweBench": 0,
       "vendingBench2": 8163.61,
-      "mcpAtlas": 0.842
+      "mcpAtlas": 0.842,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.558333333333333,
@@ -4521,7 +4536,8 @@
       },
       "rweBench": null,
       "vendingBench2": 5093.79,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.525,
@@ -4783,7 +4799,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.633333333333333,
@@ -5036,7 +5053,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -5196,7 +5214,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -5356,7 +5375,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.525,
@@ -5617,7 +5637,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.566666666666667,
@@ -5870,7 +5891,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.583333333333333,
@@ -6148,7 +6170,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -6308,7 +6331,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.266666666666667,
@@ -6715,7 +6739,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -6875,7 +6900,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": {
       "cweBench": 0.491666666666667,
@@ -7137,7 +7163,8 @@
       },
       "rweBench": 0,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7392,7 +7419,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": 0.76
+      "mcpAtlas": 0.76,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7638,7 +7666,8 @@
       },
       "rweBench": null,
       "vendingBench2": 9628.48,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7789,7 +7818,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7932,7 +7962,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -8083,7 +8114,8 @@
       },
       "rweBench": null,
       "vendingBench2": null,
-      "mcpAtlas": 0.854
+      "mcpAtlas": 0.854,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -8235,7 +8267,8 @@
       },
       "rweBench": null,
       "vendingBench2": 14549.49,
-      "mcpAtlas": null
+      "mcpAtlas": null,
+      "lisanBench": null
     },
     "cyberDetail": null,
     "sampleSizes": {

@@ -865,6 +865,28 @@ export const METRICS: Record<string, MetricDef> = {
     caveat:
       '25/33 coverage. Short, verifiable questions; one of the cheaper suites in the run.',
   },
+  lisanbench: {
+    id: 'lisanbench',
+    dimension: 'reasoning',
+    label: 'LisanBench',
+    shortLabel: 'Lisan',
+    benchmark: 'LisanBench Word Chain',
+    description:
+      'Models build the longest valid chain of non-repeating English words where each step is a one-character insert, delete or substitution. Scored as the sum of valid transitions across 50 starting words, averaged over three trials.',
+    path: 'scores.lisanBench',
+    kind: 'independent',
+    source: 'LisanBench',
+    sourceUrl: 'https://lisanbench.com/',
+    unit: 'index',
+    better: 'higher',
+    sample: '50 words · 3 trials',
+    weight: 0.08,
+    tier: 'specialist',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      '3/33 coverage. Only exact effort matches are mapped: Muse Wonder Full Max 37,152* (incomplete: 49/50 words, 134/150 trials), Muse Wonder Max 27,973 and DeepSeek V4.1 Flash 1017 Max 21,107. Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6 Astra, GPT-6.1 Sol, Fable 5.1 and GPT-6 Luna are unrated because LisanBench tested lower efforts than this cohort’s Max rows. No LLM judge; chains are validated against a pinned dictionary.',
+  },
   'livebench-browser': {
     id: 'livebench-browser',
     dimension: 'agentic',
@@ -2030,7 +2052,7 @@ export const DIMENSIONS: DimensionDef[] = [
     question: 'Can it work through unfamiliar, multi-step problems?',
     group: 'capability',
     color: '#6D4A9E',
-    metrics: ['aa-index', 'arc-agi-2', 'livebench-overall', 'livebench-reasoning'],
+    metrics: ['aa-index', 'arc-agi-2', 'livebench-overall', 'livebench-reasoning', 'lisanbench'],
   },
   {
     id: 'coding',
