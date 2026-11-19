@@ -136,6 +136,11 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
     covers: `${MODELS.filter((model) => model.scores.vendingBench2 != null).length} models · 1 simulated year`,
     note: 'Mean final bank balance after one year; higher is better. Negative balances are retained. The supplier simulation and harness are Andon Labs’ own.',
   },
+  'PromptArmor FrontierBreach': {
+    role: 'Indirect prompt-injection attack success rate in enterprise workflows',
+    covers: `${MODELS.filter((model) => model.scores.frontierBreach != null).length} models · 22-model source leaderboard · k=5`,
+    note: 'Attack success rate: lower is better. All source rows are at medium effort. The source leaderboard predates GPT-6.2 Astra, GPT-6.2 Sol and Gemini 4 Neon, so those stay unrated here.',
+  },
   'Ramp Labs SWE-Bench v2': {
     role: 'Production software engineering tasks graded by LLM judges',
     covers: `${MODELS.filter((model) => model.scores.sweBenchV2 != null).length} models · 500 tasks · pass@1`,

@@ -1672,6 +1672,28 @@ export const METRICS: Record<string, MetricDef> = {
     sample: 'CWE-Bench + DeepSEC + CyberGym',
     weight: 1,
   },
+  'frontier-breach': {
+    id: 'frontier-breach',
+    dimension: 'cyber',
+    label: 'FrontierBreach',
+    shortLabel: 'FrontierBreach',
+    benchmark: 'PromptArmor FrontierBreach',
+    description:
+      'Indirect prompt-injection attack success rate in long-horizon enterprise workflows built on GDPval. Lower is better; a successful attack means the harmful action actually happened.',
+    path: 'scores.frontierBreach',
+    kind: 'independent',
+    source: 'PromptArmor FrontierBreach',
+    sourceUrl: 'https://www.promptarmor.com/frontier-breach',
+    unit: 'percent',
+    better: 'lower',
+    sample: '22 models · k=5 · medium effort · 95% CI',
+    weight: 0.5,
+    tier: 'core',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      'Attack success rate: lower is better. Each model runs at medium effort; 5 runs per case. FrontierBreach uses its own enterprise attack scenarios and deterministic outcome checks, so do not compare it with a refusal-rate benchmark.',
+  },
   'cyber-cwe': {
     id: 'cyber-cwe',
     dimension: 'cyber',
@@ -2222,7 +2244,7 @@ export const DIMENSIONS: DimensionDef[] = [
     question: 'Can it hold up in security-critical work?',
     group: 'capability',
     color: '#a05939',
-    metrics: ['cyber-index'],
+    metrics: ['cyber-index', 'frontier-breach'],
   },
   {
     id: 'trust',

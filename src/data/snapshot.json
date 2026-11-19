@@ -6,6 +6,12 @@
   "openWeights": 19,
   "sources": [
     {
+      "name": "PromptArmor FrontierBreach",
+      "url": "https://www.promptarmor.com/frontier-breach",
+      "snapshot": "2026-11-18",
+      "license": "PromptArmor public data"
+    },
+    {
       "name": "Ramp Labs SWE-Bench v2",
       "url": "https://labs.ramp.com/swebench",
       "snapshot": "2026-11-18",

@@ -106,6 +106,7 @@ export interface ModelScores {
   code2videoElo: number | null
   mmmuPro: number | null
   cyberIndex: number | null
+  frontierBreach: number | null
   ifbench: number | null
   aime25: number | null
   math500: number | null
