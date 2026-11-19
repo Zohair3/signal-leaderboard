@@ -1,7 +1,7 @@
 {
   "builtAt": "2026-11-19T12:00:00.000Z",
   "modelCount": 99,
-  "withArena": 22,
+  "withArena": 23,
   "withProviders": 4,
   "openWeights": 19,
   "sources": [
@@ -68,7 +68,7 @@
     {
       "name": "Arena text leaderboard (style-controlled)",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "snapshot": "2026-10-28",
+      "snapshot": "2026-11-18",
       "license": "CC BY 4.0"
     },
     {
@@ -98,7 +98,7 @@
     {
       "name": "DesignArena (Intelligence.ai)",
       "url": "https://www.designarena.ai/leaderboard",
-      "snapshot": "2026-11-10",
+      "snapshot": "2026-11-19",
       "license": "DesignArena terms"
     },
     {
@@ -116,13 +116,13 @@
     {
       "name": "LiveBench 2.0",
       "url": "https://livebench.ai/",
-      "snapshot": "2026-11-06",
+      "snapshot": "2026-11-11",
       "license": "LiveBench public data"
     },
     {
       "name": "FrontierMemory v1.1",
       "url": "https://www.frontiermemory.com/",
-      "snapshot": "2026-11-13",
+      "snapshot": "2026-11-19",
       "license": "FrontierMemory public data"
     },
     {
@@ -134,7 +134,7 @@
     {
       "name": "Andon Labs Vending-Bench 2",
       "url": "https://andonlabs.com/evals/vending-bench-2",
-      "snapshot": "2026-11-10",
+      "snapshot": "2026-11-19",
       "license": "Andon Labs public data"
     },
     {
@@ -151,9 +151,9 @@
     }
   ],
   "coverage": {
-    "arena": 22,
-    "design": 27,
-    "cyber": 14,
+    "arena": 23,
+    "design": 29,
+    "cyber": 16,
     "spatial": 61,
     "providers": 4,
     "cost": 97,
