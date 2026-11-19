@@ -88,7 +88,8 @@
       "rweBench": 0.2,
       "vendingBench2": 16484.21,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": 0.754
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -335,7 +336,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -486,7 +488,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -645,7 +648,8 @@
       "rweBench": 0.29,
       "vendingBench2": 9235.25,
       "mcpAtlas": 0.854,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.583333333333333,
@@ -899,7 +903,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1051,7 +1056,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.678
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1203,7 +1209,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1355,7 +1362,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1516,7 +1524,8 @@
       "rweBench": 0.37,
       "vendingBench2": 15514.7,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.633333333333333,
@@ -1770,7 +1779,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1922,7 +1932,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -2074,7 +2085,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -2226,7 +2238,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -2387,7 +2400,8 @@
       "rweBench": 0.25,
       "vendingBench2": 12860.61,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -2634,7 +2648,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -2786,7 +2801,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -2938,7 +2954,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -3090,7 +3107,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -3251,7 +3269,8 @@
       "rweBench": null,
       "vendingBench2": 11165.28,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -3498,7 +3517,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -3650,7 +3670,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.632
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -3811,7 +3832,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -3963,7 +3985,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -4115,7 +4138,8 @@
       "rweBench": 0.19,
       "vendingBench2": 9107.46,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -4267,7 +4291,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -4418,7 +4443,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.704
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -4569,7 +4595,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -4720,7 +4747,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -4872,7 +4900,8 @@
       "rweBench": null,
       "vendingBench2": 12291.56,
       "mcpAtlas": null,
-      "lisanBench": 37152.17
+      "lisanBench": 37152.17,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -5127,7 +5156,8 @@
       "rweBench": 0.07,
       "vendingBench2": 5421.56,
       "mcpAtlas": 0.872,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.508333333333333,
@@ -5381,7 +5411,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -5533,7 +5564,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -5685,7 +5717,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -5837,7 +5870,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -5998,7 +6032,8 @@
       "rweBench": 0.01,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.608333333333333,
@@ -6166,7 +6201,8 @@
       "rweBench": 0,
       "vendingBench2": 9432.18,
       "mcpAtlas": null,
-      "lisanBench": 27973.33
+      "lisanBench": 27973.33,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -6413,7 +6449,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.586
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -6573,7 +6610,8 @@
       "rweBench": null,
       "vendingBench2": 3602.46,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -6820,7 +6858,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -6972,7 +7011,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.574
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7124,7 +7164,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7276,7 +7317,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7437,7 +7479,8 @@
       "rweBench": 0,
       "vendingBench2": 10536.83,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.683333333333333,
@@ -7691,7 +7734,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.644
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7843,7 +7887,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -8004,7 +8049,8 @@
       "rweBench": 0,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -8260,7 +8306,8 @@
       "rweBench": 0,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": 21107.33
+      "lisanBench": 21107.33,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.691666666666667,
@@ -8867,7 +8914,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.608
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -9027,7 +9075,8 @@
       "rweBench": 0,
       "vendingBench2": 8163.61,
       "mcpAtlas": 0.842,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.558333333333333,
@@ -9698,7 +9747,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -9859,7 +9909,8 @@
       "rweBench": null,
       "vendingBench2": 5093.79,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.525,
@@ -10113,7 +10164,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -10265,7 +10317,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -10426,7 +10479,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.633333333333333,
@@ -10680,7 +10734,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -10841,7 +10896,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -11002,7 +11058,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.525,
@@ -11264,7 +11321,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.566666666666667,
@@ -11518,7 +11576,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -11670,7 +11729,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.524
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -11822,7 +11882,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -11974,7 +12035,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -12126,7 +12188,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.583333333333333,
@@ -12397,7 +12460,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -12557,7 +12621,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -12718,7 +12783,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.266666666666667,
@@ -13117,7 +13183,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -13269,7 +13336,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -13430,7 +13498,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -13591,7 +13660,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": {
       "cweBench": 0.491666666666667,
@@ -13854,7 +13924,8 @@
       "rweBench": 0,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -14110,7 +14181,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": 0.76,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -14366,7 +14438,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -14518,7 +14591,8 @@
       "rweBench": null,
       "vendingBench2": 9628.48,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -14669,7 +14743,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.734
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -14820,7 +14895,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -14971,7 +15047,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -15122,7 +15199,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -15266,7 +15344,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -15418,7 +15497,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -15569,7 +15649,8 @@
       "rweBench": null,
       "vendingBench2": null,
       "mcpAtlas": 0.854,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -15722,7 +15803,8 @@
       "rweBench": null,
       "vendingBench2": 14549.49,
       "mcpAtlas": null,
-      "lisanBench": null
+      "lisanBench": null,
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -15874,7 +15956,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.716
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -16025,7 +16108,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -16176,7 +16260,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -16290,11 +16375,11 @@
       "lcr": null,
       "healthbench": 0.5352292968776978,
       "healthbenchProfessional": null,
-      "vialsScore": null,
-      "mkaClimbWsr": null,
+      "vialsScore": 0.6583850931677019,
+      "mkaClimbWsr": 0.5267475470603226,
       "globalMmluLite": null,
       "aa3dElo": 1318,
-      "code2videoElo": null,
+      "code2videoElo": 1535.57,
       "mmmuPro": 0.894797687861272,
       "cyberIndex": null,
       "ifbench": null,
@@ -16335,7 +16420,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -16496,7 +16582,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -16657,7 +16744,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.764
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -16818,7 +16906,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -16979,7 +17068,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -17095,11 +17185,11 @@
       "lcr": null,
       "healthbench": 0.5391563103957766,
       "healthbenchProfessional": null,
-      "vialsScore": null,
+      "vialsScore": 0.6273291925465838,
       "mkaClimbWsr": null,
       "globalMmluLite": null,
       "aa3dElo": 1259,
-      "code2videoElo": null,
+      "code2videoElo": 1535.57,
       "mmmuPro": null,
       "cyberIndex": null,
       "ifbench": null,
@@ -17140,7 +17230,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -17301,7 +17392,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -17418,7 +17510,7 @@
       "healthbench": 0.5319386065272603,
       "healthbenchProfessional": null,
       "vialsScore": null,
-      "mkaClimbWsr": null,
+      "mkaClimbWsr": 0.527,
       "globalMmluLite": null,
       "aa3dElo": null,
       "code2videoElo": null,
@@ -17462,7 +17554,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": 0.734
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -17623,7 +17716,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -17784,7 +17878,8 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      }
+      },
+      "sweBenchV2": null
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -17847,5 +17942,618 @@
       "designArenaSnapshot": null
     },
     "publiclyAvailable": true
+  },
+  {
+    "id": "c4535d78-ae5d-4603-806f-bee855b98556",
+    "slug": "gemini-4-neon",
+    "name": "Gemini 4 Neon (Xhigh)",
+    "fullName": "Gemini 4 Neon (Xhigh)",
+    "variant": "Xhigh",
+    "creator": {
+      "name": "Google",
+      "slug": "google",
+      "color": "#34A853"
+    },
+    "releaseDate": "2026-11-18",
+    "isOpenWeights": false,
+    "publiclyAvailable": true,
+    "license": "Proprietary",
+    "parameters": null,
+    "contextWindow": 1000000,
+    "isReasoning": true,
+    "modalities": {
+      "image": true,
+      "speech": true,
+      "video": true
+    },
+    "intelligenceIndex": 61.3982491392674,
+    "intelligenceEstimated": null,
+    "scores": {
+      "hleDiamond": 0.713,
+      "critptHard": 0.605,
+      "gpqa": null,
+      "frontierCode20": 0.444105303030303,
+      "frontierCode": null,
+      "scicode": null,
+      "livecodebench": null,
+      "terminalBench40": 0.636363636363636,
+      "terminalBenchScience": 0.7,
+      "automationBench": 0.7933804374911678,
+      "enterpriseOpsGym": 0.2990152193375112,
+      "briefcaseElo": 1700.15,
+      "gdpvalElo": null,
+      "apexAgents": null,
+      "itBenchSre": null,
+      "analystAgent": null,
+      "harveyLab": null,
+      "tauBanking": null,
+      "omniscienceAccuracy": 0.6046666666666667,
+      "omniscienceHallucination": 0.14418212478920742,
+      "gdpPdfAllPass": 0.28,
+      "mmluPro": null,
+      "mlcrOverall": 0.438888888888889,
+      "lcr": null,
+      "healthbench": null,
+      "healthbenchProfessional": null,
+      "aa3dElo": 1271.4151,
+      "code2videoElo": 1535.57,
+      "mmmuPro": null,
+      "cyberIndex": null,
+      "ifbench": null,
+      "aime25": null,
+      "math500": null,
+      "personality": null,
+      "opennessIndex": null,
+      "gdpX": null,
+      "crossSearch": null,
+      "gamefeel": null,
+      "designArena": {
+        "overall": null,
+        "website": null,
+        "webapps": null,
+        "fullstack": null,
+        "game": null,
+        "threeD": null
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": 0.5648217589644973,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
+      },
+      "rweBench": null,
+      "vendingBench2": null,
+      "mcpAtlas": null,
+      "lisanBench": null,
+      "sweBenchV2": null
+    },
+    "cyberDetail": null,
+    "sampleSizes": {
+      "automationTasks": null,
+      "automationToolCalls": null,
+      "agentTurns": null,
+      "arenaVotes": null
+    },
+    "cost": {
+      "perTask": 6.444838101104699,
+      "input": 4.320375702010858,
+      "output": 2.1244623990938414,
+      "reasoning": 1.2075504753724653,
+      "answer": 0.9169119237213756,
+      "cacheRead": 1.6613094203593957,
+      "cacheWrite": 2.5946385878014624,
+      "inputPrice": 3,
+      "outputPrice": 15,
+      "cacheHitPrice": 0.15,
+      "cacheWritePrice": 3,
+      "blended": 2.205
+    },
+    "tokens": {
+      "reasoning": 80503.36502483103,
+      "answer": 61127.46158142504,
+      "total": 141630.82660625607
+    },
+    "publishedTimePerTask": 1290,
+    "speed": {
+      "median": 110,
+      "p05": null,
+      "p95": null,
+      "providerMin": null,
+      "providerMax": null,
+      "providerMedian": null
+    },
+    "ttft": {
+      "median": 56.51,
+      "p05": null,
+      "p95": null,
+      "reasoningTime": 0
+    },
+    "arena": null,
+    "providers": null,
+    "providerCost": {
+      "min": null,
+      "max": null
+    },
+    "capabilities": {
+      "financeAndAccounting": 65.0510769572976,
+      "strategyAndOps": 63.7737073846756,
+      "legal": 63.7559419157939,
+      "healthcareAndMedical": 65.4150489558416,
+      "engineering": 66.8388920454545,
+      "economics": 61.92575
+    },
+    "source": {
+      "aaSnapshot": "2026-11-18",
+      "arenaSnapshot": null,
+      "designArenaSnapshot": null
+    },
+    "subscriptionOnly": false
+  },
+  {
+    "id": "c90cea00-f4c1-42d3-8ca9-34b13b96e508",
+    "slug": "gemini-4-neon-high",
+    "name": "Gemini 4 Neon (High)",
+    "fullName": "Gemini 4 Neon (High)",
+    "variant": "High",
+    "creator": {
+      "name": "Google",
+      "slug": "google",
+      "color": "#34A853"
+    },
+    "releaseDate": "2026-11-18",
+    "isOpenWeights": false,
+    "publiclyAvailable": true,
+    "license": "Proprietary",
+    "parameters": null,
+    "contextWindow": 1000000,
+    "isReasoning": true,
+    "modalities": {
+      "image": true,
+      "speech": true,
+      "video": true
+    },
+    "intelligenceIndex": 60,
+    "intelligenceEstimated": null,
+    "scores": {
+      "hleDiamond": 0.684,
+      "critptHard": 0.59,
+      "gpqa": null,
+      "frontierCode20": 0.433,
+      "frontierCode": null,
+      "scicode": null,
+      "livecodebench": null,
+      "terminalBench40": 0.616,
+      "terminalBenchScience": 0.657,
+      "automationBench": 0.792,
+      "enterpriseOpsGym": null,
+      "briefcaseElo": 1632,
+      "gdpvalElo": null,
+      "apexAgents": null,
+      "itBenchSre": null,
+      "analystAgent": null,
+      "harveyLab": null,
+      "tauBanking": null,
+      "omniscienceAccuracy": null,
+      "omniscienceHallucination": null,
+      "gdpPdfAllPass": 0.334,
+      "mmluPro": null,
+      "mlcrOverall": null,
+      "lcr": null,
+      "healthbench": null,
+      "healthbenchProfessional": null,
+      "aa3dElo": null,
+      "code2videoElo": null,
+      "mmmuPro": null,
+      "cyberIndex": null,
+      "ifbench": null,
+      "aime25": null,
+      "math500": null,
+      "personality": null,
+      "opennessIndex": null,
+      "gdpX": null,
+      "crossSearch": null,
+      "gamefeel": null,
+      "designArena": {
+        "overall": null,
+        "website": null,
+        "webapps": null,
+        "fullstack": null,
+        "game": null,
+        "threeD": null
+      },
+      "frontierMemory": null,
+      "vialsScore": 0.709,
+      "mkaClimbWsr": 0.565,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
+      },
+      "rweBench": null,
+      "vendingBench2": null,
+      "mcpAtlas": null,
+      "lisanBench": null,
+      "sweBenchV2": null
+    },
+    "cyberDetail": null,
+    "sampleSizes": {
+      "automationTasks": null,
+      "automationToolCalls": null,
+      "agentTurns": null,
+      "arenaVotes": null
+    },
+    "cost": {
+      "perTask": 3.74,
+      "input": null,
+      "output": null,
+      "reasoning": null,
+      "answer": null,
+      "cacheRead": null,
+      "cacheWrite": null,
+      "inputPrice": 3,
+      "outputPrice": 15,
+      "cacheHitPrice": 0.15,
+      "cacheWritePrice": 3,
+      "blended": 2.205
+    },
+    "tokens": {
+      "reasoning": null,
+      "answer": null,
+      "total": null
+    },
+    "publishedTimePerTask": 888,
+    "speed": {
+      "median": 101,
+      "p05": null,
+      "p95": null,
+      "providerMin": null,
+      "providerMax": null,
+      "providerMedian": null
+    },
+    "ttft": {
+      "median": 40.64,
+      "p05": null,
+      "p95": null,
+      "reasoningTime": 0
+    },
+    "arena": null,
+    "providers": null,
+    "providerCost": {
+      "min": null,
+      "max": null
+    },
+    "capabilities": {
+      "financeAndAccounting": 65,
+      "strategyAndOps": 62,
+      "legal": 63,
+      "engineering": 65,
+      "economics": 61
+    },
+    "source": {
+      "aaSnapshot": "2026-11-18",
+      "arenaSnapshot": null,
+      "designArenaSnapshot": null
+    },
+    "subscriptionOnly": false
+  },
+  {
+    "id": "fbe422b0-0c81-499d-985a-01fde550704c",
+    "slug": "gemini-4-neon-medium",
+    "name": "Gemini 4 Neon (Medium)",
+    "fullName": "Gemini 4 Neon (Medium)",
+    "variant": "Medium",
+    "creator": {
+      "name": "Google",
+      "slug": "google",
+      "color": "#34A853"
+    },
+    "releaseDate": "2026-11-18",
+    "isOpenWeights": false,
+    "publiclyAvailable": true,
+    "license": "Proprietary",
+    "parameters": null,
+    "contextWindow": 1000000,
+    "isReasoning": true,
+    "modalities": {
+      "image": true,
+      "speech": true,
+      "video": true
+    },
+    "intelligenceIndex": 55,
+    "intelligenceEstimated": null,
+    "scores": {
+      "hleDiamond": 0.636,
+      "critptHard": 0.615,
+      "gpqa": null,
+      "frontierCode20": 0.369,
+      "frontierCode": null,
+      "scicode": null,
+      "livecodebench": null,
+      "terminalBench40": 0.545,
+      "terminalBenchScience": 0.548,
+      "automationBench": 0.778,
+      "enterpriseOpsGym": null,
+      "briefcaseElo": 1518,
+      "gdpvalElo": null,
+      "apexAgents": null,
+      "itBenchSre": null,
+      "analystAgent": null,
+      "harveyLab": null,
+      "tauBanking": null,
+      "omniscienceAccuracy": null,
+      "omniscienceHallucination": null,
+      "gdpPdfAllPass": 0.328,
+      "mmluPro": null,
+      "mlcrOverall": null,
+      "lcr": null,
+      "healthbench": null,
+      "healthbenchProfessional": null,
+      "aa3dElo": null,
+      "code2videoElo": null,
+      "mmmuPro": null,
+      "cyberIndex": null,
+      "ifbench": null,
+      "aime25": null,
+      "math500": null,
+      "personality": null,
+      "opennessIndex": null,
+      "gdpX": null,
+      "crossSearch": null,
+      "gamefeel": null,
+      "designArena": {
+        "overall": null,
+        "website": null,
+        "webapps": null,
+        "fullstack": null,
+        "game": null,
+        "threeD": null
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
+      },
+      "rweBench": null,
+      "vendingBench2": null,
+      "mcpAtlas": null,
+      "lisanBench": null,
+      "sweBenchV2": null
+    },
+    "cyberDetail": null,
+    "sampleSizes": {
+      "automationTasks": null,
+      "automationToolCalls": null,
+      "agentTurns": null,
+      "arenaVotes": null
+    },
+    "cost": {
+      "perTask": 1.9,
+      "input": null,
+      "output": null,
+      "reasoning": null,
+      "answer": null,
+      "cacheRead": null,
+      "cacheWrite": null,
+      "inputPrice": 3,
+      "outputPrice": 15,
+      "cacheHitPrice": 0.15,
+      "cacheWritePrice": 3,
+      "blended": 2.205
+    },
+    "tokens": {
+      "reasoning": null,
+      "answer": null,
+      "total": null
+    },
+    "publishedTimePerTask": 498,
+    "speed": {
+      "median": 101,
+      "p05": null,
+      "p95": null,
+      "providerMin": null,
+      "providerMax": null,
+      "providerMedian": null
+    },
+    "ttft": {
+      "median": 20.14,
+      "p05": null,
+      "p95": null,
+      "reasoningTime": 0
+    },
+    "arena": null,
+    "providers": null,
+    "providerCost": {
+      "min": null,
+      "max": null
+    },
+    "capabilities": {
+      "financeAndAccounting": 60,
+      "strategyAndOps": 59,
+      "legal": 60,
+      "engineering": 61,
+      "economics": 57
+    },
+    "source": {
+      "aaSnapshot": "2026-11-18",
+      "arenaSnapshot": null,
+      "designArenaSnapshot": null
+    },
+    "subscriptionOnly": false
+  },
+  {
+    "id": "a7c2032e-2537-4c60-8df9-89f0130f9532",
+    "slug": "gemini-4-neon-low",
+    "name": "Gemini 4 Neon (Low)",
+    "fullName": "Gemini 4 Neon (Low)",
+    "variant": "Low",
+    "creator": {
+      "name": "Google",
+      "slug": "google",
+      "color": "#34A853"
+    },
+    "releaseDate": "2026-11-18",
+    "isOpenWeights": false,
+    "publiclyAvailable": true,
+    "license": "Proprietary",
+    "parameters": null,
+    "contextWindow": 1000000,
+    "isReasoning": true,
+    "modalities": {
+      "image": true,
+      "speech": true,
+      "video": true
+    },
+    "intelligenceIndex": 44,
+    "intelligenceEstimated": null,
+    "scores": {
+      "hleDiamond": 0.542,
+      "critptHard": 0.62,
+      "gpqa": null,
+      "frontierCode20": 0.269,
+      "frontierCode": null,
+      "scicode": null,
+      "livecodebench": null,
+      "terminalBench40": 0.328,
+      "terminalBenchScience": 0.271,
+      "automationBench": 0.76,
+      "enterpriseOpsGym": null,
+      "briefcaseElo": 1297,
+      "gdpvalElo": null,
+      "apexAgents": null,
+      "itBenchSre": null,
+      "analystAgent": null,
+      "harveyLab": null,
+      "tauBanking": null,
+      "omniscienceAccuracy": null,
+      "omniscienceHallucination": null,
+      "gdpPdfAllPass": 0.314,
+      "mmluPro": null,
+      "mlcrOverall": null,
+      "lcr": null,
+      "healthbench": null,
+      "healthbenchProfessional": null,
+      "aa3dElo": null,
+      "code2videoElo": null,
+      "mmmuPro": null,
+      "cyberIndex": null,
+      "ifbench": null,
+      "aime25": null,
+      "math500": null,
+      "personality": null,
+      "opennessIndex": null,
+      "gdpX": null,
+      "crossSearch": null,
+      "gamefeel": null,
+      "designArena": {
+        "overall": null,
+        "website": null,
+        "webapps": null,
+        "fullstack": null,
+        "game": null,
+        "threeD": null
+      },
+      "frontierMemory": null,
+      "vialsScore": null,
+      "mkaClimbWsr": null,
+      "globalMmluLite": null,
+      "livebench": {
+        "overall": null,
+        "longAgentic": null,
+        "coding": null,
+        "reasoning": null,
+        "browser": null,
+        "dataAnalysis": null,
+        "research": null,
+        "design": null
+      },
+      "rweBench": null,
+      "vendingBench2": null,
+      "mcpAtlas": null,
+      "lisanBench": null,
+      "sweBenchV2": null
+    },
+    "cyberDetail": null,
+    "sampleSizes": {
+      "automationTasks": null,
+      "automationToolCalls": null,
+      "agentTurns": null,
+      "arenaVotes": null
+    },
+    "cost": {
+      "perTask": 0.75,
+      "input": null,
+      "output": null,
+      "reasoning": null,
+      "answer": null,
+      "cacheRead": null,
+      "cacheWrite": null,
+      "inputPrice": 3,
+      "outputPrice": 15,
+      "cacheHitPrice": 0.15,
+      "cacheWritePrice": 3,
+      "blended": 2.205
+    },
+    "tokens": {
+      "reasoning": null,
+      "answer": null,
+      "total": null
+    },
+    "publishedTimePerTask": 222,
+    "speed": {
+      "median": 97,
+      "p05": null,
+      "p95": null,
+      "providerMin": null,
+      "providerMax": null,
+      "providerMedian": null
+    },
+    "ttft": {
+      "median": 13.93,
+      "p05": null,
+      "p95": null,
+      "reasoningTime": 0
+    },
+    "arena": null,
+    "providers": null,
+    "providerCost": {
+      "min": null,
+      "max": null
+    },
+    "capabilities": {
+      "financeAndAccounting": 55,
+      "strategyAndOps": 55,
+      "legal": 55,
+      "engineering": 52,
+      "economics": 51
+    },
+    "source": {
+      "aaSnapshot": "2026-11-18",
+      "arenaSnapshot": null,
+      "designArenaSnapshot": null
+    },
+    "subscriptionOnly": false
   }
 ]

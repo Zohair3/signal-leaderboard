@@ -76,6 +76,7 @@ export interface ModelScores {
   gpqa: number | null
   frontierCode20: number | null
   frontierCode: number | null
+  sweBenchV2: number | null
   scicode: number | null
   livecodebench: number | null
   terminalBench40: number | null

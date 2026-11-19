@@ -136,6 +136,11 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
     covers: `${MODELS.filter((model) => model.scores.vendingBench2 != null).length} models · 1 simulated year`,
     note: 'Mean final bank balance after one year; higher is better. Negative balances are retained. The supplier simulation and harness are Andon Labs’ own.',
   },
+  'Ramp Labs SWE-Bench v2': {
+    role: 'Production software engineering tasks graded by LLM judges',
+    covers: `${MODELS.filter((model) => model.scores.sweBenchV2 != null).length} models · 500 tasks · pass@1`,
+    note: 'Each row is a model in its native harness at high effort, not a neutral model-only run. LLM judges compare the candidate patch with the engineer-reviewed patch; repository tests are not used.',
+  },
   'Scale Labs MCP Atlas': {
     role: 'Multi-step tool use across real Model Context Protocol servers',
     covers: `${MODELS.filter((model) => model.scores.mcpAtlas != null).length} models · 1,000 tasks · 36 servers`,

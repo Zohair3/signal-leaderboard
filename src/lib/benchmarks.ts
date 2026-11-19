@@ -330,6 +330,28 @@ export const METRICS: Record<string, MetricDef> = {
       return value == null ? null : clamp01(value)
     },
   },
+  'swe-bench-v2': {
+    id: 'swe-bench-v2',
+    dimension: 'coding',
+    label: 'Ramp SWE-Bench v2',
+    shortLabel: 'SWE v2',
+    benchmark: 'Ramp SWE-Bench v2',
+    description:
+      'Five hundred production tasks from code Ramp engineers shipped, graded by LLM judges against the reviewed patch. Each model runs in its native harness at high effort; pass@1.',
+    path: 'scores.sweBenchV2',
+    kind: 'independent',
+    source: 'Ramp Labs SWE-Bench v2',
+    sourceUrl: 'https://labs.ramp.com/swebench',
+    unit: 'percent',
+    better: 'higher',
+    sample: '500 tasks · pass@1 · high effort · native harness',
+    weight: 0.5,
+    tier: 'flagship',
+    released: 'Nov 2026',
+    isNew: true,
+    caveat:
+      'Harness-attached: each row is a model plus its native agent, not a neutral model-only run. Ramp grades with LLM judges, not the original repository tests.',
+  },
   'livecodebench': {
     id: 'livecodebench',
     dimension: 'coding',
@@ -2066,6 +2088,7 @@ export const DIMENSIONS: DimensionDef[] = [
       'frontier-code',
       'terminal-bench',
       'swe-bench-verified',
+      'swe-bench-v2',
       'livecodebench',
       'scicode',
       'arena-coding',

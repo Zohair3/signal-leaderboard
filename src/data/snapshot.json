@@ -1,10 +1,16 @@
 {
-  "builtAt": "2026-11-18T12:00:00.000Z",
-  "modelCount": 95,
+  "builtAt": "2026-11-19T12:00:00.000Z",
+  "modelCount": 99,
   "withArena": 22,
   "withProviders": 4,
   "openWeights": 19,
   "sources": [
+    {
+      "name": "Ramp Labs SWE-Bench v2",
+      "url": "https://labs.ramp.com/swebench",
+      "snapshot": "2026-11-18",
+      "license": "Ramp Labs public data"
+    },
     {
       "name": "Artificial Analysis Intelligence Index v5.0.1",
       "url": "https://artificialanalysis.ai/leaderboards/models",
@@ -140,11 +146,11 @@
   ],
   "coverage": {
     "arena": 22,
-    "design": 26,
+    "design": 27,
     "cyber": 14,
-    "spatial": 62,
+    "spatial": 61,
     "providers": 4,
-    "cost": 94,
-    "context": 95
+    "cost": 97,
+    "context": 99
   }
 }
