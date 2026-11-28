@@ -164,7 +164,7 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   'DesignArena (Intelligence.ai)': {
     role: 'Human preference for generated websites, web apps, full-stack builds, games and 3D scenes',
     covers: `${SNAPSHOT.coverage.design} configurations · 6 leaderboards`,
-    note: 'Blind pairwise votes with a Bradley–Terry Elo. DesignArena lists one Muse Wonder (max) entry; the Muse Wonder variants share it. GPT-6.2 Astra and Sol are attached to the Max anchor because DesignArena publishes one entry per model family without an effort suffix. Gemini 4 Argon, Inkling 2 Mini, Tencent Hy4, Hy4 Flash and Hy4 Direct are mapped from their published entries. Family-level values can be measured at a different effort setting.',
+    note: 'Blind pairwise votes with a Bradley–Terry Elo. DesignArena lists one Muse Wonder (max) entry; the Muse Wonder variants share it. GPT-6.2 Astra and Sol are attached to the Max anchor because DesignArena publishes one entry per model family without an effort suffix. Gemini 4 Argon, Inkling 2 Small, Inkling 2 Mini, Tencent Hy4 and Hy4 Flash are mapped from their published entries. Family-level values can be measured at a different effort setting.',
   },
   'Anthropic Claude Fable 5.2 and Mythos 5.2': {
     role: 'Claude Fable 5.2 and Mythos 5.2 specs, vendor benchmarks and pricing',

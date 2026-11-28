@@ -15717,14 +15717,14 @@
       "mkaClimbWsr": null,
       "globalMmluLite": null,
       "livebench": {
-        "overall": null,
-        "longAgentic": null,
-        "coding": null,
-        "reasoning": null,
-        "browser": null,
-        "dataAnalysis": null,
-        "research": null,
-        "design": null
+        "overall": 0.628,
+        "longAgentic": 0.288,
+        "coding": 0.789,
+        "reasoning": 0.871,
+        "browser": 0.371,
+        "dataAnalysis": 0.782,
+        "research": 0.885,
+        "design": 0.657
       },
       "rweBench": null,
       "vendingBench2": null,
@@ -15738,7 +15738,7 @@
       "automationTasks": null,
       "automationToolCalls": null,
       "agentTurns": null,
-      "arenaVotes": null
+      "arenaVotes": 2682
     },
     "cost": {
       "perTask": 1.02,
@@ -15774,7 +15774,62 @@
       "p95": null,
       "reasoningTime": null
     },
-    "arena": null,
+    "arena": {
+      "modelName": "Inkling 2 Small",
+      "publishDate": "2026-11-22",
+      "overall": {
+        "rating": 1402.828784,
+        "lower": 1391.150189,
+        "upper": 1414.507379,
+        "rank": 158,
+        "votes": 2682,
+        "variance": 35.504634,
+        "category": "overall",
+        "publishDate": "2026-11-22"
+      },
+      "categories": {
+        "overall": {
+          "rating": 1402.828784,
+          "lower": 1391.150189,
+          "upper": 1414.507379,
+          "rank": 158,
+          "votes": 2682,
+          "variance": 35.504634,
+          "category": "overall",
+          "publishDate": "2026-11-22"
+        },
+        "coding": {
+          "rating": 1456.158424,
+          "lower": 1432.887802,
+          "upper": 1479.429046,
+          "rank": 95,
+          "votes": 625,
+          "variance": 140.967762,
+          "category": "coding",
+          "publishDate": "2026-11-22"
+        },
+        "creative_writing": {
+          "rating": 1345.440125,
+          "lower": 1321.101042,
+          "upper": 1369.779208,
+          "rank": 177,
+          "votes": 644,
+          "variance": 154.209893,
+          "category": "creative_writing",
+          "publishDate": "2026-11-22"
+        },
+        "multi_turn": {
+          "rating": 1406.327639,
+          "lower": 1377.802263,
+          "upper": 1434.853015,
+          "rank": 152,
+          "votes": 405,
+          "variance": 211.819807,
+          "category": "multi_turn",
+          "publishDate": "2026-11-22"
+        }
+      }
+    },
     "providers": null,
     "providerCost": {
       "min": null,
@@ -15790,7 +15845,7 @@
     },
     "source": {
       "aaSnapshot": "2026-11-13",
-      "arenaSnapshot": null,
+      "arenaSnapshot": "2026-11-22",
       "designArenaSnapshot": "2026-11-10"
     },
     "publiclyAvailable": true
@@ -19724,160 +19779,6 @@
     "subscriptionOnly": false
   },
   {
-    "id": "5ca91b0e-0e47-4793-ace9-2ca763106e62",
-    "slug": "joyai-vl",
-    "name": "JoyAI-VL-Preview",
-    "fullName": "JoyAI-VL-Preview",
-    "variant": "Max",
-    "creator": {
-      "name": "Joy Future Academy",
-      "slug": "joy-ai",
-      "color": "#E1251B"
-    },
-    "releaseDate": "2026-11-17",
-    "isOpenWeights": false,
-    "publiclyAvailable": true,
-    "license": "Proprietary",
-    "parameters": 284,
-    "contextWindow": 1048576,
-    "isReasoning": true,
-    "modalities": {
-      "image": true,
-      "speech": false,
-      "video": true
-    },
-    "intelligenceIndex": 27.9178174068843,
-    "intelligenceEstimated": null,
-    "scores": {
-      "hleDiamond": 0.267,
-      "critptHard": 0.32,
-      "gpqa": null,
-      "frontierCode20": 0.185516919191919,
-      "frontierCode": null,
-      "sweBenchV2": null,
-      "scicode": null,
-      "livecodebench": null,
-      "terminalBench40": 0.232323232323232,
-      "terminalBenchScience": 0.0380952380952381,
-      "automationBench": 0.6174567739602399,
-      "enterpriseOpsGym": null,
-      "briefcaseElo": 1462.24,
-      "gdpvalElo": null,
-      "apexAgents": null,
-      "itBenchSre": null,
-      "analystAgent": null,
-      "harveyLab": null,
-      "tauBanking": null,
-      "gdpX": null,
-      "omniscienceAccuracy": 0.3353333333333333,
-      "omniscienceHallucination": 0.6539618856569709,
-      "gdpPdfAllPass": 0.206,
-      "mmluPro": null,
-      "mlcrOverall": null,
-      "lcr": null,
-      "healthbench": null,
-      "healthbenchProfessional": null,
-      "vialsScore": null,
-      "mkaClimbWsr": null,
-      "globalMmluLite": null,
-      "aa3dElo": null,
-      "code2videoElo": null,
-      "mmmuPro": null,
-      "cyberIndex": null,
-      "frontierBreach": null,
-      "ifbench": null,
-      "aime25": null,
-      "math500": null,
-      "personality": null,
-      "opennessIndex": null,
-      "crossSearch": null,
-      "gamefeel": null,
-      "frontierMemory": null,
-      "rweBench": null,
-      "vendingBench2": null,
-      "mcpAtlas": null,
-      "lisanBench": null,
-      "designArena": {
-        "overall": null,
-        "website": null,
-        "webapps": null,
-        "fullstack": null,
-        "game": null,
-        "threeD": null
-      },
-      "livebench": {
-        "overall": null,
-        "longAgentic": null,
-        "coding": null,
-        "reasoning": null,
-        "browser": null,
-        "dataAnalysis": null,
-        "research": null,
-        "design": null
-      }
-    },
-    "cyberDetail": null,
-    "sampleSizes": {
-      "automationTasks": null,
-      "automationToolCalls": null,
-      "agentTurns": null,
-      "arenaVotes": null
-    },
-    "cost": {
-      "perTask": null,
-      "input": null,
-      "output": null,
-      "reasoning": null,
-      "answer": null,
-      "cacheRead": null,
-      "cacheWrite": null,
-      "inputPrice": null,
-      "outputPrice": null,
-      "cacheHitPrice": null,
-      "cacheWritePrice": null,
-      "blended": null
-    },
-    "tokens": {
-      "reasoning": 70525.71877862442,
-      "answer": 42864.04153613281,
-      "total": 113389.76031475724
-    },
-    "publishedTimePerTask": null,
-    "speed": {
-      "median": null,
-      "p05": null,
-      "p95": null,
-      "providerMin": null,
-      "providerMax": null,
-      "providerMedian": null
-    },
-    "ttft": {
-      "median": null,
-      "p05": null,
-      "p95": null,
-      "reasoningTime": 0
-    },
-    "arena": null,
-    "providers": null,
-    "providerCost": {
-      "min": null,
-      "max": null
-    },
-    "capabilities": {
-      "financeAndAccounting": 39,
-      "strategyAndOps": 45,
-      "legal": 36,
-      "engineering": 34,
-      "economics": 36
-    },
-    "source": {
-      "aaSnapshot": "2026-11-28",
-      "arenaSnapshot": null,
-      "designArenaSnapshot": null
-    },
-    "subscriptionOnly": false
-  },
-  {
     "id": "b268d7c1-5a0b-41c1-9590-1d89e66cf156",
     "slug": "jt-4-1-flash-236b-a21b",
     "name": "JT-4.1 Flash 236B A21B",
@@ -20405,302 +20306,6 @@
     "subscriptionOnly": false
   },
   {
-    "id": "583498f2-dcb7-42ff-b705-40ce8ef87a88",
-    "slug": "astra-for-law-6-2",
-    "name": "Astra for Law 6.2 (Max)",
-    "fullName": "Astra for Law 6.2 (Max)",
-    "variant": "Max",
-    "creator": {
-      "name": "OpenAI",
-      "slug": "openai",
-      "color": "#1f1f1f"
-    },
-    "releaseDate": "2026-11-17",
-    "isOpenWeights": false,
-    "publiclyAvailable": true,
-    "license": "Proprietary",
-    "parameters": null,
-    "contextWindow": 1000000,
-    "isReasoning": true,
-    "modalities": {
-      "image": true,
-      "speech": false,
-      "video": false
-    },
-    "intelligenceIndex": null,
-    "intelligenceEstimated": null,
-    "scores": {
-      "hleDiamond": null,
-      "critptHard": null,
-      "gpqa": null,
-      "frontierCode20": null,
-      "frontierCode": null,
-      "sweBenchV2": null,
-      "scicode": null,
-      "livecodebench": null,
-      "terminalBench40": null,
-      "terminalBenchScience": null,
-      "automationBench": null,
-      "enterpriseOpsGym": null,
-      "briefcaseElo": null,
-      "gdpvalElo": null,
-      "apexAgents": null,
-      "itBenchSre": null,
-      "analystAgent": null,
-      "harveyLab": 0.20833333333333334,
-      "tauBanking": null,
-      "gdpX": null,
-      "omniscienceAccuracy": null,
-      "omniscienceHallucination": null,
-      "gdpPdfAllPass": null,
-      "mmluPro": null,
-      "mlcrOverall": null,
-      "lcr": null,
-      "healthbench": null,
-      "healthbenchProfessional": null,
-      "vialsScore": null,
-      "mkaClimbWsr": null,
-      "globalMmluLite": null,
-      "aa3dElo": null,
-      "code2videoElo": null,
-      "mmmuPro": null,
-      "cyberIndex": null,
-      "frontierBreach": null,
-      "ifbench": null,
-      "aime25": null,
-      "math500": null,
-      "personality": null,
-      "opennessIndex": null,
-      "crossSearch": null,
-      "gamefeel": null,
-      "frontierMemory": null,
-      "rweBench": null,
-      "vendingBench2": null,
-      "mcpAtlas": null,
-      "lisanBench": null,
-      "designArena": {
-        "overall": null,
-        "website": null,
-        "webapps": null,
-        "fullstack": null,
-        "game": null,
-        "threeD": null
-      },
-      "livebench": {
-        "overall": null,
-        "longAgentic": null,
-        "coding": null,
-        "reasoning": null,
-        "browser": null,
-        "dataAnalysis": null,
-        "research": null,
-        "design": null
-      }
-    },
-    "cyberDetail": null,
-    "sampleSizes": {
-      "automationTasks": null,
-      "automationToolCalls": null,
-      "agentTurns": null,
-      "arenaVotes": null
-    },
-    "cost": {
-      "perTask": null,
-      "input": null,
-      "output": null,
-      "reasoning": null,
-      "answer": null,
-      "cacheRead": null,
-      "cacheWrite": null,
-      "inputPrice": 8,
-      "outputPrice": 40,
-      "cacheHitPrice": 0.4,
-      "cacheWritePrice": null,
-      "blended": 5.88
-    },
-    "tokens": {
-      "reasoning": null,
-      "answer": null,
-      "total": null
-    },
-    "publishedTimePerTask": null,
-    "speed": {
-      "median": null,
-      "p05": null,
-      "p95": null,
-      "providerMin": null,
-      "providerMax": null,
-      "providerMedian": null
-    },
-    "ttft": {
-      "median": null,
-      "p05": null,
-      "p95": null,
-      "reasoningTime": null
-    },
-    "arena": null,
-    "providers": null,
-    "providerCost": {
-      "min": null,
-      "max": null
-    },
-    "capabilities": null,
-    "source": {
-      "aaSnapshot": "2026-11-28",
-      "arenaSnapshot": null,
-      "designArenaSnapshot": null
-    },
-    "subscriptionOnly": false
-  },
-  {
-    "id": "313e14b6-909f-43d2-b795-49c825dc1e21",
-    "slug": "lingsante-3-1-flash",
-    "name": "LingSante-3.1-flash",
-    "fullName": "LingSante-3.1-flash",
-    "variant": null,
-    "creator": {
-      "name": "InclusionAI",
-      "slug": "inclusionai",
-      "color": "#4fb5ff"
-    },
-    "releaseDate": "2026-11-22",
-    "isOpenWeights": true,
-    "publiclyAvailable": true,
-    "license": "Open weights",
-    "parameters": 560,
-    "contextWindow": 1048576,
-    "isReasoning": true,
-    "modalities": {
-      "image": false,
-      "speech": false,
-      "video": false
-    },
-    "intelligenceIndex": null,
-    "intelligenceEstimated": null,
-    "scores": {
-      "hleDiamond": null,
-      "critptHard": null,
-      "gpqa": null,
-      "frontierCode20": null,
-      "frontierCode": null,
-      "sweBenchV2": null,
-      "scicode": null,
-      "livecodebench": null,
-      "terminalBench40": null,
-      "terminalBenchScience": null,
-      "automationBench": null,
-      "enterpriseOpsGym": null,
-      "briefcaseElo": null,
-      "gdpvalElo": null,
-      "apexAgents": null,
-      "itBenchSre": null,
-      "analystAgent": null,
-      "harveyLab": null,
-      "tauBanking": null,
-      "gdpX": null,
-      "omniscienceAccuracy": null,
-      "omniscienceHallucination": null,
-      "gdpPdfAllPass": null,
-      "mmluPro": null,
-      "mlcrOverall": 0.233333333333333,
-      "lcr": null,
-      "healthbench": null,
-      "healthbenchProfessional": null,
-      "vialsScore": null,
-      "mkaClimbWsr": null,
-      "globalMmluLite": null,
-      "aa3dElo": null,
-      "code2videoElo": null,
-      "mmmuPro": null,
-      "cyberIndex": null,
-      "frontierBreach": null,
-      "ifbench": null,
-      "aime25": null,
-      "math500": null,
-      "personality": null,
-      "opennessIndex": null,
-      "crossSearch": null,
-      "gamefeel": null,
-      "frontierMemory": null,
-      "rweBench": null,
-      "vendingBench2": null,
-      "mcpAtlas": null,
-      "lisanBench": null,
-      "designArena": {
-        "overall": null,
-        "website": null,
-        "webapps": null,
-        "fullstack": null,
-        "game": null,
-        "threeD": null
-      },
-      "livebench": {
-        "overall": null,
-        "longAgentic": null,
-        "coding": null,
-        "reasoning": null,
-        "browser": null,
-        "dataAnalysis": null,
-        "research": null,
-        "design": null
-      }
-    },
-    "cyberDetail": null,
-    "sampleSizes": {
-      "automationTasks": null,
-      "automationToolCalls": null,
-      "agentTurns": null,
-      "arenaVotes": null
-    },
-    "cost": {
-      "perTask": null,
-      "input": null,
-      "output": null,
-      "reasoning": null,
-      "answer": null,
-      "cacheRead": null,
-      "cacheWrite": null,
-      "inputPrice": null,
-      "outputPrice": null,
-      "cacheHitPrice": null,
-      "cacheWritePrice": null,
-      "blended": null
-    },
-    "tokens": {
-      "reasoning": null,
-      "answer": null,
-      "total": null
-    },
-    "publishedTimePerTask": null,
-    "speed": {
-      "median": null,
-      "p05": null,
-      "p95": null,
-      "providerMin": null,
-      "providerMax": null,
-      "providerMedian": null
-    },
-    "ttft": {
-      "median": null,
-      "p05": null,
-      "p95": null,
-      "reasoningTime": null
-    },
-    "arena": null,
-    "providers": null,
-    "providerCost": {
-      "min": null,
-      "max": null
-    },
-    "capabilities": null,
-    "source": {
-      "aaSnapshot": "2026-11-28",
-      "arenaSnapshot": null,
-      "designArenaSnapshot": null
-    },
-    "subscriptionOnly": false
-  },
-  {
     "id": "d85eca8b-203e-50b8-97d3-cc0a3ce4b6c2",
     "slug": "tencent-hy4-flash",
     "name": "Tencent Hy4 Flash",
@@ -20846,154 +20451,48 @@
       "arenaSnapshot": null,
       "designArenaSnapshot": "2026-11-28"
     },
-    "subscriptionOnly": false
-  },
-  {
-    "id": "655501dd-87b5-5581-9c6d-b2ef3c5c6471",
-    "slug": "tencent-hy4-direct",
-    "name": "Tencent Hy4 Direct",
-    "fullName": "Tencent Hy4 Direct",
-    "variant": null,
-    "creator": {
-      "name": "Tencent",
-      "slug": "tencent",
-      "color": "#5CB9FF"
-    },
-    "releaseDate": "2026-11-04",
-    "isOpenWeights": true,
-    "publiclyAvailable": true,
-    "license": "Open weights",
-    "parameters": 774,
-    "contextWindow": 1048576,
-    "isReasoning": true,
-    "modalities": {
-      "image": true,
-      "speech": false,
-      "video": false
-    },
-    "intelligenceIndex": null,
-    "intelligenceEstimated": null,
-    "scores": {
-      "hleDiamond": null,
-      "critptHard": null,
-      "gpqa": null,
-      "frontierCode20": null,
-      "frontierCode": null,
-      "sweBenchV2": null,
-      "scicode": null,
-      "livecodebench": null,
-      "terminalBench40": null,
-      "terminalBenchScience": null,
-      "automationBench": null,
-      "enterpriseOpsGym": null,
-      "briefcaseElo": null,
-      "gdpvalElo": null,
-      "apexAgents": null,
-      "itBenchSre": null,
-      "analystAgent": null,
-      "harveyLab": null,
-      "tauBanking": null,
-      "gdpX": null,
-      "omniscienceAccuracy": null,
-      "omniscienceHallucination": null,
-      "gdpPdfAllPass": null,
-      "mmluPro": null,
-      "mlcrOverall": null,
-      "lcr": null,
-      "healthbench": null,
-      "healthbenchProfessional": null,
-      "vialsScore": null,
-      "mkaClimbWsr": null,
-      "globalMmluLite": null,
-      "aa3dElo": null,
-      "code2videoElo": null,
-      "mmmuPro": null,
-      "cyberIndex": null,
-      "frontierBreach": null,
-      "ifbench": null,
-      "aime25": null,
-      "math500": null,
-      "personality": null,
-      "opennessIndex": null,
-      "crossSearch": null,
-      "gamefeel": null,
-      "frontierMemory": null,
-      "rweBench": null,
-      "vendingBench2": null,
-      "mcpAtlas": null,
-      "lisanBench": null,
-      "designArena": {
-        "overall": 1292,
-        "website": null,
-        "webapps": null,
-        "fullstack": null,
-        "game": 1254,
-        "threeD": 1271
-      },
-      "livebench": {
-        "overall": null,
-        "longAgentic": null,
-        "coding": null,
-        "reasoning": null,
-        "browser": null,
-        "dataAnalysis": null,
-        "research": null,
-        "design": null
-      }
-    },
-    "cyberDetail": null,
-    "sampleSizes": {
-      "automationTasks": null,
-      "automationToolCalls": null,
-      "agentTurns": null,
-      "arenaVotes": null
-    },
-    "cost": {
-      "perTask": null,
-      "input": null,
-      "output": null,
-      "reasoning": null,
-      "answer": null,
-      "cacheRead": null,
-      "cacheWrite": null,
-      "inputPrice": null,
-      "outputPrice": null,
-      "cacheHitPrice": null,
-      "cacheWritePrice": null,
-      "blended": null
-    },
-    "tokens": {
-      "reasoning": null,
-      "answer": null,
-      "total": null
-    },
-    "publishedTimePerTask": null,
-    "speed": {
-      "median": null,
-      "p05": null,
-      "p95": null,
-      "providerMin": null,
-      "providerMax": null,
-      "providerMedian": null
-    },
-    "ttft": {
-      "median": null,
-      "p05": null,
-      "p95": null,
-      "reasoningTime": null
-    },
-    "arena": null,
-    "providers": null,
-    "providerCost": {
-      "min": null,
-      "max": null
-    },
-    "capabilities": null,
-    "source": {
-      "aaSnapshot": "2026-11-28",
-      "arenaSnapshot": null,
-      "designArenaSnapshot": "2026-11-28"
-    },
-    "subscriptionOnly": false
+    "subscriptionOnly": false,
+    "vendorBenchmarks": {
+      "source": "Tencent Hy4 Flash model card",
+      "url": "https://huggingface.co/tencent/Hy4-flash",
+      "rows": [
+        {
+          "label": "DeepSWE v1.1",
+          "value": 64.6
+        },
+        {
+          "label": "ProgramBench (almost solved)",
+          "value": 16.0
+        },
+        {
+          "label": "Terminal-Bench 4.0",
+          "value": 19.2
+        },
+        {
+          "label": "APEX-Agents v1.1 (pass@1)",
+          "value": 63.1
+        },
+        {
+          "label": "AutomationBench v1.0.6",
+          "value": 52.2
+        },
+        {
+          "label": "HLE-Full (with tools)",
+          "value": 55.2
+        },
+        {
+          "label": "OSWorld 2.1 (partial)",
+          "value": 68.1
+        },
+        {
+          "label": "MMMU-Pro",
+          "value": 75.8
+        },
+        {
+          "label": "ZeroBench-main (pass@5)",
+          "value": 45.8
+        }
+      ]
+    }
   }
 ]

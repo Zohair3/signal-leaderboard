@@ -1516,6 +1516,32 @@ export function ModelPage({
           <ArenaSection result={result} scoreSet={scoreSet} />
         </section>
 
+        {model.vendorBenchmarks && (
+          <section className="detail-section">
+            <div className="section-heading section-heading--compact">
+              <span className="eyebrow">Vendor benchmarks</span>
+              <h2>What {model.creator.name} reports.</h2>
+              <p>
+                Run by the model vendor. These rows are shown for context and are not scored by
+                Signal.
+              </p>
+            </div>
+            <div className="vendor-grid">
+              {model.vendorBenchmarks.rows.map((row) => (
+                <div className="vendor-row" key={row.label}>
+                  <span>{row.label}</span>
+                  <b>{row.value.toFixed(1)}%</b>
+                  {row.note && <small>{row.note}</small>}
+                </div>
+              ))}
+            </div>
+            <a className="text-link" href={model.vendorBenchmarks.url} target="_blank" rel="noreferrer">
+              {model.vendorBenchmarks.source}
+              <ArrowRight size={12} />
+            </a>
+          </section>
+        )}
+
         <section className="detail-section">
           <BenchmarksSection result={result} cohortSize={scoreSet.cohortSize} />
         </section>

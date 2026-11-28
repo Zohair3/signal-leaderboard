@@ -213,6 +213,11 @@ export interface Model {
     max: number | null
   }
   capabilities: Record<string, number> | null
+  vendorBenchmarks?: {
+    source: string
+    url: string
+    rows: Array<{ label: string; value: number; note?: string }>
+  }
   source: {
     aaSnapshot: string
     arenaSnapshot: string | null

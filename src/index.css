@@ -4958,6 +4958,48 @@ img {
   background: var(--paper-raised);
 }
 
+.vendor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 24px 0 18px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.vendor-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--paper-raised);
+}
+
+.vendor-row span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.vendor-row b {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.vendor-row small {
+  color: var(--ink-3);
+}
+
+@media (max-width: 700px) {
+  .vendor-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .calculator {
   display: grid;
   grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);

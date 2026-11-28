@@ -1,9 +1,9 @@
 {
   "builtAt": "2026-11-28T12:00:00.000Z",
-  "modelCount": 113,
-  "withArena": 25,
+  "modelCount": 109,
+  "withArena": 26,
   "withProviders": 4,
-  "openWeights": 26,
+  "openWeights": 24,
   "sources": [
     {
       "name": "PromptArmor FrontierBreach",
@@ -151,12 +151,12 @@
     }
   ],
   "coverage": {
-    "arena": 25,
-    "design": 34,
+    "arena": 26,
+    "design": 33,
     "cyber": 16,
     "spatial": 65,
     "providers": 4,
     "cost": 104,
-    "context": 113
+    "context": 109
   }
 }
