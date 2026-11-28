@@ -13,22 +13,23 @@
   --ink-4: #56615a;
   --line: #dcd3c3;
   --line-strong: #c7bba7;
-  --grid: rgba(47, 111, 94, 0.035);
+  --grid: rgba(0, 180, 155, 0.035);
   --ink-a04: rgba(16, 26, 22, 0.04);
   --ink-a08: rgba(16, 26, 22, 0.08);
-  --chart-cube-top: #b7d2c4;
-  --chart-cube-front: #8fb8a4;
-  --chart-cube-side: #6f9c88;
+  --chart-cube-top: #b7e3d9;
+  --chart-cube-front: #7fcec0;
+  --chart-cube-side: #4bb8a6;
   --chart-cube-stroke: rgba(16, 26, 22, 0.18);
   --chart-shadow: rgba(16, 26, 22, 0.08);
-  --chart-leader: #c6a15b;
-  --signal: #2f6f5e;
-  --acid: #2f6f5e;
-  --acid-soft: #e3efe8;
-  --olive: #785a25;
-  --teal: #2f6f5e;
-  --rust: #8f4528;
-  --amber: #785a25;
+  /* Sanzo Wada Combination #133: Sea Green primary, Citrine secondary, Vandyke Red special. */
+  --chart-leader: #b09f36;
+  --signal: #006b5c;
+  --acid: #006b5c;
+  --acid-soft: #dff3ee;
+  --olive: #6f611c;
+  --teal: #006b5c;
+  --rust: #82241f;
+  --amber: #6f611c;
   --blue: #3c6e8f;
   --violet: #6d5a82;
   --pink: #8f4f5a;
@@ -36,21 +37,21 @@
   --night-2: #1a2823;
   --night-ink: #f2ebdd;
   --night-muted: #b3aa98;
-  --night-accent: #d2ae6d;
+  --night-accent: #d4c25a;
   --on-dark: #f2ebdd;
   --on-dark-2: #d8d0bf;
   --on-dark-3: #b3aa98;
   --on-accent: #ffffff;
-  --focus: #2f6f5e;
+  --focus: #006b5c;
   --invert-surface: #101a16;
   --invert-raised: #1a2823;
   --invert-ink: #f2ebdd;
   --invert-muted: #b3aa98;
   --invert-line: #3d4c45;
-  --invert-accent: #d2ae6d;
-  --invert-signal: #a8c6b7;
-  --heatmap-positive: #2f6f5e;
-  --heatmap-negative: #8f4528;
+  --invert-accent: #d4c25a;
+  --invert-signal: #7fcec0;
+  --heatmap-positive: #006b5c;
+  --heatmap-negative: #82241f;
   --shadow-sm: 0 1px 0 rgba(16, 26, 22, 0.05);
   --shadow-md: 0 14px 40px -28px rgba(16, 26, 22, 0.35);
   --shadow-lg: 0 32px 80px -48px rgba(16, 26, 22, 0.45);
@@ -78,22 +79,22 @@
   --ink-4: #9a9284;
   --line: #27332e;
   --line-strong: #3d4c45;
-  --grid: rgba(168, 198, 183, 0.03);
+  --grid: rgba(0, 180, 155, 0.03);
   --ink-a04: rgba(242, 235, 221, 0.04);
   --ink-a08: rgba(242, 235, 221, 0.09);
-  --chart-cube-top: #b7d2c4;
-  --chart-cube-front: #8fb8a4;
-  --chart-cube-side: #6f9c88;
+  --chart-cube-top: #b7e3d9;
+  --chart-cube-front: #7fcec0;
+  --chart-cube-side: #4bb8a6;
   --chart-cube-stroke: rgba(242, 235, 221, 0.24);
   --chart-shadow: rgba(0, 0, 0, 0.32);
-  --chart-leader: #d2ae6d;
-  --signal: #a8c6b7;
-  --acid: #a8c6b7;
-  --acid-soft: #1c2a25;
-  --olive: #d2ae6d;
-  --teal: #8fc7b5;
-  --rust: #d98b6a;
-  --amber: #d2ae6d;
+  --chart-leader: #d4c25a;
+  --signal: #00b49b;
+  --acid: #00b49b;
+  --acid-soft: #12332e;
+  --olive: #b09f36;
+  --teal: #00b49b;
+  --rust: #d07a63;
+  --amber: #b09f36;
   --blue: #9dbfd4;
   --violet: #b9a7c9;
   --pink: #d4a3a8;
@@ -101,21 +102,21 @@
   --night-2: #111a16;
   --night-ink: #f2ebdd;
   --night-muted: #b3aa98;
-  --night-accent: #d2ae6d;
+  --night-accent: #b09f36;
   --on-dark: #f2ebdd;
   --on-dark-2: #d8d0bf;
   --on-dark-3: #b3aa98;
   --on-accent: #0e1513;
-  --focus: #d2ae6d;
+  --focus: #b09f36;
   --invert-surface: #f2ebdd;
   --invert-raised: #faf6ec;
   --invert-ink: #101a16;
   --invert-muted: #5e6a62;
   --invert-line: #d9cfbc;
-  --invert-accent: #8a6a2f;
-  --invert-signal: #2f6f5e;
-  --heatmap-positive: #2f6f5e;
-  --heatmap-negative: #8f4528;
+  --invert-accent: #6f611c;
+  --invert-signal: #006b5c;
+  --heatmap-positive: #00b49b;
+  --heatmap-negative: #d07a63;
   --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.35);
   --shadow-md: 0 14px 40px -28px rgba(0, 0, 0, 0.75);
   --shadow-lg: 0 32px 80px -48px rgba(0, 0, 0, 0.85);
@@ -495,7 +496,7 @@ img {
 :root[data-theme="dark"] .snapshot-status__dot,
 :root[data-theme="dark"] .live-dot {
   background: var(--acid);
-  box-shadow: 0 0 0 3px rgba(210, 243, 74, 0.12);
+  box-shadow: 0 0 0 3px rgba(0, 180, 155, 0.16);
 }
 
 .icon-button {
@@ -1542,7 +1543,7 @@ img {
   top: -120px;
   right: -80px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(210, 243, 74, 0.18), transparent 68%);
+  background: radial-gradient(circle, rgba(0, 180, 155, 0.18), transparent 68%);
   pointer-events: none;
 }
 
@@ -12170,7 +12171,7 @@ img {
   width: fit-content;
   margin-top: 5px;
   padding: 3px 6px;
-  border: 1px solid rgba(210, 243, 74, 0.35);
+  border: 1px solid rgba(0, 180, 155, 0.35);
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.05em;
