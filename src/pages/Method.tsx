@@ -381,7 +381,8 @@ export function Method({
                     Coverage C is the share of your active weight with any evidence. The penalty is
                     proportional to both the penalty rate you choose and the evidence that is
                     missing. Set it to zero to score what exists; raise it if unproven claims should
-                    not rank.
+                    not rank. Models below 25% coverage are shown but not ranked, and sit at the
+                    bottom of the board.
                   </p>
                   <div className="formula-block">
                     <code>S = max(0, R − R × (P ÷ 100) × (1 − C))</code>

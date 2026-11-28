@@ -277,9 +277,9 @@ function QuickPicks({
 function ScoreCell({ result }: { result: ScoredModel }) {
   const groups = groupContributions(result)
   return (
-    <div className="score-cell" title={contributionTitle(result)}>
+    <div className="score-cell" title={result.rankable ? contributionTitle(result) : 'Not ranked: coverage below 25%'}>
       <div className="score-cell__top">
-        <span className="score-cell__number">{formatScore(result.score)}</span>
+        <span className="score-cell__number">{result.rankable ? formatScore(result.score) : '—'}</span>
         <span
           className={`score-cell__dot score-cell__dot--${
             result.coverage >= 0.85
@@ -1158,15 +1158,15 @@ export function Leaderboard({
                       return (
                         <tr
                           key={model.slug}
-                          className={result.rank <= 3 ? 'is-podium' : undefined}
+                          className={result.rankable && result.rank <= 3 ? 'is-podium' : undefined}
                         >
                           <td className="col-rank">
                             <span
                               className={`rank-number${
-                                result.rank === 1 ? ' rank-number--first' : ''
+                                result.rankable && result.rank === 1 ? ' rank-number--first' : ''
                               }`}
                             >
-                              {String(result.rank).padStart(2, '0')}
+                              {result.rankable ? String(result.rank).padStart(2, '0') : '—'}
                             </span>
                           </td>
                           <td className="col-model">

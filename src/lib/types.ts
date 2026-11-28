@@ -196,7 +196,7 @@ export interface Model {
     speech: boolean
     video: boolean
   }
-  intelligenceIndex: number
+  intelligenceIndex: number | null
   intelligenceEstimated: boolean | null
   scores: ModelScores
   cyberDetail: CyberDetail | null

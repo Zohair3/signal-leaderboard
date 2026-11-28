@@ -178,9 +178,9 @@ const PRACTICAL_ROWS: Array<{
     id: 'intelligence',
     label: 'AA Intelligence Index',
     hint: 'Third-party composite. Used as one signal, not a universal truth.',
-    value: (result) => result.model.intelligenceIndex.toFixed(1),
-    detail: (result) => (result.model.intelligenceEstimated ? 'estimated by AA' : 'reported'),
-    score: (result) => result.model.intelligenceIndex,
+    value: (result) => result.model.intelligenceIndex == null ? '—' : result.model.intelligenceIndex.toFixed(1),
+    detail: (result) => (result.model.intelligenceIndex == null ? 'not published' : result.model.intelligenceEstimated ? 'estimated by AA' : 'reported'),
+    score: (result) => result.model.intelligenceIndex ?? -1,
     better: 'higher',
   },
   {

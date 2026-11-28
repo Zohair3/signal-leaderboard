@@ -4280,6 +4280,30 @@ img {
   color: var(--ink-3);
 }
 
+.model-rank-card__unranked {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+  text-align: right;
+  color: var(--ink-3);
+}
+
+.model-rank-card__unranked b {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.model-rank-card__unranked small {
+  max-width: 110px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
 .model-rank-card > .evidence {
   margin-top: 14px;
 }

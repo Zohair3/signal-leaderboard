@@ -1199,7 +1199,7 @@ export function ModelPage({
               </span>
               <span title="Snapshot sources">
                 <ShieldCheck size={13} />
-                AA {model.source.aaSnapshot}
+                {model.intelligenceIndex == null ? 'AA unrated' : `AA ${model.source.aaSnapshot}`}
               </span>
               {model.arena && (
                 <span title="Arena snapshot">
@@ -1246,10 +1246,17 @@ export function ModelPage({
             <div className="model-rank-card__main">
               <div className="model-rank">
                 <span className="model-rank__hash">#</span>
-                <span className="model-rank__number">{result.rank}</span>
+                <span className="model-rank__number">{result.rankable ? result.rank : '—'}</span>
                 <span className="model-rank__of">of {scoreSet.cohortSize}</span>
               </div>
-              <ScoreDial score={result.score} size="md" />
+              {result.rankable ? (
+                <ScoreDial score={result.score} size="md" />
+              ) : (
+                <div className="model-rank-card__unranked">
+                  <b>Unranked</b>
+                  <small>Coverage below 25%</small>
+                </div>
+              )}
             </div>
             <EvidenceBadge coverage={result.coverage} />
             <div className="model-rank-card__stats">
@@ -1270,8 +1277,8 @@ export function ModelPage({
         <div className="model-stat-strip">
           <div>
             <span className="stat-kicker">AA Intelligence</span>
-            <strong>{model.intelligenceIndex.toFixed(1)}</strong>
-            <small>third-party composite</small>
+            <strong>{model.intelligenceIndex == null ? '—' : model.intelligenceIndex.toFixed(1)}</strong>
+            <small>{model.intelligenceIndex == null ? 'not published' : 'third-party composite'}</small>
           </div>
           <div>
             <span className="stat-kicker">{humanStat.label}</span>
@@ -1381,7 +1388,7 @@ export function ModelPage({
                 <span className="eyebrow">Score receipt</span>
                 <h2>Why this rank.</h2>
               </div>
-              <span className="receipt-panel__rank">#{result.rank}</span>
+              <span className="receipt-panel__rank">{result.rankable ? `#${result.rank}` : '—'}</span>
             </div>
             <p className="receipt-panel__intro">
               Selected weights are shown as shares. Percentile scores are calculated against all{' '}
@@ -1432,7 +1439,7 @@ export function ModelPage({
               </div>
               <div className="receipt-total__final">
                 <span>Signal score</span>
-                <b>{result.score.toFixed(1)}</b>
+                <b>{result.rankable ? result.score.toFixed(1) : '—'}</b>
               </div>
             </div>
             <div className="receipt-formula">

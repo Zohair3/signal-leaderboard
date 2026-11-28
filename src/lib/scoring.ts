@@ -44,6 +44,7 @@ export interface ScoredModel {
   missingPenalty: number
   penaltyFactor: number
   rank: number
+  rankable: boolean
   dimensions: Record<DimensionId, DimensionResult>
   availableMetricCount: number
   totalMetricCount: number
@@ -299,6 +300,7 @@ function scoreModel(
     missingPenalty,
     penaltyFactor: 1 - finalFactor,
     rank: 0,
+    rankable: coverage >= 0.25,
     dimensions,
     availableMetricCount,
     totalMetricCount,
@@ -334,6 +336,7 @@ export function computeScores(models: Model[], profile: Profile): ScoreSet {
   const scaffold = scoreDimensions(prepared)
   const scored = models.map((model) => scoreModel(model, prepared, scaffold))
   scored.sort((a, b) => {
+    if (a.rankable !== b.rankable) return a.rankable ? -1 : 1
     if (Math.abs(b.score - a.score) > 0.0001) return b.score - a.score
     if (Math.abs(b.coverage - a.coverage) > 0.0001) return b.coverage - a.coverage
     return a.model.name.localeCompare(b.model.name)

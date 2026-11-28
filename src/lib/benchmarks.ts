@@ -270,7 +270,7 @@ export const METRICS: Record<string, MetricDef> = {
     caveat:
       'Modeled for this frozen snapshot from the AA Intelligence Index and HLE Diamond. Not an independently run ARC-AGI-2 evaluation; treat it as a directional reasoning comparison.',
     derive: (model) => {
-      const index = model.intelligenceIndex / 100
+      const index = model.intelligenceIndex == null ? null : model.intelligenceIndex / 100
       const hle = model.scores.hleDiamond
       const value = weightedAvailable([
         { value: index, weight: 0.25 },
