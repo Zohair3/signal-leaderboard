@@ -119,12 +119,12 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   'LiveBench 2.0': {
     role: 'Agentic, coding, reasoning, browser, data-analysis, research and design suites',
     covers: `${MODELS.filter((model) => model.scores.livebench.overall != null).length} models · 7 suites`,
-    note: '6 November 2026 release, updated 11 November. Only exact model configurations are mapped, including GPT-6.2 Astra and Sol at Max. Overall is LiveBench’s weighted mean: long agentic 2×, coding and design 1.5×, the rest 1×.',
+    note: '6 November 2026 release, updated 11 November. Only exact model configurations are mapped, including GPT-6.2 Astra and Sol Max, Qwen4 Max, Inkling 2 Mini, and Gemini 4 Argon. Overall is LiveBench’s weighted mean: long agentic 2×, coding and design 1.5×, the rest 1×.',
   },
   'FrontierMemory v1.1': {
     role: 'Memory generation from past agent trajectories, scored by downstream task solve rate',
     covers: `${MODELS.filter((model) => model.scores.frontierMemory != null).length} models · 15 tasks · 3 runs`,
-    note: 'Letta-run benchmark. Exact effort matches are mapped, including Fable 5.2 Max and GPT-6.2 Astra and Sol Max. Inkling 2 Small Max stays unrated because AA publishes no Max variant for it. Kimi K3 and Gemini 4 Argon are not in this cohort.',
+    note: 'Letta-run benchmark. Exact effort matches are mapped, including Fable 5.2 Max, GPT-6.2 Astra and Sol Max, Qwen4 Max Xhigh, and Gemini 4 Argon High. Inkling 2 Small Max stays unrated because AA publishes no Max variant for it. Kimi K3 is not in this cohort.',
   },
   'Xplore RWE-bench': {
     role: 'Real-world mechanical, electrical and aerospace engineering tasks',
@@ -134,7 +134,7 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   'Andon Labs Vending-Bench 2': {
     role: 'Long-horizon business management in a simulated vending machine company',
     covers: `${MODELS.filter((model) => model.scores.vendingBench2 != null).length} models · 1 simulated year`,
-    note: 'Mean final bank balance after one year; higher is better. Negative balances are retained. The supplier simulation and harness are Andon Labs’ own. Gemini 4 Neon is mapped at Xhigh, the highest effort available for that model.',
+    note: 'Mean final bank balance after one year; higher is better. Negative balances are retained. The supplier simulation and harness are Andon Labs’ own. Gemini 4 Neon is mapped at Xhigh and Gemini 4 Argon at High, the highest effort available for each.',
   },
   'PromptArmor FrontierBreach': {
     role: 'Indirect prompt-injection attack success rate in enterprise workflows',
@@ -1018,7 +1018,7 @@ export function Data({
           </div>
           <span className="data-freshness">
             <span className="live-dot" />
-            Snapshot frozen 18 Nov 2026
+            Snapshot frozen 28 Nov 2026
           </span>
         </div>
         <div className="source-grid">
@@ -1367,7 +1367,7 @@ export function Data({
           Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} configurations ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
           matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
-          licensing and reuse terms. Last full source snapshot: 18 November 2026.
+          licensing and reuse terms. Last full source snapshot: 28 November 2026.
         </span>
       </div>
     </div>

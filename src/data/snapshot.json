@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-11-19T12:00:00.000Z",
-  "modelCount": 99,
-  "withArena": 23,
+  "builtAt": "2026-11-28T12:00:00.000Z",
+  "modelCount": 109,
+  "withArena": 25,
   "withProviders": 4,
-  "openWeights": 19,
+  "openWeights": 23,
   "sources": [
     {
       "name": "PromptArmor FrontierBreach",
@@ -20,25 +20,25 @@
     {
       "name": "Artificial Analysis Intelligence Index v5.0.1",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-11-18",
+      "snapshot": "2026-11-28",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "Artificial Analysis expanded benchmark suite",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-11-18",
+      "snapshot": "2026-11-28",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "Artificial Analysis model pages (gap fill)",
       "url": "https://artificialanalysis.ai/models",
-      "snapshot": "2026-11-18",
+      "snapshot": "2026-11-28",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "GDPx (SemiAnalysis)",
       "url": "https://gdpx.semianalysis.com/",
-      "snapshot": "2026-11-03",
+      "snapshot": "2026-11-28",
       "license": "SemiAnalysis GDPx terms"
     },
     {
@@ -68,7 +68,7 @@
     {
       "name": "Arena text leaderboard (style-controlled)",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "snapshot": "2026-11-18",
+      "snapshot": "2026-11-22",
       "license": "CC BY 4.0"
     },
     {
@@ -98,13 +98,13 @@
     {
       "name": "DesignArena (Intelligence.ai)",
       "url": "https://www.designarena.ai/leaderboard",
-      "snapshot": "2026-11-19",
+      "snapshot": "2026-11-28",
       "license": "DesignArena terms"
     },
     {
       "name": "AfterQuery CrossSearch",
       "url": "https://www.afterquery.com/blog/crosssearch",
-      "snapshot": "2026-11-12",
+      "snapshot": "2026-11-28",
       "license": "AfterQuery terms"
     },
     {
@@ -116,13 +116,13 @@
     {
       "name": "LiveBench 2.0",
       "url": "https://livebench.ai/",
-      "snapshot": "2026-11-11",
+      "snapshot": "2026-11-28",
       "license": "LiveBench public data"
     },
     {
       "name": "FrontierMemory v1.1",
       "url": "https://www.frontiermemory.com/",
-      "snapshot": "2026-11-19",
+      "snapshot": "2026-11-28",
       "license": "FrontierMemory public data"
     },
     {
@@ -134,13 +134,13 @@
     {
       "name": "Andon Labs Vending-Bench 2",
       "url": "https://andonlabs.com/evals/vending-bench-2",
-      "snapshot": "2026-11-19",
+      "snapshot": "2026-11-28",
       "license": "Andon Labs public data"
     },
     {
       "name": "Scale Labs MCP Atlas",
       "url": "https://labs.scale.com/leaderboard/mcp_atlas",
-      "snapshot": "2026-11-06",
+      "snapshot": "2026-11-28",
       "license": "Scale Labs public data"
     },
     {
@@ -151,12 +151,12 @@
     }
   ],
   "coverage": {
-    "arena": 23,
-    "design": 29,
+    "arena": 25,
+    "design": 32,
     "cyber": 16,
-    "spatial": 61,
+    "spatial": 65,
     "providers": 4,
-    "cost": 97,
-    "context": 99
+    "cost": 104,
+    "context": 109
   }
 }
