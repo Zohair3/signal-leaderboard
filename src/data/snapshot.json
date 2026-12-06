@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-11-28T12:00:00.000Z",
-  "modelCount": 109,
-  "withArena": 26,
+  "builtAt": "2026-12-06T12:00:00.000Z",
+  "modelCount": 121,
+  "withArena": 28,
   "withProviders": 4,
-  "openWeights": 24,
+  "openWeights": 32,
   "sources": [
     {
       "name": "PromptArmor FrontierBreach",
@@ -20,19 +20,19 @@
     {
       "name": "Artificial Analysis Intelligence Index v5.0.1",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-11-28",
+      "snapshot": "2026-12-06",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "Artificial Analysis expanded benchmark suite",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-11-28",
+      "snapshot": "2026-12-06",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "Artificial Analysis model pages (gap fill)",
       "url": "https://artificialanalysis.ai/models",
-      "snapshot": "2026-11-28",
+      "snapshot": "2026-12-06",
       "license": "Artificial Analysis data terms"
     },
     {
@@ -98,7 +98,7 @@
     {
       "name": "DesignArena (Intelligence.ai)",
       "url": "https://www.designarena.ai/leaderboard",
-      "snapshot": "2026-11-28",
+      "snapshot": "2026-12-06",
       "license": "DesignArena terms"
     },
     {
@@ -116,13 +116,13 @@
     {
       "name": "LiveBench 2.0",
       "url": "https://livebench.ai/",
-      "snapshot": "2026-11-28",
+      "snapshot": "2026-12-06",
       "license": "LiveBench public data"
     },
     {
       "name": "FrontierMemory v1.1",
       "url": "https://www.frontiermemory.com/",
-      "snapshot": "2026-11-28",
+      "snapshot": "2026-12-06",
       "license": "FrontierMemory public data"
     },
     {
@@ -151,12 +151,12 @@
     }
   ],
   "coverage": {
-    "arena": 26,
-    "design": 33,
+    "arena": 28,
+    "design": 34,
     "cyber": 16,
-    "spatial": 65,
+    "spatial": 77,
     "providers": 4,
-    "cost": 104,
-    "context": 109
+    "cost": 116,
+    "context": 121
   }
 }

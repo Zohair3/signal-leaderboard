@@ -119,7 +119,7 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   'LiveBench 2.0': {
     role: 'Agentic, coding, reasoning, browser, data-analysis, research and design suites',
     covers: `${MODELS.filter((model) => model.scores.livebench.overall != null).length} models · 7 suites`,
-    note: '6 November 2026 release, updated 11 November. Only exact model configurations are mapped, including GPT-6.2 Astra and Sol Max, Qwen4 Max, Inkling 2 Mini, and Gemini 4 Argon. Overall is LiveBench’s weighted mean: long agentic 2×, coding and design 1.5×, the rest 1×.',
+    note: '6 November 2026 release, updated 11 November. Only exact model configurations are mapped, including GPT-6.2 Astra and Sol Max, Qwen4 Max, GLM-5.4, Inkling 2 Mini, and Gemini 4 Argon. Overall is LiveBench’s weighted mean: long agentic 2×, coding and design 1.5×, the rest 1×.',
   },
   'FrontierMemory v1.1': {
     role: 'Memory generation from past agent trajectories, scored by downstream task solve rate',
@@ -164,7 +164,7 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   'DesignArena (Intelligence.ai)': {
     role: 'Human preference for generated websites, web apps, full-stack builds, games and 3D scenes',
     covers: `${SNAPSHOT.coverage.design} configurations · 6 leaderboards`,
-    note: 'Blind pairwise votes with a Bradley–Terry Elo. DesignArena lists one Muse Wonder (max) entry; the Muse Wonder variants share it. GPT-6.2 Astra and Sol are attached to the Max anchor because DesignArena publishes one entry per model family without an effort suffix. Gemini 4 Argon, Inkling 2 Small, Inkling 2 Mini, Tencent Hy4 and Hy4 Flash are mapped from their published entries. Family-level values can be measured at a different effort setting.',
+    note: 'Blind pairwise votes with a Bradley–Terry Elo. DesignArena lists one Muse Wonder (max) entry; the Muse Wonder variants share it. GPT-6.2 Astra and Sol are attached to the Max anchor because DesignArena publishes one entry per model family without an effort suffix. Gemini 4 Argon, DeepSeek V4 Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, Inkling 2 Small, Inkling 2 Mini, Tencent Hy4 and Hy4 Flash are mapped from their published entries. Family-level values can be measured at a different effort setting.',
   },
   'Anthropic Claude Fable 5.2 and Mythos 5.2': {
     role: 'Claude Fable 5.2 and Mythos 5.2 specs, vendor benchmarks and pricing',
@@ -1018,7 +1018,7 @@ export function Data({
           </div>
           <span className="data-freshness">
             <span className="live-dot" />
-            Snapshot frozen 28 Nov 2026
+            Snapshot frozen 6 Dec 2026
           </span>
         </div>
         <div className="source-grid">
@@ -1367,7 +1367,7 @@ export function Data({
           Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} configurations ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
           matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
-          licensing and reuse terms. Last full source snapshot: 28 November 2026.
+          licensing and reuse terms. Last full source snapshot: 6 December 2026.
         </span>
       </div>
     </div>
