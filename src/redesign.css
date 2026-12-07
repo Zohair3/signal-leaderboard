@@ -4023,3 +4023,22 @@ select {
   .lens-button__label { display: none; }
   .lens-button__name { display: inline; max-width: 96px; }
 }
+
+
+/* Desktop table: keep the column labels under the fixed masthead. */
+@media (min-width: 960px) {
+  .table-scroll {
+    overflow: visible;
+  }
+  .leaderboard-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .leaderboard-table thead th {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 6;
+    background: var(--paper-raised);
+    box-shadow: inset 0 -2px 0 var(--ink);
+  }
+}
