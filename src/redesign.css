@@ -4006,3 +4006,27 @@ select {
 .model-stat-strip strong {
   font-size: clamp(22px, 2.4vw, 30px);
 }
+
+
+/* Keep the column labels visible on desktop; mobile keeps the horizontal scroller. */
+@media (min-width: 900px) {
+  .table-scroll {
+    overflow: visible;
+  }
+  .leaderboard-table thead th {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 6;
+    background: var(--paper-raised);
+    box-shadow: inset 0 -2px 0 var(--ink);
+  }
+}
+
+
+/* Contain the signal trace to the hero so it never crosses the board copy. */
+.leaderboard-hero {
+  overflow: hidden;
+}
+.hero-copy h1 {
+  color: var(--ink);
+}
