@@ -3899,10 +3899,7 @@ select {
 /* Model pages were inheriting the dark-theme ink over a light canvas.
    Give the page its own themed ground so the hero and receipt agree. */
 .app--model {
-  background:
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 80px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 80px 100%,
-    var(--paper);
+  background: var(--paper);
 }
 .model-identity h1 {
   color: var(--ink);
