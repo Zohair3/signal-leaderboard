@@ -3838,6 +3838,9 @@ select {
     padding-top: 40px;
     padding-bottom: 34px;
   }
+  .signal-wave--hero {
+    display: none;
+  }
   .hero-copy {
     max-width: 100%;
   }
@@ -4025,10 +4028,16 @@ select {
 }
 
 
-/* Keep the lens button compact at laptop widths: show the lens name, not the label. */
-@media (max-width: 1380px) {
-  .lens-button__label { display: none; }
-  .lens-button__name { display: inline; max-width: 96px; }
+/* At laptop widths the masthead has no room for a full lens label. Keep the
+   sliders control, drop the text, and let the aria-label carry the profile. */
+@media (max-width: 1440px) {
+  .lens-button {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .lens-button__label,
+  .lens-button__name { display: none; }
 }
 
 
@@ -4038,7 +4047,7 @@ select {
   top: 0;
   bottom: auto;
   left: 34%;
-  height: 380px;
+  height: 300px;
   opacity: 0.5;
   mask-image: linear-gradient(90deg, transparent, #000 42%);
 }
