@@ -4060,8 +4060,8 @@ select {
 }
 
 /* Phones: the leaderboard keeps the score on screen instead of asking for a
-   horizontal scroll. Rank, model, signal, compare are the only columns that
-   answer the question on a narrow screen. */
+   horizontal scroll. Rank, model and signal answer the question on a narrow
+   screen; the rest of the columns return at tablet width. */
 @media (max-width: 760px) {
   .leaderboard-table {
     min-width: 0;
@@ -4069,7 +4069,29 @@ select {
   .leaderboard-table .col-arena,
   .leaderboard-table .col-speed,
   .leaderboard-table .col-cost,
-  .leaderboard-table .col-context {
+  .leaderboard-table .col-context,
+  .leaderboard-table .col-compare {
     display: none;
+  }
+  .leaderboard-table .col-rank {
+    width: 44px;
+  }
+  .leaderboard-table .model-cell {
+    max-width: 44vw;
+    overflow: hidden;
+  }
+  .leaderboard-table .model-cell__name {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .leaderboard-table .creator-glyph--md {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+  .leaderboard-table tbody td {
+    padding-left: 8px;
+    padding-right: 8px;
   }
 }
