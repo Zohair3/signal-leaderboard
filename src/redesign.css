@@ -35,6 +35,12 @@
 /* =========================================================
    1. Leaderboard — the ranking is the hero
    ========================================================= */
+/* Paint the page ground on the app itself: a transparent canvas can leave the
+   light paper showing through while the theme tokens say dark. */
+.app {
+  background: var(--paper);
+}
+
 .leaderboard-hero {
   padding-top: clamp(14px, 1.7vw, 24px);
   padding-bottom: clamp(16px, 1.9vw, 26px);
@@ -3721,6 +3727,7 @@ select {
 }
 .hero-replay {
   font-size: 10px;
+  white-space: nowrap;
 }
 .signal-wave {
   position: absolute;
@@ -3964,7 +3971,7 @@ select {
 .leaderboard-table tbody tr.is-podium td {
   background: color-mix(in srgb, var(--acid) 8%, var(--paper-raised));
 }
-.leaderboard-table tbody tr.is-podium .rank-number {
+.leaderboard-table tbody tr.is-podium .rank-number:not(.rank-number--first) {
   font-family: var(--font-display);
   font-size: 25px;
   line-height: 0.8;
@@ -4022,4 +4029,16 @@ select {
 @media (max-width: 1380px) {
   .lens-button__label { display: none; }
   .lens-button__name { display: inline; max-width: 96px; }
+}
+
+
+/* The hero trace belongs in the empty upper-right field: it fills the negative
+   space without crossing the lens copy, buttons or metadata. */
+.signal-wave--hero {
+  top: 0;
+  bottom: auto;
+  left: 34%;
+  height: 380px;
+  opacity: 0.5;
+  mask-image: linear-gradient(90deg, transparent, #000 42%);
 }
