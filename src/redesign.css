@@ -3869,3 +3869,140 @@ select {
     justify-content: center;
   }
 }
+
+/* =========================================================
+   Instrument pass 2 — sharper board, calmer chrome
+   ========================================================= */
+
+/* Header: stop the lens button from wrapping and keep the date readable. */
+.lens-button,
+.lens-button__label {
+  white-space: nowrap;
+}
+.lens-button__name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.site-header .main-nav {
+  gap: 18px;
+}
+@media (max-width: 1380px) {
+  .lens-button__name { display: none; }
+  .lens-button { padding-inline: 14px; }
+}
+@media (max-width: 1180px) {
+  .snapshot-status { display: none; }
+}
+
+/* Model pages were inheriting the dark-theme ink over a light canvas.
+   Give the page its own themed ground so the hero and receipt agree. */
+.app--model {
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 80px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 80px 100%,
+    var(--paper);
+}
+.model-identity h1 {
+  color: var(--ink);
+}
+
+/* The gate's source strip sits on top of the signal trace. Give it a clean
+   caption band so the names stay readable instead of fighting the line. */
+.lens-gate__sources {
+  position: relative;
+  z-index: 2;
+  background: var(--paper);
+  padding-bottom: 4px;
+}
+
+/* Board: a little more air, a clearer leader, less per-row noise. */
+.table-panel {
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+.leaderboard-table {
+  min-width: 940px;
+}
+.leaderboard-table thead th {
+  padding: 12px 12px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.leaderboard-table tbody td {
+  padding: 14px 12px;
+}
+.leaderboard-table .col-rank {
+  width: 54px;
+}
+.leaderboard-table .rank-number {
+  font-size: 13px;
+}
+.leaderboard-table .model-cell__name {
+  font-size: 13.5px;
+}
+.leaderboard-table .model-cell__meta {
+  margin-top: 3px;
+  font-size: 11.5px;
+}
+.leaderboard-table .score-cell__number {
+  font-size: 17px;
+}
+.leaderboard-table .score-cell__bar {
+  width: 84px;
+  height: 5px;
+  border-radius: 2px;
+}
+.leaderboard-table .score-cell {
+  gap: 6px;
+}
+.leaderboard-table tbody tr td:first-child::before {
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.leaderboard-table tbody tr:hover td:first-child::before,
+.leaderboard-table tbody tr.is-podium td:first-child::before {
+  opacity: 1;
+}
+.leaderboard-table tbody tr.is-podium td {
+  background: color-mix(in srgb, var(--acid) 8%, var(--paper-raised));
+}
+.leaderboard-table tbody tr.is-podium .rank-number {
+  font-family: var(--font-display);
+  font-size: 25px;
+  line-height: 0.8;
+  color: var(--ink);
+}
+.leaderboard-table tbody tr.is-podium .model-cell__name {
+  font-size: 14.5px;
+}
+.leaderboard-table tbody tr.is-podium td:first-child {
+  box-shadow: inset 3px 0 0 var(--signal);
+}
+
+/* Model page: stronger receipt and stat strip. */
+.model-rank-card {
+  box-shadow: var(--shadow-md);
+}
+.model-rank-card__top {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.model-rank-card__main {
+  margin-top: 18px;
+}
+.model-rank__number {
+  font-size: clamp(64px, 6.4vw, 86px);
+}
+.model-stat-strip {
+  margin-top: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.model-stat-strip > div {
+  padding: 16px 18px;
+}
+.model-stat-strip strong {
+  font-size: clamp(22px, 2.4vw, 30px);
+}

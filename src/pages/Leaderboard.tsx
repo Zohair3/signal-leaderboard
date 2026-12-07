@@ -1077,7 +1077,7 @@ export function Leaderboard({
               </span>
             </div>
 
-            <div className="table-panel" data-reveal>
+            <div className="table-panel">
               <div className="table-scroll">
                 <table
                   className={`leaderboard-table${
