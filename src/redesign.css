@@ -4051,3 +4051,25 @@ select {
   opacity: 0.5;
   mask-image: linear-gradient(90deg, transparent, #000 42%);
 }
+
+
+/* The lens actions are short labels; never break them across two lines. */
+.board-lens__actions .text-button,
+.board-lens__actions .text-link {
+  white-space: nowrap;
+}
+
+/* Phones: the leaderboard keeps the score on screen instead of asking for a
+   horizontal scroll. Rank, model, signal, compare are the only columns that
+   answer the question on a narrow screen. */
+@media (max-width: 760px) {
+  .leaderboard-table {
+    min-width: 0;
+  }
+  .leaderboard-table .col-arena,
+  .leaderboard-table .col-speed,
+  .leaderboard-table .col-cost,
+  .leaderboard-table .col-context {
+    display: none;
+  }
+}
