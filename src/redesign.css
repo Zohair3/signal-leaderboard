@@ -4006,18 +4006,7 @@ select {
 
 
 /* Keep the column labels visible on desktop; mobile keeps the horizontal scroller. */
-@media (min-width: 900px) {
-  .table-scroll {
-    overflow: visible;
-  }
-  .leaderboard-table thead th {
-    position: sticky;
-    top: var(--header-h);
-    z-index: 6;
-    background: var(--paper-raised);
-    box-shadow: inset 0 -2px 0 var(--ink);
-  }
-}
+
 
 
 /* Contain the signal trace to the hero so it never crosses the board copy. */
@@ -4026,4 +4015,11 @@ select {
 }
 .hero-copy h1 {
   color: var(--ink);
+}
+
+
+/* Keep the lens button compact at laptop widths: show the lens name, not the label. */
+@media (max-width: 1380px) {
+  .lens-button__label { display: none; }
+  .lens-button__name { display: inline; max-width: 96px; }
 }
