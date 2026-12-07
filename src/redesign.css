@@ -4095,3 +4095,31 @@ select {
     padding-right: 8px;
   }
 }
+
+
+/* Desktop: keep the column labels under the masthead while the 122 rows scroll.
+   The page owns the scroll; the card's own overflow must not trap the sticky
+   header. clip-path on the table keeps the card's rounded corners. */
+@media (min-width: 1024px) {
+  .table-panel {
+    overflow: visible;
+  }
+  .table-scroll {
+    overflow: visible;
+    clip-path: inset(0 round var(--radius));
+  }
+  .leaderboard-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .leaderboard-table thead {
+    border-bottom: 0;
+  }
+  .leaderboard-table thead th {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 6;
+    background: var(--paper-raised);
+    box-shadow: inset 0 -2px 0 var(--ink);
+  }
+}
