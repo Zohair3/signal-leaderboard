@@ -76,7 +76,6 @@
       "gamefeel": null,
       "frontierMemory": 0.8220000000000001,
       "rweBench": 0.62,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -364,8 +363,7 @@
         "dataAnalysis": 0.829,
         "research": 0.868,
         "design": 0.848
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -600,7 +598,6 @@
         "design": 0.817
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -853,7 +850,6 @@
         "design": 0.865
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -1016,8 +1012,7 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1148,7 +1143,6 @@
       "gamefeel": 0.524,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -1330,8 +1324,7 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -1481,7 +1474,6 @@
         "design": null
       },
       "rweBench": 0.27,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -1647,7 +1639,6 @@
         "design": 0.845
       },
       "rweBench": 0.29,
-      "vendingBench2": null,
       "mcpAtlas": 0.854,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -1917,7 +1908,6 @@
         "design": 0.808
       },
       "rweBench": 0.2,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": 0.754,
@@ -2158,7 +2148,6 @@
       "gamefeel": null,
       "frontierMemory": 0.17800000000000002,
       "rweBench": 0.3,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -2444,8 +2433,7 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -2576,7 +2564,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 24029,
       "designArena": {
@@ -2732,7 +2719,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -2888,7 +2874,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -3070,7 +3055,6 @@
         "design": 0.813
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -3313,7 +3297,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -3479,7 +3462,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -3636,7 +3618,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -3810,7 +3791,6 @@
         "design": null
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -3949,7 +3929,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -4132,7 +4111,6 @@
         "design": 0.778
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -4375,7 +4353,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -4532,7 +4509,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 8660.33,
       "designArena": {
@@ -4715,7 +4691,6 @@
         "design": 0.81
       },
       "rweBench": 0.19,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -4855,7 +4830,6 @@
       "gamefeel": 0.495,
       "frontierMemory": null,
       "rweBench": 0.08,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -5030,7 +5004,6 @@
         "design": null
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 37152.17,
       "sweBenchV2": null,
@@ -5263,7 +5236,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 13787,
       "designArena": {
@@ -5420,7 +5392,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 7150,
       "designArena": {
@@ -5604,7 +5575,6 @@
         "design": 0.763
       },
       "rweBench": 0.01,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -5858,7 +5828,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -6087,7 +6056,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -6269,7 +6237,6 @@
         "design": 0.713
       },
       "rweBench": 0.0,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 27973.33,
       "sweBenchV2": null,
@@ -6515,7 +6482,6 @@
       "gamefeel": null,
       "frontierMemory": 0.42200000000000004,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -6690,7 +6656,6 @@
         "design": null
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -6854,8 +6819,7 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -6986,7 +6950,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -7176,8 +7139,7 @@
         "dataAnalysis": 0.794,
         "research": 0.824,
         "design": 0.773
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7309,7 +7271,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 6368,
       "designArena": {
@@ -7478,7 +7439,6 @@
       "gamefeel": null,
       "frontierMemory": 0.17800000000000002,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -7668,8 +7628,7 @@
         "dataAnalysis": 0.8,
         "research": 0.909,
         "design": 0.707
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -7836,8 +7795,7 @@
         "dataAnalysis": 0.816,
         "research": 0.765,
         "design": 0.789
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": {
       "cweBench": 0.675,
@@ -7988,7 +7946,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -8150,7 +8107,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 18145.33,
       "designArena": {
@@ -8307,7 +8263,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -8471,7 +8426,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -8663,8 +8617,7 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -8807,7 +8760,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -8988,7 +8940,6 @@
         "design": 0.797
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -9250,7 +9201,6 @@
         "design": 0.754
       },
       "rweBench": 0.0,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -9491,7 +9441,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -9647,7 +9596,6 @@
       "gamefeel": null,
       "frontierMemory": 0.222,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -9830,8 +9778,7 @@
         "dataAnalysis": 0.786,
         "research": 0.684,
         "design": 0.764
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": {
       "cweBench": 0.683333333333333,
@@ -9981,7 +9928,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -10142,7 +10088,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 3142.33,
       "designArena": {
@@ -10325,7 +10270,6 @@
         "design": 0.802
       },
       "rweBench": 0.0,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 21107.33,
       "sweBenchV2": null,
@@ -10920,7 +10864,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 12897,
       "designArena": {
@@ -11089,7 +11032,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -11246,7 +11188,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -11408,7 +11349,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 1882.33,
       "designArena": {
@@ -11565,7 +11505,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -11748,7 +11687,6 @@
         "design": 0.659
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": 0.854,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -11999,7 +11937,6 @@
         "design": 0.735
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -12241,7 +12178,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 7608,
       "designArena": {
@@ -12410,7 +12346,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -12666,7 +12601,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -12848,7 +12782,6 @@
         "design": 0.801
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -13133,7 +13066,6 @@
         "design": 0.761
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -13387,7 +13319,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -13541,7 +13472,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 1574.67,
       "designArena": {
@@ -13733,8 +13663,7 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -13869,7 +13798,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -14064,7 +13992,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 4888,
       "designArena": {
@@ -14222,7 +14149,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -14377,7 +14303,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -14545,7 +14470,6 @@
       "gamefeel": null,
       "frontierMemory": 0.111,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -14793,7 +14717,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 3863.67,
       "designArena": {
@@ -14950,7 +14873,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 867.33,
       "designArena": {
@@ -15107,7 +15029,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 3172.33,
       "designArena": {
@@ -15291,7 +15212,6 @@
         "design": null
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -15559,7 +15479,6 @@
         "design": 0.604
       },
       "rweBench": 0.0,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -15793,7 +15712,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 1640,
       "designArena": {
@@ -15953,7 +15871,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -16105,7 +16022,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 8171.33,
       "designArena": {
@@ -16260,7 +16176,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 2099.67,
       "designArena": {
@@ -16442,7 +16357,6 @@
         "design": 0.816
       },
       "rweBench": 0.07,
-      "vendingBench2": null,
       "mcpAtlas": 0.872,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -16681,7 +16595,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 6797,
       "designArena": {
@@ -16836,7 +16749,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 15100.33,
       "designArena": {
@@ -17009,7 +16921,6 @@
         "design": null
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -17140,7 +17051,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -17295,7 +17205,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -17447,7 +17356,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 14750,
       "designArena": {
@@ -17629,7 +17537,6 @@
         "design": 0.697
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -17868,7 +17775,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -18023,7 +17929,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -18190,7 +18095,6 @@
       "gamefeel": null,
       "frontierMemory": 0.667,
       "rweBench": 0.12,
-      "vendingBench2": null,
       "mcpAtlas": 0.907,
       "lisanBench": null,
       "designArena": {
@@ -18441,7 +18345,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -18593,7 +18496,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -18775,7 +18677,6 @@
         "design": null
       },
       "rweBench": 0.0,
-      "vendingBench2": null,
       "mcpAtlas": 0.842,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -19427,7 +19328,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -19582,7 +19482,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 5108.33,
       "designArena": {
@@ -19764,7 +19663,6 @@
         "design": 0.8
       },
       "rweBench": 0.37,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -20003,7 +19901,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 7392.67,
       "designArena": {
@@ -20158,7 +20055,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -20313,7 +20209,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 8736,
       "designArena": {
@@ -20468,7 +20363,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 3875.67,
       "designArena": {
@@ -20650,7 +20544,6 @@
         "design": 0.796
       },
       "rweBench": 0.25,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -20878,7 +20771,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": 6006.33,
       "designArena": {
@@ -21033,7 +20925,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -21197,7 +21088,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -21358,7 +21248,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -21519,7 +21408,6 @@
       "gamefeel": null,
       "frontierMemory": 0.556,
       "rweBench": 0.4,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -21783,7 +21671,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -21952,7 +21839,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -22131,7 +22017,6 @@
         "design": 0.552
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": 0.76,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -22361,7 +22246,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -22540,7 +22424,6 @@
         "design": null
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -22694,7 +22577,6 @@
         "design": null
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -22838,7 +22720,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -22993,7 +22874,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -23157,7 +23037,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -23427,7 +23306,6 @@
         "design": 0.716
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -23559,7 +23437,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -23739,7 +23616,6 @@
         "design": null
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -23968,7 +23844,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -24147,7 +24022,6 @@
         "design": 0.581
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -24286,7 +24160,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -24464,8 +24337,7 @@
         "dataAnalysis": null,
         "research": null,
         "design": null
-      },
-      "vendingBench2": null
+      }
     },
     "cyberDetail": null,
     "sampleSizes": {
@@ -24590,7 +24462,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -24745,7 +24616,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -24927,7 +24797,6 @@
         "design": 0.724
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -25339,7 +25208,6 @@
         "design": 0.766
       },
       "rweBench": 0.0,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,
@@ -25574,7 +25442,6 @@
       "gamefeel": null,
       "frontierMemory": null,
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "designArena": {
@@ -25749,7 +25616,6 @@
         "design": 0.708
       },
       "rweBench": null,
-      "vendingBench2": null,
       "mcpAtlas": null,
       "lisanBench": null,
       "sweBenchV2": null,

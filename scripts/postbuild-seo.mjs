@@ -191,19 +191,17 @@ const rewrites = [
     destination: '/index.html',
   },
 ]
-fs.writeFileSync(
-  path.join(dist, 'vercel.json'),
-  `${JSON.stringify(
-    {
-      $schema: 'https://openapi.vercel.sh/vercel.json',
-      trailingSlash: false,
-      rewrites,
-    },
-    null,
-    2,
-  )}\n`,
-  'utf8',
-)
+const vercelConfig = `${JSON.stringify(
+  {
+    $schema: 'https://openapi.vercel.sh/vercel.json',
+    trailingSlash: false,
+    rewrites,
+  },
+  null,
+  2,
+)}\n`
+fs.writeFileSync(path.join(dist, 'vercel.json'), vercelConfig, 'utf8')
+fs.writeFileSync(path.join(root, 'vercel.json'), vercelConfig, 'utf8')
 
 console.log(
   `SEO shells: ${STATIC_ROUTES.length} routes + ${models.length} models; sitemap: ${sitemapEntries.length} URLs.`,
