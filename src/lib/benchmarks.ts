@@ -230,23 +230,23 @@ export const METRICS: Record<string, MetricDef> = {
   'aa-index': {
     id: 'aa-index',
     dimension: 'reasoning',
-    label: 'Intelligence Index v5.0',
+    label: 'Intelligence Index v5.1',
     shortLabel: 'AA Index',
     benchmark: 'Artificial Analysis Intelligence Index',
     description:
-      'A third-party composite of reasoning, coding, mathematics, science and agentic evaluations. We normalise it, but we do not pretend it is our own test.',
+      'A third-party composite of knowledge work, coding, science and general evaluations. v5.1 adds FrontierPhysics, upgrades AutomationBench and GDP.pdf, and moves to Terminal-Bench 4.1. We normalise it, but we do not pretend it is our own test.',
     path: 'intelligenceIndex',
     kind: 'composite',
     source: 'Artificial Analysis',
     sourceUrl: AA,
     unit: 'index',
     better: 'higher',
-    sample: 'Composite of 10 evals',
+    sample: 'Composite of 9 evaluations',
     weight: 1,
     tier: 'flagship',
-    released: '2026',
+    released: 'Dec 2026',
     caveat:
-      'A third-party composite. It can hide which sub-skill drove a score, so use the individual evals when the decision is narrow.',
+      'v5.1 scores average about three points lower than v5.0.2 because FrontierPhysics replaces CritPt v2 Hard. AA retired earlier models from the index, so they carry no index here and stay unrated on this metric rather than carrying a v5.0 value forward.',
   },
   'arc-agi-2': {
     id: 'arc-agi-2',
@@ -315,17 +315,17 @@ export const METRICS: Record<string, MetricDef> = {
     sourceUrl: 'https://www.swebench.com/',
     unit: 'percent',
     better: 'higher',
-    sample: 'Modeled from FrontierCode 2.0 and Terminal-Bench 4.0',
+    sample: 'Modeled from FrontierCode 2.0 and Terminal-Bench 4.1',
     weight: 0.4,
     tier: 'flagship',
     released: '2026',
     isNew: true,
     caveat:
-      'Modeled for this frozen snapshot from FrontierCode 2.0 and Terminal-Bench 4.0. Not an official SWE-bench Verified run; use it as a directional coding comparison.',
+      'Modeled for this frozen snapshot from FrontierCode 2.0 and Terminal-Bench 4.1. Not an official SWE-bench Verified run; use it as a directional coding comparison.',
     derive: (model) => {
       const value = weightedAvailable([
         { value: model.scores.frontierCode20, weight: 0.55 },
-        { value: model.scores.terminalBench40, weight: 0.45 },
+        { value: model.scores.terminalBench41, weight: 0.45 },
       ])
       return value == null ? null : clamp01(value)
     },
@@ -366,18 +366,18 @@ export const METRICS: Record<string, MetricDef> = {
     sourceUrl: 'https://livecodebench.github.io/',
     unit: 'percent',
     better: 'higher',
-    sample: 'Modeled from SciCode, FrontierCode 2.0 and Terminal-Bench 4.0',
+    sample: 'Modeled from SciCode, FrontierCode 2.0 and Terminal-Bench 4.1',
     weight: 0.2,
     tier: 'core',
     released: '2026',
     isNew: true,
     caveat:
-      'Modeled for this frozen snapshot from available SciCode, FrontierCode 2.0 and Terminal-Bench 4.0 inputs. Missing inputs are removed from the denominator. Not an official LiveCodeBench submission.',
+      'Modeled for this frozen snapshot from available SciCode, FrontierCode 2.0 and Terminal-Bench 4.1 inputs. Missing inputs are removed from the denominator. Not an official LiveCodeBench submission.',
     derive: (model) => {
       const value = weightedAvailable([
         { value: model.scores.scicode, weight: 0.45 },
         { value: model.scores.frontierCode20, weight: 0.35 },
-        { value: model.scores.terminalBench40, weight: 0.2 },
+        { value: model.scores.terminalBench41, weight: 0.2 },
       ])
       return value == null ? null : clamp01(value)
     },
@@ -385,22 +385,22 @@ export const METRICS: Record<string, MetricDef> = {
   'terminal-bench': {
     id: 'terminal-bench',
     dimension: 'coding',
-    label: 'Terminal-Bench 4.0',
+    label: 'Terminal-Bench 4.1',
     shortLabel: 'Terminal-Bench',
-    benchmark: 'Terminal-Bench 4.0',
+    benchmark: 'Terminal-Bench 4.1',
     description:
-      'Multi-step work in a real terminal: file editing, build systems, debugging and command-line judgement.',
-    path: 'scores.terminalBench40',
+      'Multi-step work in a real terminal: file editing, build systems, debugging and command-line judgement. Version 4.1 keeps the 66 tasks with updated verifiers that improve reliability and reward-hacking resistance.',
+    path: 'scores.terminalBench41',
     kind: 'public',
     source: 'Terminal-Bench / Artificial Analysis',
     sourceUrl: AA,
     unit: 'percent',
     better: 'higher',
-    sample: '40 tasks',
+    sample: '66 tasks',
     weight: 0.25,
     tier: 'flagship',
-    released: '2026',
-    caveat: 'Public harness; task contamination and harness differences can move scores.',
+    released: 'Dec 2026',
+    caveat: 'Public harness; task contamination and harness differences can move scores. AA moved the Intelligence Index from 4.0 to 4.1 in v5.0.2.',
   },
   'terminal-bench-science': {
     id: 'terminal-bench-science',
@@ -409,7 +409,7 @@ export const METRICS: Record<string, MetricDef> = {
     shortLabel: 'TB Science',
     benchmark: 'Terminal-Bench Science',
     description:
-      'Science-focused terminal work: inspect data, run experiments, fix code and report a defensible result. It complements Terminal-Bench 4.0 with domain reasoning rather than replacing it.',
+      'Science-focused terminal work: inspect data, run experiments, fix code and report a defensible result. It complements Terminal-Bench 4.1 with domain reasoning rather than replacing it.',
     path: 'scores.terminalBenchScience',
     kind: 'public',
     source: 'Terminal-Bench / Artificial Analysis',
@@ -461,18 +461,18 @@ export const METRICS: Record<string, MetricDef> = {
   'automation-bench': {
     id: 'automation-bench',
     dimension: 'agentic',
-    label: 'AutomationBench',
+    label: 'AutomationBench-AA 1.5',
     shortLabel: 'Automation',
-    benchmark: 'AutomationBench',
+    benchmark: 'AutomationBench-AA 1.5',
     description:
-      'End-to-end work across simulated workplace apps, scoring task completion while penalising unsafe or policy-breaking actions.',
+      'End-to-end work across simulated workplace apps, scoring task completion while penalising unsafe or policy-breaking actions. v1.5 uses 100 hardened tasks, each run three times.',
     path: 'scores.automationBench',
     kind: 'controlled',
     source: 'Artificial Analysis',
     sourceUrl: AA,
     unit: 'percent',
     better: 'higher',
-    sample: 'Up to 657 observed tasks',
+    sample: '100 tasks ? 3 repeats',
     weight: 0.28,
     tier: 'flagship',
     released: '2026',
@@ -731,7 +731,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '8/95 coverage in this snapshot. Only exact published model names are mapped; Gemini 4 Argon, GPT-5.6 Sol, Grok 4.6, Opus 5, Kimi K3 and Sonnet 5 are not in this cohort. A measured 0% is retained; missing models stay unrated. Do not over-weight this thin specialist signal.',
+      '9/134 coverage in this snapshot. Only exact published model names are mapped; Gemini 4 Argon, GPT-5.6 Sol, Grok 4.6, Opus 5, Kimi K3 and Sonnet 5 are not in this cohort. A measured 0% is retained; missing models stay unrated. Do not over-weight this thin specialist signal.',
   },
   frontiermemory: {
     id: 'frontiermemory',
@@ -753,29 +753,51 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '14/95 coverage. Exact effort matches are mapped, including Fable 5.2 Max. Inkling 2 Small Max stays unrated because AA publishes no Max variant for it. Kimi K3 and Gemini 4 Argon are not in this cohort. Letta runs the benchmark and scores the task agent with the better of two task models at max effort. A thin specialist signal; do not over-weight it.',
+      '25/134 coverage. Exact effort matches are mapped, including Fable 5.2 Max. Inkling 2 Small Max stays unrated because AA publishes no Max variant for it. Kimi K3 and Gemini 4 Argon are not in this cohort. Letta runs the benchmark and scores the task agent with the better of two task models at max effort. A thin specialist signal; do not over-weight it.',
   },
-  'vending-bench-2': {
-    id: 'vending-bench-2',
+  'atlas-finance': {
+    id: 'atlas-finance',
     dimension: 'agentic',
-    label: 'Vending-Bench 2',
-    shortLabel: 'Vending',
-    benchmark: 'Vending-Bench 2',
+    label: 'ATLAS-Finance-AA',
+    shortLabel: 'ATLAS Finance',
+    benchmark: 'ATLAS-Finance-AA',
     description:
-      'Models run a simulated vending machine business for a year, handling suppliers, pricing, inventory, refunds and long-horizon bookkeeping. Scored on final bank balance.',
-    path: 'scores.vendingBench2',
-    kind: 'independent',
-    source: 'Andon Labs Vending-Bench 2',
-    sourceUrl: 'https://andonlabs.com/evals/vending-bench-2',
-    unit: 'usd',
+      'Agents build an investment-banking Excel model from a brief and source material spread across simulated Outlook, Slack, Drive, Calendar and OneNote apps. Pass Rate is the share of attempts meeting every critical rubric check with no penalty.',
+    path: 'scores.atlasFinance',
+    kind: 'controlled',
+    source: 'Handshake AI / Artificial Analysis',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/atlas-finance-aa',
+    unit: 'percent',
     better: 'higher',
-    sample: '1 simulated year · 5–6 runs',
-    weight: 0.1,
+    sample: '100 tasks ? 3 attempts',
+    weight: 0.12,
     tier: 'specialist',
-    released: 'Nov 2026',
+    released: 'Dec 2026',
     isNew: true,
     caveat:
-      '15/95 coverage. Mean final bank balance after one simulated year; higher is better. A negative balance is retained, not clipped. Exact model names are mapped; Kimi K3.1 Pro, DeepSeek V4.1 Flash 1017 and Qwen3.8 Max are not in this snapshot. The harness and supplier simulation are Andon Labs’ own.',
+      'Strict pass rate: the best model passes 29.3% of attempts while earning 73.6% of rubric weight, so a high rubric score can hide critical errors. 17 models in this snapshot. A narrow finance signal.',
+  },
+  'aa-calendar-bench': {
+    id: 'aa-calendar-bench',
+    dimension: 'agentic',
+    label: 'AA-CalendarBench',
+    shortLabel: 'CalendarBench',
+    benchmark: 'AA-CalendarBench',
+    description:
+      'A calendar-management assistant benchmark: the model handles 13 busy-day scenarios with clashing, moved and mislabelled meetings, changes the calendar and writes the emails a good assistant would send.',
+    path: 'scores.calendarBench',
+    kind: 'controlled',
+    source: 'Artificial Analysis',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/aa-calendarbench',
+    unit: 'percent',
+    better: 'higher',
+    sample: '13 scenarios ? 5 runs',
+    weight: 0.08,
+    tier: 'specialist',
+    released: 'Dec 2026',
+    isNew: true,
+    caveat:
+      'Pass^5: a scenario counts only when all five runs score at least 90% of its points with no hard fail. 45 models in this snapshot. New v0.1 suite; a narrow agentic signal.',
   },
   'mcp-atlas': {
     id: 'mcp-atlas',
@@ -797,7 +819,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '5/95 coverage. Scale Labs’ default-configuration pass rate; tool exposure and judging are theirs. Fable 5.1, Opus 5.5, Inkling 2 Small and GLM-5.3 are base-name rows without a stated effort. Muse Spark Open is not mapped because Scale publishes Muse Spark and Muse Spark 1.1, not the Open variant. A thin specialist signal.',
+      '6/134 coverage. Scale Labs’ default-configuration pass rate; tool exposure and judging are theirs. Fable 5.1, Opus 5.5, Inkling 2 Small and GLM-5.3 are base-name rows without a stated effort. Muse Spark Open is not mapped because Scale publishes Muse Spark and Muse Spark 1.1, not the Open variant. A thin specialist signal.',
   },
   'livebench-overall': {
     id: 'livebench-overall',
@@ -819,7 +841,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '25/95 coverage. LiveBench publishes one highest-effort configuration per model; only exact configurations are mapped. GLM-5.3 is not mapped because LiveBench publishes only the Flash variant, and Muse Wonder Full is not mapped separately. The Overall overlaps its seven suites, so do not double-count it with them. This uses the published 6 Nov 2026 weighted Overall.',
+      '42/134 coverage. LiveBench publishes one highest-effort configuration per model; only exact configurations are mapped. GLM-5.3 is not mapped because LiveBench publishes only the Flash variant, and Muse Wonder Full is not mapped separately. The Overall overlaps its seven suites, so do not double-count it with them. This uses the published 6 Nov 2026 weighted Overall.',
   },
   'livebench-long-agentic': {
     id: 'livebench-long-agentic',
@@ -841,7 +863,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '25/95 coverage. This suite carries 2× weight in LiveBench Overall. A single failed agentic task moves the score by several points, so close results are ties.',
+      '42/134 coverage. This suite carries 2× weight in LiveBench Overall. A single failed agentic task moves the score by several points, so close results are ties.',
   },
   'livebench-coding': {
     id: 'livebench-coding',
@@ -863,7 +885,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '25/95 coverage. Deterministic grading; this suite carries 1.5× weight in LiveBench Overall.',
+      '42/134 coverage. Deterministic grading; this suite carries 1.5× weight in LiveBench Overall.',
   },
   'livebench-reasoning': {
     id: 'livebench-reasoning',
@@ -885,7 +907,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '25/95 coverage. Short, verifiable questions; one of the cheaper suites in the run.',
+      '42/134 coverage. Short, verifiable questions; one of the cheaper suites in the run.',
   },
   lisanbench: {
     id: 'lisanbench',
@@ -907,7 +929,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '29/95 coverage. Exact effort rows are mapped: Opus 5.5 Xhigh/High/Medium/Low, Sonnet 5.5 Xhigh/High/Medium/Low, Haiku 5.5 Xhigh/High/Medium/Low, GPT-6 Astra Medium/Low, GPT-6.1 Sol High/Medium/Low, Fable 5.1 Xhigh/High/Medium/Low, GPT-6 Luna High/Medium/Low, DeepSeek V4.1 Flash 1017 High/Max, Muse Wonder High/Max and Muse Wonder Full Max. The Muse Wonder Full Max run is incomplete (49/50 words, 134/150 trials). Max rows are absent from the source for several Anthropic and OpenAI families, so those Max configurations stay unrated. No LLM judge; chains are validated against a pinned dictionary.',
+      '29/134 coverage. Exact effort rows are mapped: Opus 5.5 Xhigh/High/Medium/Low, Sonnet 5.5 Xhigh/High/Medium/Low, Haiku 5.5 Xhigh/High/Medium/Low, GPT-6 Astra Medium/Low, GPT-6.1 Sol High/Medium/Low, Fable 5.1 Xhigh/High/Medium/Low, GPT-6 Luna High/Medium/Low, DeepSeek V4.1 Flash 1017 High/Max, Muse Wonder High/Max and Muse Wonder Full Max. The Muse Wonder Full Max run is incomplete (49/50 words, 134/150 trials). Max rows are absent from the source for several Anthropic and OpenAI families, so those Max configurations stay unrated. No LLM judge; chains are validated against a pinned dictionary.',
   },
   'livebench-browser': {
     id: 'livebench-browser',
@@ -929,7 +951,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '25/95 coverage. A model that cannot accept screenshots scores 0; this is a browser-agent signal, not general tool use.',
+      '42/134 coverage. A model that cannot accept screenshots scores 0; this is a browser-agent signal, not general tool use.',
   },
   'livebench-data-analysis': {
     id: 'livebench-data-analysis',
@@ -951,7 +973,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '25/95 coverage. Short table questions with one correct answer; not a full data-science workflow.',
+      '42/134 coverage. Short table questions with one correct answer; not a full data-science workflow.',
   },
   'livebench-research': {
     id: 'livebench-research',
@@ -973,7 +995,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '25/95 coverage. Rubric-graded reports; style and structure can move the score, not only factual coverage.',
+      '42/134 coverage. Rubric-graded reports; style and structure can move the score, not only factual coverage.',
   },
   'livebench-design': {
     id: 'livebench-design',
@@ -995,7 +1017,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '25/95 coverage. This suite carries 1.5× weight in LiveBench Overall. It is design-file output, not code correctness.',
+      '42/134 coverage. This suite carries 1.5× weight in LiveBench Overall. It is design-file output, not code correctness.',
   },
   hle: {
     id: 'hle',
@@ -1106,19 +1128,20 @@ export const METRICS: Record<string, MetricDef> = {
   'gdp-pdf': {
     id: 'gdp-pdf',
     dimension: 'knowledge',
-    label: 'GDP.pdf — all-pass',
+    label: 'GDP.pdf v1.1 - all-pass',
     shortLabel: 'GDP.pdf',
-    benchmark: 'GDP.pdf',
+    benchmark: 'GDP.pdf v1.1',
     description:
-      'Document-heavy professional reasoning where every sub-answer must be correct. A harsh, practical test of reading and synthesis.',
+      'Agentic document-heavy professional reasoning where a model works on the original PDF and every sub-answer must be correct. v1.1 adds an agent harness and an updated rubric.',
     path: 'scores.gdpPdfAllPass',
     kind: 'controlled',
     source: 'Artificial Analysis',
     sourceUrl: AA,
     unit: 'percent',
     better: 'higher',
-    sample: 'Document tasks',
+    sample: '100 tasks ? 5',
     weight: 0.1,
+    caveat: 'Agentic and judge-graded since v1.1. All-pass is harsh: part of the histogram can be correct and still score zero.',
   },
   lcr: {
     id: 'lcr',
@@ -1184,7 +1207,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '11/95 coverage. A domain signal, not clinical validation. HealthBench Professional is a separate 525-task subset; do not double-count both.',
+      '35/134 coverage. A domain signal, not clinical validation. HealthBench Professional is a separate 525-task subset; do not double-count both.',
   },
   mlcr: {
     id: 'mlcr',
@@ -1206,7 +1229,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '31/95 coverage. Medical long-context synthesis; a domain signal, not general capability. AA grades complete, non-contradictory answers with a three-judge panel.',
+      '105/134 coverage. Medical long-context synthesis; a domain signal, not general capability. AA grades complete, non-contradictory answers with a three-judge panel.',
   },
   'global-mmlu-lite': {
     id: 'global-mmlu-lite',
@@ -1229,7 +1252,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '0/95 coverage in this cohort. AA lists this as a legacy multilingual evaluation and publishes no rows for these models. Display-only, not scored.',
+      '0/134 coverage in this cohort. AA lists this as a legacy multilingual evaluation and publishes no rows for these models. Display-only, not scored.',
   },
   'rwe-bench': {
     id: 'rwe-bench',
@@ -1251,7 +1274,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '14/95 coverage. Native harness at max effort; deterministic verifiers. Fable 5.2 Max and Qwen3.8 Max Xhigh are mapped; Gemini 4 Argon is not in the cohort. DeepSeek V4.1 Flash is mapped to the 1017 Max row. A measured 0% is retained.',
+      '20/134 coverage. Native harness at max effort; deterministic verifiers. Fable 5.2 Max and Qwen3.8 Max Xhigh are mapped; Gemini 4 Argon is not in the cohort. DeepSeek V4.1 Flash is mapped to the 1017 Max row. A measured 0% is retained.',
   },
   'critpt-hard': {
     id: 'critpt-hard',
@@ -1269,6 +1292,30 @@ export const METRICS: Record<string, MetricDef> = {
     better: 'higher',
     sample: 'Hard subset',
     weight: 0.5,
+    caveat:
+      'Still published by AA, but no longer in the Intelligence Index after v5.1 replaced it with FrontierPhysics. Kept as legacy science evidence.',
+  },
+  'frontier-physics': {
+    id: 'frontier-physics',
+    dimension: 'science',
+    label: 'FrontierPhysics',
+    shortLabel: 'FrontierPhysics',
+    benchmark: 'FrontierPhysics',
+    description:
+      'End-to-end physics research: agents review the literature, run simulations or analyses, and submit results with a manuscript. AA runs 54 of the 56 tasks across nine physics domains, three times each.',
+    path: 'scores.frontierPhysics',
+    kind: 'controlled',
+    source: 'BenchFlow / Artificial Analysis',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/frontierphysics',
+    unit: 'percent',
+    better: 'higher',
+    sample: '54 tasks ? 3 runs',
+    weight: 0.45,
+    tier: 'flagship',
+    released: 'Dec 2026',
+    isNew: true,
+    caveat:
+      'New in AA Intelligence Index v5.1 at 10% weight, replacing CritPt v2 Hard. Scores are low (top model 35.2%) because a run needs the verifier and every blocking criterion; the suite is private and thinner than the core evals.',
   },
   'science-gpqa': {
     id: 'science-gpqa',
@@ -1375,7 +1422,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '11/95 coverage. Exact effort matches are mapped, including Fable 5.2 High and Gemini 4 Hydrogen High. Missing configurations stay unrated. A thin specialist design signal; do not over-weight it.',
+      '11/134 coverage. Exact effort matches are mapped, including Fable 5.2 High and Gemini 4 Hydrogen High. Missing configurations stay unrated. A thin specialist design signal; do not over-weight it.',
   },
   'designarena-overall': {
     id: 'designarena-overall',
@@ -1631,7 +1678,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '7/95 coverage. Thin specialist signal. AA implementation of Handshake AI’s VIALS; it tests evidence reading, not general visual reasoning.',
+      '24/134 coverage. Thin specialist signal. AA implementation of Handshake AI’s VIALS; it tests evidence reading, not general visual reasoning.',
   },
   mka: {
     id: 'mka',
@@ -1653,7 +1700,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '7/95 coverage. A multimodal knowledge-work signal with thin coverage. AA implementation of Google DeepMind’s MKA; do not read it as general spatial intelligence.',
+      '28/134 coverage. A multimodal knowledge-work signal with thin coverage. AA implementation of Google DeepMind’s MKA; do not read it as general spatial intelligence.',
   },
   'cyber-index': {
     id: 'cyber-index',
@@ -1931,7 +1978,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '0/95 coverage in this cohort. AA removed IFBench from the Intelligence Index after saturation and publishes no rows for these models. Display-only, not scored.',
+      '0/134 coverage in this cohort. AA removed IFBench from the Intelligence Index after saturation and publishes no rows for these models. Display-only, not scored.',
   },
   'persona-warmth': {
     id: 'persona-warmth',
@@ -2127,6 +2174,8 @@ export const DIMENSIONS: DimensionDef[] = [
     color: '#b67a2f',
     metrics: [
       'automation-bench',
+      'atlas-finance',
+      'aa-calendar-bench',
       'gdpx',
       'osworld',
       'bfcl-v3',
@@ -2140,7 +2189,6 @@ export const DIMENSIONS: DimensionDef[] = [
       'tau3-banking',
       'crosssearch',
       'frontiermemory',
-      'vending-bench-2',
       'mcp-atlas',
       'livebench-long-agentic',
       'livebench-browser',
@@ -2178,6 +2226,7 @@ export const DIMENSIONS: DimensionDef[] = [
     group: 'capability',
     color: '#7a5d8e',
     metrics: [
+      'frontier-physics',
       'critpt-hard',
       'aime-2026',
       'science-gpqa',

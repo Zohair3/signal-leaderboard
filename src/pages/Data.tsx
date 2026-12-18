@@ -86,15 +86,15 @@ function downloadCsv(filename: string, rows: Array<Array<unknown>>) {
 }
 
 const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string }> = {
-  'Artificial Analysis Intelligence Index v5.0.1': {
+  'Artificial Analysis Intelligence Index v5.1': {
     role: 'Capability, agentic, science and professional-domain results',
-    covers: `${MODELS.length} models · 40+ benchmark signals`,
-    note: 'A third-party composite and evaluation suite. Normalised here; never re-labelled as our own test.',
+    covers: `${MODELS.length} models ? 40+ benchmark signals`,
+    note: 'v5.1 adds FrontierPhysics, upgrades AutomationBench-AA to 1.5 and GDP.pdf to v1.1, and moves Terminal-Bench from 4.0 to 4.1. It is a third-party composite and evaluation suite; normalised here, never re-labelled as our own test. AA retired earlier models from the index, so those rows carry no index and stay unrated on this metric rather than carrying a v5.0 score forward.',
   },
   'Artificial Analysis expanded benchmark suite': {
     role: 'Additional AA evaluations outside the Intelligence Index',
-    covers: '11–31 models depending on evaluation',
-    note: 'HealthBench, MLCR-AA, VIALS-AA and MKA are scored. IFBench and Global-MMLU-Lite are display-only because AA publishes no rows for this cohort. AA runs or collects each evaluation; the harness is theirs.',
+    covers: '10?134 models depending on evaluation',
+    note: 'HealthBench, MLCR-AA, VIALS-AA and MKA are scored. IFBench, Global-MMLU-Lite, MMLU-Pro, LiveCodeBench and AIME are display-only or modeled elsewhere; AA publishes no rows for this cohort on several of them. FrontierPhysics is inside the v5.1 index; ATLAS-Finance-AA and AA-CalendarBench have their own source entries.',
   },
   'Artificial Analysis Cyber Index v1': {
     role: 'Cyber Index and its three sub-benchmarks',
@@ -118,23 +118,18 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   },
   'LiveBench 2.0': {
     role: 'Agentic, coding, reasoning, browser, data-analysis, research and design suites',
-    covers: `${MODELS.filter((model) => model.scores.livebench.overall != null).length} models · 7 suites`,
-    note: '6 November 2026 release, updated 11 November. Only exact model configurations are mapped, including GPT-6.2 Astra and Sol Max, Qwen4 Max, GLM-5.4, Inkling 2 Mini, and Gemini 4 Argon. Overall is LiveBench’s weighted mean: long agentic 2×, coding and design 1.5×, the rest 1×.',
+    covers: `${MODELS.filter((model) => model.scores.livebench.overall != null).length} models ? 7 suites`,
+    note: '16 December 2026 release. Overall is LiveBench 2.0 weighted mean: long agentic 2?, coding and design 1.5?, the rest 1?. Exact configurations are mapped including GPT-6.3 Astra, Mistral 5 Flash and Nano, DeepSeek V4.1 Flash 1214, Muse Ember 1.1, Qwen4 35B and Gemini 4 Neon. Earlier release values remain where a model was not re-run.',
   },
   'FrontierMemory v1.1': {
     role: 'Memory generation from past agent trajectories, scored by downstream task solve rate',
-    covers: `${MODELS.filter((model) => model.scores.frontierMemory != null).length} models · 15 tasks · 3 runs`,
-    note: 'Letta-run benchmark. Exact effort matches are mapped, including Fable 5.2 Max, GPT-6.2 Astra and Sol Max, Qwen4 Max Xhigh, and Gemini 4 Argon High. Inkling 2 Small Max stays unrated because AA publishes no Max variant for it. Kimi K3 is not in this cohort.',
+    covers: `${MODELS.filter((model) => model.scores.frontierMemory != null).length} models ? 15 tasks ? 3 runs`,
+    note: 'Letta-run benchmark read 18 December 2026. Only the Letta Dream rows are mapped; exact configurations include GPT-6.3 Astra Max, DeepSeek V4.1 Flash 1214 Max, Fable 5.2 Max and GLM-5.4 Max. Grok 4.7 is attached to High; the old Xhigh value is cleared.',
   },
   'Xplore RWE-bench': {
     role: 'Real-world mechanical, electrical and aerospace engineering tasks',
-    covers: `${MODELS.filter((model) => model.scores.rweBench != null).length} models · 20 tasks · 3 domains`,
-    note: 'Xplore’s native harness at max effort, graded by deterministic verifiers with no LLM judge. Fable 5.2 Max and Qwen3.8 Max Xhigh are mapped; Gemini 4 Argon is not in this cohort.',
-  },
-  'Andon Labs Vending-Bench 2': {
-    role: 'Long-horizon business management in a simulated vending machine company',
-    covers: `${MODELS.filter((model) => model.scores.vendingBench2 != null).length} models · 1 simulated year`,
-    note: 'Mean final bank balance after one year; higher is better. Negative balances are retained. The supplier simulation and harness are Andon Labs’ own. Gemini 4 Neon is mapped at Xhigh and Gemini 4 Argon at High, the highest effort available for each.',
+    covers: `${MODELS.filter((model) => model.scores.rweBench != null).length} models ? 20 tasks ? 3 domains`,
+    note: 'Published 12 December 2026. Native harness at the model\'s stated effort, graded by deterministic verifiers with no LLM judge. GPT-6.3 Astra Max leads at 76%. Effort matches are exact: Gemini 4 Neon, 4 Hydrogen and 4 Argon use their High rows.',
   },
   'PromptArmor FrontierBreach': {
     role: 'Indirect prompt-injection attack success rate in enterprise workflows',
@@ -159,12 +154,12 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   'Arena text leaderboard (style-controlled)': {
     role: 'Human preference ratings and category Elo',
     covers: `${SNAPSHOT.coverage.arena} models`,
-    note: 'Blind pairwise votes, matched explicitly by model name. Unmatched models stay unrated.',
+    note: 'Snapshot 15 December 2026. Blind pairwise votes, matched by explicit model name. Gemini 4 Neon moved to its xHigh row; GPT-6.3 Astra, GPT-6.2 Astra and Sol, Claude Fable 5.2, Gemini 4 Hydrogen, MiniMax-M4, Kimi K3.1 Pro and Muse Ember were added. DeepSeek V4.1 Flash 1017 keeps its older October row because LMArena no longer lists that name.',
   },
   'DesignArena (Intelligence.ai)': {
     role: 'Human preference for generated websites, web apps, full-stack builds, games and 3D scenes',
-    covers: `${SNAPSHOT.coverage.design} configurations · 6 leaderboards`,
-    note: 'Blind pairwise votes with a Bradley–Terry Elo. DesignArena lists one Muse Wonder (max) entry; the Muse Wonder variants share it. GPT-6.2 Astra and Sol are attached to the Max anchor because DesignArena publishes one entry per model family without an effort suffix. Gemini 4 Argon, DeepSeek V4 Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, Inkling 2 Small, Inkling 2 Mini, Tencent Hy4 and Hy4 Flash are mapped from their published entries. Family-level values can be measured at a different effort setting.',
+    covers: `${SNAPSHOT.coverage.design} configurations ? 6 leaderboards`,
+    note: 'Read 18 December 2026. Blind pairwise votes with a Bradley-Terry Elo. One family-level entry is attached to the highest effort row (Gemini 4 Carbon, Hydrogen, Neon and Argon at their top variant; GPT-6.2 Astra and Sol at Max). Muse Wonder Full and Muse Wonder now have separate entries. Mistral 5 Flash and Nano appear on Game Dev only and stay unrated on the other boards.',
   },
   'Anthropic Claude Fable 5.2 and Mythos 5.2': {
     role: 'Claude Fable 5.2 and Mythos 5.2 specs, vendor benchmarks and pricing',
@@ -179,13 +174,34 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   'Thinking Machines Inkling 2 Small': {
     role: 'Inkling 2 Small specs, vendor benchmarks and pricing',
     covers: '1 model',
-    note: 'Weights were still pending at this snapshot, so the model is marked proprietary with an open-weights caveat.',
+    note: 'Weights were pending at the previous snapshot. AA now lists the model as open weights under Apache 2.0, so the row is updated to open in this snapshot.',
   },
   'Moonshot Kimi K3.1 Pro weights': {
     role: 'Kimi K3.1 Pro open-weights release',
     covers: '1 model',
     note: 'Weights published on 5 Nov 2026; the model row is updated to open weights.',
   },
+  'BenchFlow FrontierPhysics': {
+    role: 'End-to-end physics research with literature review, simulations and a manuscript',
+    covers: `${MODELS.filter((model) => model.scores.frontierPhysics != null).length} models ? 54 tasks ? 3 runs`,
+    note: 'New in AA Intelligence Index v5.1 at 10% weight, replacing CritPt v2 Hard. AA runs 54 of the 56 BenchFlow tasks (excluding two GPU-dependent tasks) across nine domains, three times each, and grades manuscripts with three GPT-6 Luna reviewers. A run scores zero unless the verifier and every blocking criterion pass.',
+  },
+  'Handshake AI ATLAS-Finance-AA': {
+    role: 'Investment-banking Excel modeling inside a simulated firm',
+    covers: `${MODELS.filter((model) => model.scores.atlasFinance != null).length} models ? 100 tasks ? 3 attempts`,
+    note: 'Launched 14 December 2026. Pass Rate is the share of attempts meeting every critical rubric check with no penalty; 50 public and 50 held-out tasks. The best score is 29.3% while the same model earns 73.6% of rubric weight, so failures are often real analysis errors rather than total misses.',
+  },
+  'AA-CalendarBench v0.1': {
+    role: 'Calendar management and email follow-ups across a busy working day',
+    covers: `${MODELS.filter((model) => model.scores.calendarBench != null).length} models ? 13 scenarios ? 5 runs`,
+    note: 'Published 10 December 2026. The model works as an assistant in a calendar/email sandbox and must resolve clashes, moved meetings and other changes. Pass^5 counts a scenario only when all five runs score at least 90% of its points with no hard fail.',
+  },
+  'GDPx (SemiAnalysis)': {
+    role: 'Economic value of model work on real professional tasks',
+    covers: `${MODELS.filter((model) => model.scores.gdpX != null).length} models shown on the public headline list`,
+    note: 'Read 18 December 2026. Only the 11 models on the public headline list are scored; models outside that list stay unrated rather than carrying an older reading. GPT-6.3 Astra leads at 29.3.',
+  },
+
 }
 
 function pearsonCorrelation(pairs: Array<[number, number]>): number | null {
@@ -1018,7 +1034,7 @@ export function Data({
           </div>
           <span className="data-freshness">
             <span className="live-dot" />
-            Snapshot frozen 7 Dec 2026
+            Snapshot frozen 18 Dec 2026
           </span>
         </div>
         <div className="source-grid">
@@ -1367,7 +1383,7 @@ export function Data({
           Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} configurations ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
           matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
-          licensing and reuse terms. Last full source snapshot: 7 December 2026.
+          licensing and reuse terms. Last full source snapshot: 18 December 2026.
         </span>
       </div>
     </div>

@@ -80,6 +80,7 @@ export interface ModelScores {
   scicode: number | null
   livecodebench: number | null
   terminalBench40: number | null
+  terminalBench41: number | null
   terminalBenchScience: number | null
   automationBench: number | null
   enterpriseOpsGym: number | null
@@ -107,6 +108,9 @@ export interface ModelScores {
   mmmuPro: number | null
   cyberIndex: number | null
   frontierBreach: number | null
+  frontierPhysics: number | null
+  atlasFinance: number | null
+  calendarBench: number | null
   ifbench: number | null
   aime25: number | null
   math500: number | null
@@ -116,7 +120,6 @@ export interface ModelScores {
   gamefeel: number | null
   frontierMemory: number | null
   rweBench: number | null
-  vendingBench2: number | null
   mcpAtlas: number | null
   lisanBench: number | null
   designArena: DesignArenaScores
