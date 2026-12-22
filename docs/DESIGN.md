@@ -1,9 +1,9 @@
-# DESIGN.md - Signal, the Mineral Instrument (bone / ink-green / aged brass / patina)
+# Design system - Signal, the Mineral Instrument (bone / ink-green / aged brass / patina)
 
 Supersedes the neutral paper/spruce professional pass. Product truth (data, scoring, routes, chart
 measures, caveats) is unchanged except for the explicit availability updates: Carbon is marked
 publicly available and Muse Wonder Full is subscription-only. This file documents the current visual
-system.
+system. For current data and architecture, see [DATA.md](DATA.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Thesis
 
@@ -101,11 +101,11 @@ paper. No decorative glows, glass, texture overlays or gradient spectacle.
   fine-tune controls live on `/lens` and in the studio. The score-anatomy column is merged into the
   Signal cell as a small contribution bar.
 - **Alternate leaderboards:** one switchable panel after the main table with six views — All-round,
-  Best value, Fastest, Cheapest, Human-rated, Open weights. Same 33-model cohort, same evidence,
+  Best value, Fastest, Cheapest, Human-rated, Open weights. Same 134-configuration cohort, same evidence,
   different question. The panel shows one top-five board at a time, not six stacked cards.
 - Lens: hero + two mode cards (active = pale lavender with royal inset); editor sheet; paper summary
   rail; one primary action. The editor and the board rail expose a persisted **Private benchmarks only**
-  toggle. It scores only controlled held-out suites, provider telemetry and modeled proxies; public
+  toggle. It scores only controlled or independent held-out suites, provider telemetry and modeled proxies; public
   benchmarks, human votes, prices and specs stay visible but are excluded, and dimensions without
   private evidence drop out while the remaining weights are renormalised.
 - Model: identity + paper rank card; mono stat strip; radar + deep-royal score receipt; ledger;
@@ -238,9 +238,15 @@ opens a focused lens gate:
   at 300, 320, 360 and 390px; headings use `text-wrap: balance`, the hero no longer clips its own
   type, the gate respects safe-area insets, and the source names keep their brand casing.
 
-The 13 November data refresh adds Gemini 4 Hydrogen (12 November, Xhigh), fills sourced nulls for
-Claude Fable 5.2, Muse Ember, Inkling 2 Small and other models, and adds AfterQuery CrossSearch as a
-specialist agentic pass^3 signal with 8/33 coverage. Missing values stay missing.
+The 13 November and 18 November data refreshes added GPT-6.2 Astra and GPT-6.2 Sol with all five
+published efforts, Gemini 4 Hydrogen, AfterQuery CrossSearch, GameFeel Benchmark v1.5, LiveBench
+2.0, FrontierMemory v1.1, the remaining AA evaluations (HealthBench, MLCR-AA, VIALS-AA and MKA,
+with IFBench and Global-MMLU-Lite display-only), Xplore RWE-bench, Scale Labs MCP Atlas and
+LisanBench, and every published thinking level as a separate catalog row. The 18 December 2026
+refresh moved the index to Artificial Analysis Intelligence Index v5.1, added FrontierPhysics,
+ATLAS-Finance-AA, AA-CalendarBench and Terminal-Bench 4.1, and retired Vending-Bench 2. Missing
+values stay missing. See [DATA.md](DATA.md) and [CHANGELOG.md](../CHANGELOG.md) for the current
+snapshot and data rules.
 
 ## Waivers from anti-slop detectors
 
