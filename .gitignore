@@ -7,10 +7,30 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Build output and dependencies
 node_modules
 dist
 dist-ssr
+*.tsbuildinfo
+
+# Environment and deployment
+.vercel
+.env*
 *.local
+
+# Local secrets and archives
+Important Keys.txt
+signal-dist.zip
+*.zip
+
+# Local working folders kept out of source control
+backups/
+redesign/
+EVAL/
+signal-for-priors/
+.opencode/
+.playwright-mcp/
+opencode.jsonc
 
 # Editor directories and files
 .vscode/*
@@ -22,6 +42,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-.vercel
-.env*

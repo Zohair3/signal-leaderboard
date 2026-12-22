@@ -1,6 +1,6 @@
-# PRODUCT.md
+# Product
 
-## Product
+## Overview
 
 Signal is an independent, tunable AI model leaderboard that shows its work. It fuses benchmark
 capability, human preference (LMArena and DesignArena), and practicalities (task time, cost, context)
@@ -36,11 +36,11 @@ and decide for themselves.
 
 ## Constraints
 
-- Do not change data, scoring, routes, charts' meaning, caveats or features.
+- Changes to data, scoring, routes, chart meaning, caveats or features must be explicit and documented.
 - Do not invent values or borrow scores.
 - Do not hide missingness.
 - Accessibility and responsive behavior are floors.
-- The redesign is a visual and interaction redesign, not a data revision.
+- Visual changes must not silently change the product truth.
 
 ## Success
 

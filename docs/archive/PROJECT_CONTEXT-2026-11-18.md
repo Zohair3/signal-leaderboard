@@ -1,3 +1,5 @@
+> **Archive notice:** This is the full product and design handoff as of 18 November 2026. The visual system, code and data have changed since then. For the current snapshot, see [README](../../README.md), [CHANGELOG](../../CHANGELOG.md), [Architecture](../ARCHITECTURE.md) and [Data](../DATA.md). Screenshots referenced below are historical visuals from 10-13 November 2026.
+
 # Signal — Full Project Context & Handoff
 
 **Last updated:** 13 November 2026  
@@ -15,7 +17,7 @@ restrained and reduced-motion safe: scroll progress, one hero entrance, major-se
 values, quick-card tilt and quiet hover feedback. Vercel Web Analytics, Speed Insights, Open
 Graph/Twitter metadata, robots, sitemap and JSON-LD are enabled. Routes are path-based (`/lens`,
 `/method`, `/model/:slug`, …) with build-time route shells and legacy `#/...` rewrites. A persisted
-**Private benchmarks only** mode restricts scoring to controlled held-out suites, provider telemetry
+**Private benchmarks only** mode restricts scoring to controlled or independent held-out suites, provider telemetry
 and modeled proxies. See `DESIGN.md` for the current visual system. The product, data and scoring
 sections below remain canonical; the original visual-system section is retained as baseline history.
 Where the old visual description conflicts with `DESIGN.md`, `DESIGN.md` wins for visuals.
@@ -40,7 +42,7 @@ may replace the look, but it must preserve the functionality and meaning describ
 > leaderboard; the board is not presented as the ranking until a lens is chosen. The board carries a
 > persistent lens receipt. Gemini 4 Hydrogen (12 November, Xhigh) is added from Artificial Analysis
 > model-page data. Sourced nulls are filled for Claude Fable 5.2, Muse Ember, Inkling 2 Small and
-> other models. AfterQuery CrossSearch is a specialist agentic pass^3 signal with 8/33 coverage;
+> other models. AfterQuery CrossSearch is a specialist agentic pass^3 signal with 8/95 coverage;
 > missing values stay missing and measured zeroes are retained. The app is checked at 300–390px with
 > no hard 320px minimum.
 
@@ -65,7 +67,7 @@ The project is **not a git repository** in the current workspace. Changes are un
   - `src/components/Header.tsx:44` - `react(set-state-in-effect)`.
 - Browser QA: no console errors, page errors or horizontal overflow at 1440px and 390px.
 - Light and dark themes checked.
-- Current screenshots are in `docs/current-visuals/`.
+- Current screenshots are in `visuals/`.
 
 ---
 
@@ -137,7 +139,7 @@ Desktop header order: **Leaderboard · Lens · Compare · Harnesses · Method ·
 
 Header also contains:
 - Signal brand mark and "MODEL INTELLIGENCE" lockup.
-- Snapshot status: **10 Nov 2026** (links to Data).
+- Snapshot status: **14 Nov 2026** (links to Data).
 - Theme toggle (light/dark).
 - "LENS STUDIO [profile name]" button (opens the guided/preset modal; the **Lens** nav item opens the dedicated page).
 - Mobile menu button under 940px.
@@ -168,14 +170,14 @@ Page titles:
 
 ## 4. Data snapshot
 
-**Snapshot date:** 10 November 2026  
-**Built at:** `2026-11-10T12:00:00.000Z`  
-**Cohort:** 33 models  
-**Signals:** 68 benchmark/price/spec signals (63 scored metrics + 5 display-only metrics); 4 operating methods are documented separately. Nine of the scored metrics are transparent modeled proxies for this frozen future snapshot.
-**Sources:** 15  
-**Arena matches:** 22 models, 422,843 human votes  
-**DesignArena matches:** 27 models across 6 human-vote boards  
-**Provider endpoints:** 58 across 4 models  
+**Snapshot date:** 18 November 2026  
+**Built at:** `2026-11-18T12:00:00.000Z`  
+**Cohort:** 95 configurations across 35 model families, including every published thinking level  
+**Signals:** 88 benchmark/price/spec signals (81 scored metrics + 7 display-only metrics); 4 operating methods are documented separately. Nine of the scored metrics are transparent modeled proxies for this frozen future snapshot.
+**Sources:** 22  
+**Arena matches:** 22 configurations (one anchor effort per family), 422,843 human votes  
+**DesignArena matches:** 26 configurations across 6 human-vote boards  
+**Provider endpoints:** 58 across 4 configurations  
 **Scoring dimensions:** 15
 
 ### 4.1 Sources
@@ -193,12 +195,24 @@ Page titles:
 11. Thinking Machines Inkling 2 Small — https://thinkingmachines.ai/news/inkling-2-small/
 12. Moonshot Kimi K3.1 Pro weights — https://huggingface.co/moonshotai/Kimi-K3.1-Pro
 13. DesignArena (Intelligence.ai) — https://www.designarena.ai/leaderboard (methodology: https://notes.designarena.ai/methodology)
+14. AfterQuery CrossSearch — https://www.afterquery.com/blog/crosssearch
+15. GameFeel Benchmark v1.5 — https://kodasdream.github.io/gamefeel-benchmark/
+16. LiveBench 2.0 — https://livebench.ai/
+17. FrontierMemory v1.1 — https://www.frontiermemory.com/
+18. Xplore RWE-bench — https://xplore.ai/rwe-bench
+19. Andon Labs Vending-Bench 2 — https://andonlabs.com/evals/vending-bench-2
+20. Scale Labs MCP Atlas — https://labs.scale.com/leaderboard/mcp_atlas
+21. LisanBench — https://lisanbench.com/
 
 Additional harness sources are listed on the Harnesses page (Anthropic, OpenAI, Cursor, GitHub Copilot, DeepSeek Harness, OpenCode, Cline/Aider/Roo/Continue/Kilo Code, Terminal-Bench stack results).
 
 Nine benchmark names in the catalogue are **modeled proxies** (ARC-AGI-2, SWE-bench Verified, LiveCodeBench, OSWorld, BFCL v3, SimpleQA, AIME 2026, FACTS Grounding, IFEval). Their links point to the official benchmark pages for methodology, but the values are derived from the snapshot’s existing scores. They are not additional primary data sources.
 
 ### 4.2 Model cohort
+
+The catalog carries **95 configurations across 35 model families**. Every published thinking level is a separate row — Max, Xhigh, High, Medium, Low or Minimal — with its own AA scores, prices, speed and context. Human-preference and provider rows are attached to one anchor effort per family, never duplicated across variants.
+
+The table below lists the 33 base families; effort variants live in `src/data/models.json` and each has its own `/model/:slug` route.
 
 | Model | Creator | Release | Context | Speed tok/s | Arena | GDPx | Provider rows |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -260,11 +274,11 @@ DesignArena publishes one Muse Wonder (max) row; both Muse Wonder rows in this c
 - **No monthly cost (2):** Muse Wonder Full (null prices), K2 Horizon 375B A23B (zero prices treated as missing, not free).
 - **Provider tables (4):** DeepSeek V4.1 Flash 1017 (22), GLM-5.3 (26), Qwen3.8 27B (9), Mistral Large 4 (1) = 58 endpoints.
 - **Context:** 32/32.
-- **Monthly cost coverage:** 30/32.
-- **Task-clock coverage:** 28/32.
+- **Monthly cost coverage:** 94/95.
+- **Task-clock coverage:** 92/95.
 - **Cyber:** 14/32.
-- **Spatial:** 25/33 models have at least one spatial metric; AA 3D Arena alone is 17/33.
-- **DesignArena:** 27/33 models have at least one board; Overall 26/33, Website 27/33, Web Apps 13/33, Full-Stack 7/33, Game Dev 26/33, 3D Design 26/33.
+- **Spatial:** 62/95 configurations have at least one spatial metric; AA 3D Arena alone is 20/95.
+- **DesignArena:** 26/95 configurations have at least one board; Overall 26/95, Website 27/95, Web Apps 13/95, Full-Stack 7/95, Game Dev 26/95, 3D Design 26/95.
 - **Modeled benchmarks:** 32/32 for ARC-AGI-2, SWE-bench Verified, LiveCodeBench, OSWorld, BFCL v3, SimpleQA, AIME 2026 and FACTS Grounding; 23/32 for IFEval.
 
 Important: zero prices and missing values are not rendered as `$0` or zero performance. K2 Horizon’s zero prices are treated as unknown; Muse Wonder Full has no speed/cost/published clock.
@@ -282,7 +296,7 @@ Each metric declares `better: 'higher' | 'lower'`. Lower-is-better metrics are i
 
 ### 5.2 Cohort percentile
 
-Each reported metric value becomes a 0-100 midrank percentile within the 33-model cohort:
+Each reported metric value becomes a 0-100 midrank percentile within the 95-configuration cohort:
 
 ```text
 p = 100 × (strictly below + 0.5 × ties) / (n − 1)
@@ -611,7 +625,7 @@ The manual studio has:
   - **Recommended** reset for that parameter only.
   - Benchmark total and gap action.
 - **Benchmark mix** editor (benchmark mode):
-  - 63 scored benchmarks grouped by category and dimension.
+  - 81 scored benchmarks grouped by category and dimension.
   - Any number can be active; zero-weight rows are allowed.
   - Global percentage input, slider, per-row gap action and benchmark brief.
   - Recommended global share per row (`Rec. <1%` when a tiny default rounds below 1%).
@@ -817,7 +831,7 @@ Default weights are within-dimension relative weights. Coverage is out of 32.
 
 These nine are **modeled proxies**, not independently run evaluations. The catalogue, benchmark briefs and Method page all say so; the derivation formulas live in `src/lib/benchmarks.ts`.
 
-DesignArena is a separate human-preference source, not a modeled proxy. Its six boards - Overall, Website, Web Apps, Full-Stack, Game Dev and 3D Design - use Bradley-Terry Elo and cover 26/27/13/7/26/26 of 33 models. The Design dimension weights them 28/22/18/16/8/8. Preference is not correctness, and family-level values can differ by effort setting.
+DesignArena is a separate human-preference source, not a modeled proxy. Its six boards - Overall, Website, Web Apps, Full-Stack, Game Dev and 3D Design - use Bradley-Terry Elo and cover 26/27/13/7/26/26 of 95 configurations. The Design dimension weights them 28/22/18/16/8/8. Preference is not correctness, and family-level values can differ by effort setting.
 
 ### 7.4 Display-only metrics
 
@@ -832,7 +846,7 @@ Display-only means shown for inspection but not scored:
 Each metric has an info dialog with:
 
 - Tier badge: Flagship / Core / Specialist / Display.
-- Provenance badge: Public / AA-run / Human / Provider / Price / Spec / Composite / Modeled.
+- Provenance badge: Public / AA-run / Independent / Human / Provider / Price / Spec / Composite / Modeled.
 - Full description.
 - Coverage in this cohort.
 - Sample.
@@ -1094,7 +1108,7 @@ Blocks:
 - Footer: n, measures order, scale, light source, missing inputs excluded.
 
 Current visuals:
-![Volume field](docs/current-visuals/chart-volume.png)
+![Volume field](visuals/chart-volume.png)
 
 ### 10.2 Smart / cheap / fast ternary map
 
@@ -1124,7 +1138,7 @@ Graphics:
 - Axis labels and scale note: 0–100 percentiles, S + C + F = 100% of plotted position.
 
 Current visual:
-![Ternary map](docs/current-visuals/chart-ternary.png)
+![Ternary map](visuals/chart-ternary.png)
 
 ### 10.3 Quality × cost frontier
 
@@ -1182,7 +1196,7 @@ On model pages:
 
 Sections:
 1. Hero: “Every model. Your priorities.”
-   - 33 models / 15 dimensions / 58 provider endpoints / snapshot date.
+   - 95 configurations / 15 dimensions / 58 provider endpoints / snapshot date.
    - “How the score works” and “Build my lens”.
    - Lens cover card: profile name, category bars, top four weights, "Tune this lens" and "Weight benchmarks directly" link to `/lens`.
 2. The board:
@@ -1237,15 +1251,15 @@ Sections:
 - Empty state.
 
 Current visual:
-![Compare head to head](docs/current-visuals/compare-head-to-head.png)
+![Compare head to head](visuals/compare-head-to-head.png)
 
 ### 11.4 Harnesses
 
 Described in section 9. Visuals:
-![Harnesses hero](docs/current-visuals/harnesses-hero.png)
-![Harness plans](docs/current-visuals/harnesses-plans.png)
-![Harness fit](docs/current-visuals/harnesses-fit.png)
-![Agent stacks](docs/current-visuals/harnesses-agent-stacks.png)
+![Harnesses hero](visuals/harnesses-hero.png)
+![Harness plans](visuals/harnesses-plans.png)
+![Harness fit](visuals/harnesses-fit.png)
+![Agent stacks](visuals/harnesses-agent-stacks.png)
 
 ### 11.5 Method
 
@@ -1275,14 +1289,14 @@ Key content:
 - Deep links `/method?section=...` and correct scroll offset under header + TOC.
 
 Current visuals:
-![Method task time](docs/current-visuals/method-task-time.png)
-![Method provenance](docs/current-visuals/method-provenance.png)
+![Method task time](visuals/method-task-time.png)
+![Method provenance](visuals/method-provenance.png)
 
 ### 11.6 Data
 
 Sections:
 1. Sources / snapshot.
-2. Benchmark catalogue (68 signals): search, dimension filter, provenance filter, tier/new/display tags, coverage, default weight, sample, source. Nine scored benchmarks carry the **Modeled** provenance badge.
+2. Benchmark catalogue (88 signals): search, dimension filter, provenance filter, tier/new/display tags, coverage, default weight, sample, source. Nine scored benchmarks carry the **Modeled** provenance badge.
 3. Model coverage: Arena, task time, cost/task, monthly, context, availability, inputs.
 4. Benchmark agreement matrix: 15×15 Pearson correlations, redundant and complementary pairs.
 5. Operating methods: task clock, monthly bill, availability, task-clock range.
@@ -1291,9 +1305,9 @@ Sections:
 8. Mappings & caveats.
 
 Current visuals:
-![Data catalogue](docs/current-visuals/data-catalog.png)
-![Data sources updated](docs/current-visuals/data-sources-updated.png)
-![Benchmark agreement matrix](docs/current-visuals/data-agreement-matrix.png)
+![Data catalogue](visuals/data-catalog.png)
+![Data sources updated](visuals/data-sources-updated.png)
+![Benchmark agreement matrix](visuals/data-agreement-matrix.png)
 
 ### 11.7 Lens page and Profile Studio
 
@@ -1311,9 +1325,9 @@ Current visuals:
 - The Profile Studio modal remains the home of guided setup, presets and the blocking guard.
 
 Visuals:
-![Lens page](docs/current-visuals/lens-page.png)
-![Lens benchmark mix](docs/current-visuals/lens-benchmark-mix.png)
-![Lens page mobile](docs/current-visuals/lens-page-mobile.png)
+![Lens page](visuals/lens-page.png)
+![Lens benchmark mix](visuals/lens-benchmark-mix.png)
+![Lens page mobile](visuals/lens-page-mobile.png)
 
 **Profile Studio modal**
 
@@ -1326,16 +1340,16 @@ Modes:
   - **Benchmark mix** — one global percentage per scored benchmark, grouped by category and dimension.
 
 Visuals:
-![Profile start](docs/current-visuals/profile-start.png)
-![Profile manual](docs/current-visuals/profile-manual.png)
-![Profile guided](docs/current-visuals/profile-guided.png)
-![Profile invalid](docs/current-visuals/profile-invalid.png)
-![Profile guard](docs/current-visuals/profile-guard.png)
-![Benchmark mix top](docs/current-visuals/benchmark-mix-top.png)
-![Benchmark mix many](docs/current-visuals/benchmark-mix-many.png)
-![Benchmark mix](docs/current-visuals/benchmark-mix.png)
-![Benchmark mix invalid](docs/current-visuals/benchmark-mix-invalid.png)
-![Benchmark mix guard](docs/current-visuals/benchmark-mix-guard.png)
+![Profile start](visuals/profile-start.png)
+![Profile manual](visuals/profile-manual.png)
+![Profile guided](visuals/profile-guided.png)
+![Profile invalid](visuals/profile-invalid.png)
+![Profile guard](visuals/profile-guard.png)
+![Benchmark mix top](visuals/benchmark-mix-top.png)
+![Benchmark mix many](visuals/benchmark-mix-many.png)
+![Benchmark mix](visuals/benchmark-mix.png)
+![Benchmark mix invalid](visuals/benchmark-mix-invalid.png)
+![Benchmark mix guard](visuals/benchmark-mix-guard.png)
 
 Header:
 - “Profile studio” eyebrow.
@@ -1386,10 +1400,10 @@ Manual footer:
 - No horizontal overflow at 390px.
 
 Visuals:
-![Mobile leaderboard](docs/current-visuals/mobile-leaderboard.png)
-![Mobile harnesses](docs/current-visuals/mobile-harnesses.png)
-![Mobile benchmark mix](docs/current-visuals/benchmark-mix-mobile.png)
-![Mobile lens page](docs/current-visuals/lens-page-mobile.png)
+![Mobile leaderboard](visuals/mobile-leaderboard.png)
+![Mobile harnesses](visuals/mobile-harnesses.png)
+![Mobile benchmark mix](visuals/benchmark-mix-mobile.png)
+![Mobile lens page](visuals/lens-page-mobile.png)
 
 ---
 
@@ -1534,7 +1548,7 @@ src/
     hooks.ts               hash routing, persistence, escape, body lock, copy
     types.ts               Model, scores, providers, snapshot types
   data/
-    models.json            33-model snapshot
+    models.json            95-configuration snapshot
     snapshot.json          source list, date, coverage counts
 scripts/
   build-data.cjs           merge raw AA/Arena captures into models.json/snapshot.json
@@ -1634,7 +1648,7 @@ If rerunning the pipeline, ensure the temp raw captures still exist. GDPx scores
   - Volume chart axes exactly Capability/Cost/Time.
   - Ternary chart renders 25 points, labels, creator lines, hollow open-weight rings.
   - Harnesses page 19 plans, 13 coding-agent stacks, fit notes.
-  - Data catalogue 68 signals, 15 sources; 63 scored metrics and 5 display-only.
+  - Data catalogue 88 signals, 22 sources; 81 scored metrics and 7 display-only.
   - Mobile guided steps 2×2; mobile harness page fits.
   - Direct benchmark mix 30/30/20/20 (FrontierCode/GDPx/AA 3D/Analyst) produces dimension weights Code 30, Agents 50, Spatial 20, all others 0.
   - The resulting model receipt shows Agents 50%, Code 30%, Spatial 20% and the matching contributions.
@@ -1648,14 +1662,14 @@ If rerunning the pipeline, ensure the temp raw captures still exist. GDPx scores
   - Benchmark mix mobile layout fits at 390px with no horizontal overflow.
   - The blocking guard is portaled above the modal, stays centered when the long mix editor is scrolled, and focuses “Fix totals now”.
   - Disabled primary buttons are visibly faded; the invalid “Use this lens” state is clear.
-  - Data catalogue reports 68 signals: 63 scored + 5 display-only.
-  - Cohort is 33 models and 15 sources; Gemini 4 Hydrogen, CrossSearch, Claude Fable 5.2, Claude Mythos 5.2, Muse Ember and Inkling 2 Small are added, Kimi K3.1 Pro is updated to open weights, and DesignArena is added as a human-preference source.
-  - Coverage: 22 Arena, 27 DesignArena, 14 cyber, 25 spatial (any metric), 4 provider tables, 31 cost, 33 context.
+  - Data catalogue reports 88 signals: 81 scored + 7 display-only.
+  - Cohort is 95 configurations across 35 model families and 22 sources; every published thinking level is a separate row. GPT-6.2 Astra and GPT-6.2 Sol, LisanBench, RWE-bench, Vending-Bench 2, MCP Atlas, LiveBench 2.0, FrontierMemory v1.1, HealthBench, MLCR-AA, VIALS-AA, MKA, IFBench, Global-MMLU-Lite, GameFeel Benchmark v1.5, Gemini 4 Hydrogen, CrossSearch, Claude Fable 5.2, Claude Mythos 5.2, Muse Ember and Inkling 2 Small are added, Kimi K3.1 Pro is updated to open weights, and DesignArena is added as a human-preference source.
+  - Coverage: 22 Arena, 26 DesignArena, 14 cyber, 62 spatial (any metric), 4 provider tables, 94 cost, 95 context.
   - Nine modeled benchmarks (ARC-AGI-2, SWE-bench Verified, LiveCodeBench, OSWorld, BFCL v3, SimpleQA, AIME 2026, FACTS Grounding, IFEval) render with Modeled provenance, stated formulas and 32/32 or 23/32 coverage.
   - Benchmark agreement matrix renders 15×15 Pearson correlations, top redundant pairs and top complementary pairs without overflow.
   - Compare head-to-head renders dimension wins, benchmark wins, cost/time/context/evidence edges and a lens-specific verdict.
   - Existing hierarchy profiles migrate safely: newly added benchmarks start at 0, so old benchmark totals stay at 100; hierarchy profiles saved before Design existed get a Design share carved proportionally from the human group, while benchmark-mode profiles keep Design at 0 so the saved mix stays at 100.
-  - Method page reports 63 scored metrics from 68 catalogued signals and renders eight provenance cards including Modeled.
+  - Method page reports 81 scored metrics from 88 catalogued signals and renders nine provenance cards including Independent and Modeled.
   - The default lens still totals 56/25/19; Design sits inside the human group at 16% of it (4% of the total score).
   - Header nav includes Lens; `/lens` renders two mode cards, the inline dense editor and the 62-row benchmark mix; no overflow at 1440px or 390px.
   - Leaderboard rail stays sticky at scrollY 1112: sticky panel top 86px, rail height 1865px; light and dark themes both show the Benchmark lens CTA and no blank column.
@@ -1726,7 +1740,7 @@ A visual redesign must preserve:
 - Serif editorial headlines, mono technical labels, acid accent, paper/ink palette.
 - Numbered section labels, hairline borders, data-dense cards.
 - Chart grid/axis styling and accessible focus/hover states.
-- The current screenshots in `docs/current-visuals/` are the visual baseline.
+- The current screenshots in `visuals/` are the visual baseline.
 
 ---
 
@@ -1765,64 +1779,64 @@ These are the user’s explicit asks across the project:
 
 ## 20. Current screenshots
 
-These are the visual baseline at the time of writing. They live in `docs/current-visuals/`.
+These are the visual baseline at the time of writing. They live in `visuals/`.
 
 ### Leaderboard
-![Leaderboard hero](docs/current-visuals/leaderboard-hero.png)
-![Leaderboard board](docs/current-visuals/leaderboard-board.png)
-![Leaderboard new models](docs/current-visuals/leaderboard-new-models.png)
-![Leaderboard DesignArena models](docs/current-visuals/leaderboard-designarena-models.png)
-![Leaderboard sidebar fixed](docs/current-visuals/leaderboard-sidebar-fixed.png)
-![Leaderboard direct benchmark mix](docs/current-visuals/leaderboard-direct-mix.png)
+![Leaderboard hero](visuals/leaderboard-hero.png)
+![Leaderboard board](visuals/leaderboard-board.png)
+![Leaderboard new models](visuals/leaderboard-new-models.png)
+![Leaderboard DesignArena models](visuals/leaderboard-designarena-models.png)
+![Leaderboard sidebar fixed](visuals/leaderboard-sidebar-fixed.png)
+![Leaderboard direct benchmark mix](visuals/leaderboard-direct-mix.png)
 
 ### Lens page
-![Lens page](docs/current-visuals/lens-page.png)
-![Lens benchmark mix](docs/current-visuals/lens-benchmark-mix.png)
-![Lens Design dimension](docs/current-visuals/lens-design-dimension.png)
-![Lens page mobile](docs/current-visuals/lens-page-mobile.png)
+![Lens page](visuals/lens-page.png)
+![Lens benchmark mix](visuals/lens-benchmark-mix.png)
+![Lens Design dimension](visuals/lens-design-dimension.png)
+![Lens page mobile](visuals/lens-page-mobile.png)
 
 ### Model page
-![Model DesignArena radar](docs/current-visuals/model-designarena-radar.png)
+![Model DesignArena radar](visuals/model-designarena-radar.png)
 
 ### Charts
-![Volume field](docs/current-visuals/chart-volume.png)
-![Ternary map](docs/current-visuals/chart-ternary.png)
+![Volume field](visuals/chart-volume.png)
+![Ternary map](visuals/chart-ternary.png)
 
 ### Profile studio
-![Profile start](docs/current-visuals/profile-start.png)
-![Profile manual](docs/current-visuals/profile-manual.png)
-![Profile guided](docs/current-visuals/profile-guided.png)
-![Profile invalid](docs/current-visuals/profile-invalid.png)
-![Profile guard](docs/current-visuals/profile-guard.png)
-![Benchmark mix top](docs/current-visuals/benchmark-mix-top.png)
-![Benchmark mix many](docs/current-visuals/benchmark-mix-many.png)
-![Benchmark mix](docs/current-visuals/benchmark-mix.png)
-![Benchmark mix invalid](docs/current-visuals/benchmark-mix-invalid.png)
-![Benchmark mix guard](docs/current-visuals/benchmark-mix-guard.png)
-![Benchmark mix mobile](docs/current-visuals/benchmark-mix-mobile.png)
+![Profile start](visuals/profile-start.png)
+![Profile manual](visuals/profile-manual.png)
+![Profile guided](visuals/profile-guided.png)
+![Profile invalid](visuals/profile-invalid.png)
+![Profile guard](visuals/profile-guard.png)
+![Benchmark mix top](visuals/benchmark-mix-top.png)
+![Benchmark mix many](visuals/benchmark-mix-many.png)
+![Benchmark mix](visuals/benchmark-mix.png)
+![Benchmark mix invalid](visuals/benchmark-mix-invalid.png)
+![Benchmark mix guard](visuals/benchmark-mix-guard.png)
+![Benchmark mix mobile](visuals/benchmark-mix-mobile.png)
 
 ### Harnesses
-![Harnesses hero](docs/current-visuals/harnesses-hero.png)
-![Harness plans](docs/current-visuals/harnesses-plans.png)
-![Harness fit](docs/current-visuals/harnesses-fit.png)
-![Agent stacks](docs/current-visuals/harnesses-agent-stacks.png)
+![Harnesses hero](visuals/harnesses-hero.png)
+![Harness plans](visuals/harnesses-plans.png)
+![Harness fit](visuals/harnesses-fit.png)
+![Agent stacks](visuals/harnesses-agent-stacks.png)
 
 ### Data, Method, Compare
-![Data catalogue](docs/current-visuals/data-catalog.png)
-![Data sources updated](docs/current-visuals/data-sources-updated.png)
-![DesignArena source](docs/current-visuals/data-designarena-source.png)
-![Benchmark agreement matrix](docs/current-visuals/data-agreement-matrix.png)
-![Method task time](docs/current-visuals/method-task-time.png)
-![Method provenance](docs/current-visuals/method-provenance.png)
-![Compare practicalities](docs/current-visuals/compare-practical.png)
-![Compare head to head](docs/current-visuals/compare-head-to-head.png)
-![Compare radar with design](docs/current-visuals/compare-radar-design.png)
+![Data catalogue](visuals/data-catalog.png)
+![Data sources updated](visuals/data-sources-updated.png)
+![DesignArena source](visuals/data-designarena-source.png)
+![Benchmark agreement matrix](visuals/data-agreement-matrix.png)
+![Method task time](visuals/method-task-time.png)
+![Method provenance](visuals/method-provenance.png)
+![Compare practicalities](visuals/compare-practical.png)
+![Compare head to head](visuals/compare-head-to-head.png)
+![Compare radar with design](visuals/compare-radar-design.png)
 
 ### Dark and mobile
-![Dark leaderboard](docs/current-visuals/dark-leaderboard.png)
-![Dark sidebar fixed](docs/current-visuals/dark-sidebar-fixed.png)
-![Mobile leaderboard](docs/current-visuals/mobile-leaderboard.png)
-![Mobile harnesses](docs/current-visuals/mobile-harnesses.png)
+![Dark leaderboard](visuals/dark-leaderboard.png)
+![Dark sidebar fixed](visuals/dark-sidebar-fixed.png)
+![Mobile leaderboard](visuals/mobile-leaderboard.png)
+![Mobile harnesses](visuals/mobile-harnesses.png)
 
 ---
 

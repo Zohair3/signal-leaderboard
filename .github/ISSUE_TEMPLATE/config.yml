@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Signal leaderboard
+    url: https://signal-leaderboard.vercel.app/
+    about: Open the current snapshot and inspect scores, sources and caveats.
+  - name: Security report
+    url: https://github.com/Zohair3/signal-leaderboard/security/advisories/new
+    about: Report a security issue privately through GitHub Security Advisories.
