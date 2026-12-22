@@ -1,0 +1,75 @@
+name: Data correction
+description: Report a source, score, model identity or coverage issue.
+title: "data: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Signal only accepts values that can be matched to an exact configuration and a published source. Unpublished rows stay null; missing is not zero.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of correction
+      options:
+        - Incorrect score
+        - Missing score or model configuration
+        - Wrong effort or identity match
+        - Source metadata or date
+        - Retired benchmark or removed data
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model or configuration
+      placeholder: e.g. GPT-6.3 Astra (High)
+    validations:
+      required: true
+  - type: input
+    id: benchmark
+    attributes:
+      label: Benchmark or field
+      placeholder: e.g. Terminal-Bench 4.1, scores.terminalBench41
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Current and proposed values
+      placeholder: |
+        Current: ...
+        Proposed: ...
+    validations:
+      required: true
+  - type: input
+    id: source-url
+    attributes:
+      label: Source URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: source-date
+    attributes:
+      label: Source read or publication date
+      placeholder: 2026-12-18
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Matching evidence
+      description: Explain how the source row matches this exact model and effort, and include a screenshot or quote if helpful.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Data rules
+      options:
+        - label: The value is published by the source and is not estimated or borrowed from another configuration.
+          required: true
+        - label: If data is unpublished, I have explained whether the row should stay null or why a new source applies.
+          required: true

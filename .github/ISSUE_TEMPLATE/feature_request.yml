@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an improvement to Signal.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behavior you want.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any other approach or workaround?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Leaderboard or lens
+        - Scoring or method
+        - Data or benchmarks
+        - Model page or compare
+        - Charts
+        - Harnesses
+        - Documentation or tooling
+        - Accessibility or responsive behavior
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Product rules
+      options:
+        - label: This proposal preserves exact effort matching, missing-data semantics and visible caveats.
+          required: true
