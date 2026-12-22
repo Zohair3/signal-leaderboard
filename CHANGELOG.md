@@ -2,6 +2,31 @@
 
 All notable changes to Signal are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Snapshot dates and source dates are recorded separately from repository release dates.
 
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- 20 model configurations: Claude Opus 5.6 (Max, Xhigh, High, Medium, Low), Claude Sonnet 5.6 (Max, Xhigh, High, Medium, Low), Gemini Helium (Xhigh, High, Medium, Low, Minimal), Kimi K3.2 Flash, Muse Glimmer 1.5 Xhigh, SubQ Savant 1.5 and Muse Ember 1.1 Xhigh/High.
+- Fresh AA model-page and evaluation-page rows for existing and new models, including HealthBench, MKA, GDPval, FrontierPhysics, ATLAS-Finance-AA, MMMU-Pro, Cyber and VIALS values.
+- LMArena snapshot 20 December 2026 with 39 matched configurations: Gemini Helium (xHigh), Mistral 5 Flash (max), Mistral 5 Nano (max) and the Muse Ember 1.0 (Max) rename.
+- DesignArena coverage expanded to 55 configurations with Gemini Helium, Muse Glimmer 1.5, Claude Opus 5.6 (Game Dev) and Claude Sonnet 5.6 (Game Dev).
+- LiveBench 20261216 table refresh with Claude Opus 5.6, Claude Sonnet 5.6 and Gemini Helium, bringing coverage to 45 models.
+- GDPx public headline rows for Claude Opus 5.6 (33.7), Claude Sonnet 5.6 (22.1) and DeepSeek V4.1 Flash 1214 (6.5).
+
+### Changed
+
+- Ling 3.2 Flash now carries its published AA Intelligence Index v5.1 value (29.5).
+- AA refresh updated metadata and scores for the existing cohort; 103 of 154 rows now carry a fresh index.
+- GDPx public list grew to 14 rows; DeepSeek V4.1 Flash 1017 left the public list and its older value was cleared.
+- Refreshed DesignArena ratings and filled Mistral 5 Flash/Nano Overall, Website, Game Dev and 3D boards.
+- Updated snapshot metadata, source dates, caveats, documentation and package version to 1.1.0.
+
+### Excluded
+
+- GPT-6.3 Astra (Max, Default System Prompt) special prompt variant.
+- GPT-Ada (OpenAI Voyager invite-only preview), Seed 2.2 Turbo and INTELLECT-4 (no supported AA, LMArena text or DesignArena rows yet).
+- GPT-Live-1.2 (realtime voice/video) and GPT-6.2 Cyber (security-specific).
+
 ## [1.0.0] - 2026-12-22
 
 ### Added

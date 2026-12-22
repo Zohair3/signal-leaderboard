@@ -14,7 +14,7 @@ Signal is an independent, tunable AI model leaderboard. It combines benchmark ca
 
 **Live site:** [signal-leaderboard.vercel.app](https://signal-leaderboard.vercel.app/)
 
-![Signal leaderboard, 18 December 2026 snapshot](docs/assets/leaderboard.png)
+![Signal leaderboard](docs/assets/leaderboard.png)
 
 ## Why Signal
 
@@ -26,29 +26,29 @@ Signal is an independent, tunable AI model leaderboard. It combines benchmark ca
 
 ## Snapshot at a glance
 
-Current snapshot: **18 December 2026** (`2026-12-18T12:00:00.000Z`)
+Current snapshot: **22 December 2026** (`2026-12-22T12:00:00.000Z`)
 
 | Area | Current coverage |
 |---|---:|
-| Model configurations | 134 |
-| Creators | 26 |
-| Open-weight configurations | 38 |
+| Model configurations | 154 |
+| Creators | 27 |
+| Open-weight configurations | 39 |
 | Scoring dimensions | 15 |
 | Catalogued signals | 92 (85 scored, 7 display-only) |
 | Modeled proxies | 9 |
 | Sources | 26 |
-| LMArena matches | 36 |
-| DesignArena configurations | 51 (6 boards) |
+| LMArena matches | 39 |
+| DesignArena configurations | 55 (6 boards) |
 | Provider configurations | 4 (58 endpoints) |
-| Fresh AA Intelligence Index v5.1 rows | 82 of 134 |
+| Fresh AA Intelligence Index v5.1 rows | 103 of 154 |
 
-Highlights of the 18 December refresh:
+Highlights of the 22 December refresh:
 
-- Artificial Analysis **Intelligence Index v5.1**, with **FrontierPhysics**, **AutomationBench-AA 1.5**, **GDP.pdf v1.1** and **Terminal-Bench 4.1**.
-- New specialist evaluations: **ATLAS-Finance-AA** and **AA-CalendarBench**.
-- New configurations including GPT-6.3 Astra at five efforts, Muse Ember 1.1 Max, DeepSeek V4.1 Flash 1214 (Max/High), Mistral 5 Flash and Nano Max, Solar Mini 4.5 and Nex N3-Flash-Preview Max.
-- Refreshed LMArena, DesignArena, LiveBench 2.0, FrontierMemory, RWE-bench and GDPx data.
-- **Vending-Bench 2 retired** by Andon Labs in December 2026 and removed from the data, metrics and catalogue.
+- **20 new configurations:** Claude Opus 5.6 (five efforts), Claude Sonnet 5.6 (five efforts), Gemini Helium (five efforts from Xhigh to Minimal), Kimi K3.2 Flash, Muse Glimmer 1.5 Xhigh, SubQ Savant 1.5 and Muse Ember 1.1 Xhigh/High.
+- **Gap fills:** Ling 3.2 Flash now has a fresh AA index (29.5). Refreshed AA rows add HealthBench, MKA, GDPval, FrontierPhysics, ATLAS-Finance-AA, MMMU-Pro, cyber and VIALS values. 103 of 154 rows have a fresh AA v5.1 index.
+- **External refresh:** LMArena snapshot 20 December (39 matches; Gemini Helium and Mistral 5 Flash/Nano added, Muse Ember 1.0 rename). DesignArena read 22 December (55 configurations; Gemini Helium and Muse Glimmer 1.5 added, Claude Opus 5.6 and Sonnet 5.6 on Game Dev only). LiveBench 20261216 table refreshed with Claude Opus 5.6, Claude Sonnet 5.6 and Gemini Helium (45 models). GDPx public list has 14 rows, 13 in the cohort; Claude Opus 5.6 leads at 33.7.
+- **Cleared or excluded:** DeepSeek V4.1 Flash 1017 left the GDPx public list and its old value is cleared. Excluded from this cohort: GPT-6.3 Astra (Default System Prompt) special variant, invite-only GPT-Ada, unbenchmarked Seed 2.2 Turbo and INTELLECT-4, voice/video GPT-Live-1.2 and security-focused GPT-6.2 Cyber.
+- **Unchanged on recheck:** FrontierMemory, RWE-bench, MCP Atlas, CrossSearch, LisanBench, GameFeel, PromptArmor FrontierBreach and Ramp SWE-Bench v2 keep their prior snapshots.
 
 Authoritative snapshot metadata lives in [`src/data/snapshot.json`](src/data/snapshot.json). Rules and caveats are in [`docs/DATA.md`](docs/DATA.md).
 
@@ -158,7 +158,7 @@ Data rules:
 1. Match model efforts exactly; a base-name row does not fill a missing effort.
 2. Never invent values or carry values across index versions.
 3. Missing is not zero; measured zeroes stay zero.
-4. Keep partial coverage visible. AA retired earlier models from Intelligence Index v5.1, so 52 rows carry no AA index and stay unrated on that metric.
+4. Keep partial coverage visible. AA retired earlier models from Intelligence Index v5.1, so 51 rows carry no AA index and stay unrated on that metric.
 5. Retired benchmarks are removed from data, metrics and source cards.
 
 See [`docs/DATA.md`](docs/DATA.md) for the full catalogue, current coverage and refresh checklist.

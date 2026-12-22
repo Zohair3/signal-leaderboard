@@ -101,7 +101,7 @@ paper. No decorative glows, glass, texture overlays or gradient spectacle.
   fine-tune controls live on `/lens` and in the studio. The score-anatomy column is merged into the
   Signal cell as a small contribution bar.
 - **Alternate leaderboards:** one switchable panel after the main table with six views — All-round,
-  Best value, Fastest, Cheapest, Human-rated, Open weights. Same 134-configuration cohort, same evidence,
+  Best value, Fastest, Cheapest, Human-rated, Open weights. Same 154-configuration cohort, same evidence,
   different question. The panel shows one top-five board at a time, not six stacked cards.
 - Lens: hero + two mode cards (active = pale lavender with royal inset); editor sheet; paper summary
   rail; one primary action. The editor and the board rail expose a persisted **Private benchmarks only**
@@ -245,7 +245,9 @@ with IFBench and Global-MMLU-Lite display-only), Xplore RWE-bench, Scale Labs MC
 LisanBench, and every published thinking level as a separate catalog row. The 18 December 2026
 refresh moved the index to Artificial Analysis Intelligence Index v5.1, added FrontierPhysics,
 ATLAS-Finance-AA, AA-CalendarBench and Terminal-Bench 4.1, and retired Vending-Bench 2. Missing
-values stay missing. See [DATA.md](DATA.md) and [CHANGELOG.md](../CHANGELOG.md) for the current
+values stay missing. The 22 December 2026 refresh added Claude Opus 5.6, Claude Sonnet 5.6, Gemini
+Helium, Kimi K3.2 Flash, Muse Glimmer 1.5, SubQ Savant 1.5 and the remaining Muse Ember 1.1
+efforts, and refreshed LMArena, DesignArena, LiveBench and GDPx rows. See [DATA.md](DATA.md) and [CHANGELOG.md](../CHANGELOG.md) for the current
 snapshot and data rules.
 
 ## Waivers from anti-slop detectors

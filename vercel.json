@@ -23,12 +23,28 @@
       "destination": "/data.html"
     },
     {
+      "source": "/model/claude-opus-5-6",
+      "destination": "/model/claude-opus-5-6.html"
+    },
+    {
+      "source": "/model/claude-opus-5-6-xhigh",
+      "destination": "/model/claude-opus-5-6-xhigh.html"
+    },
+    {
       "source": "/model/claude-fable-5-2",
       "destination": "/model/claude-fable-5-2.html"
     },
     {
       "source": "/model/gpt-6-3-astra",
       "destination": "/model/gpt-6-3-astra.html"
+    },
+    {
+      "source": "/model/claude-opus-5-6-high",
+      "destination": "/model/claude-opus-5-6-high.html"
+    },
+    {
+      "source": "/model/claude-sonnet-5-6",
+      "destination": "/model/claude-sonnet-5-6.html"
     },
     {
       "source": "/model/gemini-4-neon",
@@ -43,12 +59,24 @@
       "destination": "/model/gpt-6-3-astra-xhigh.html"
     },
     {
+      "source": "/model/claude-opus-5-6-medium",
+      "destination": "/model/claude-opus-5-6-medium.html"
+    },
+    {
+      "source": "/model/claude-opus-5-6-low",
+      "destination": "/model/claude-opus-5-6-low.html"
+    },
+    {
       "source": "/model/claude-fable-5-2-high",
       "destination": "/model/claude-fable-5-2-high.html"
     },
     {
       "source": "/model/gpt-6-3-astra-high",
       "destination": "/model/gpt-6-3-astra-high.html"
+    },
+    {
+      "source": "/model/claude-sonnet-5-6-xhigh",
+      "destination": "/model/claude-sonnet-5-6-xhigh.html"
     },
     {
       "source": "/model/gemini-4-neon-high",
@@ -61,6 +89,14 @@
     {
       "source": "/model/gemini-4-carbon",
       "destination": "/model/gemini-4-carbon.html"
+    },
+    {
+      "source": "/model/gemini-helium",
+      "destination": "/model/gemini-helium.html"
+    },
+    {
+      "source": "/model/claude-sonnet-5-6-high",
+      "destination": "/model/claude-sonnet-5-6-high.html"
     },
     {
       "source": "/model/gpt-6-2-sol",
@@ -111,6 +147,14 @@
       "destination": "/model/gemini-4-hydrogen.html"
     },
     {
+      "source": "/model/gemini-helium-high",
+      "destination": "/model/gemini-helium-high.html"
+    },
+    {
+      "source": "/model/claude-sonnet-5-6-medium",
+      "destination": "/model/claude-sonnet-5-6-medium.html"
+    },
+    {
       "source": "/model/gpt-6-2-sol-medium",
       "destination": "/model/gpt-6-2-sol-medium.html"
     },
@@ -135,6 +179,10 @@
       "destination": "/model/claude-sonnet-5-5-xhigh.html"
     },
     {
+      "source": "/model/claude-sonnet-5-6-low",
+      "destination": "/model/claude-sonnet-5-6-low.html"
+    },
+    {
       "source": "/model/claude-opus-5-5-medium",
       "destination": "/model/claude-opus-5-5-medium.html"
     },
@@ -143,12 +191,20 @@
       "destination": "/model/kimi-k3-1-pro.html"
     },
     {
+      "source": "/model/kimi-k3-2-flash",
+      "destination": "/model/kimi-k3-2-flash.html"
+    },
+    {
       "source": "/model/minimax-m4",
       "destination": "/model/minimax-m4.html"
     },
     {
       "source": "/model/gpt-6-1-terra-xhigh",
       "destination": "/model/gpt-6-1-terra-xhigh.html"
+    },
+    {
+      "source": "/model/gemini-helium-medium",
+      "destination": "/model/gemini-helium-medium.html"
     },
     {
       "source": "/model/muse-wonder",
@@ -177,6 +233,10 @@
     {
       "source": "/model/claude-sonnet-5-5-high",
       "destination": "/model/claude-sonnet-5-5-high.html"
+    },
+    {
+      "source": "/model/subq-savant-1-5",
+      "destination": "/model/subq-savant-1-5.html"
     },
     {
       "source": "/model/glm-5-4",
@@ -211,6 +271,10 @@
       "destination": "/model/deepseek-v4-1-flash-1214-high.html"
     },
     {
+      "source": "/model/muse-ember-1-1-xhigh",
+      "destination": "/model/muse-ember-1-1-xhigh.html"
+    },
+    {
       "source": "/model/amazon-ergo",
       "destination": "/model/amazon-ergo.html"
     },
@@ -225,6 +289,10 @@
     {
       "source": "/model/gpt-6-1-terra-medium",
       "destination": "/model/gpt-6-1-terra-medium.html"
+    },
+    {
+      "source": "/model/muse-ember-1-1-high",
+      "destination": "/model/muse-ember-1-1-high.html"
     },
     {
       "source": "/model/grok-4-7-high",
@@ -249,6 +317,14 @@
     {
       "source": "/model/claude-haiku-5-5-xhigh",
       "destination": "/model/claude-haiku-5-5-xhigh.html"
+    },
+    {
+      "source": "/model/muse-glimmer-1-5",
+      "destination": "/model/muse-glimmer-1-5.html"
+    },
+    {
+      "source": "/model/ling-3-2-flash",
+      "destination": "/model/ling-3-2-flash.html"
     },
     {
       "source": "/model/ernie-5-5-flash",
@@ -281,6 +357,10 @@
     {
       "source": "/model/glm-5-3-flash",
       "destination": "/model/glm-5-3-flash.html"
+    },
+    {
+      "source": "/model/gemini-helium-low",
+      "destination": "/model/gemini-helium-low.html"
     },
     {
       "source": "/model/gpt-6-1-terra-low",
@@ -317,6 +397,10 @@
     {
       "source": "/model/gemini-4-hydrogen-low",
       "destination": "/model/gemini-4-hydrogen-low.html"
+    },
+    {
+      "source": "/model/gemini-helium-minimal",
+      "destination": "/model/gemini-helium-minimal.html"
     },
     {
       "source": "/model/gpt-6-luna-xhigh",
@@ -493,10 +577,6 @@
     {
       "source": "/model/ling-3-1-flash-1019",
       "destination": "/model/ling-3-1-flash-1019.html"
-    },
-    {
-      "source": "/model/ling-3-2-flash",
-      "destination": "/model/ling-3-2-flash.html"
     },
     {
       "source": "/model/ling-3-2-air",

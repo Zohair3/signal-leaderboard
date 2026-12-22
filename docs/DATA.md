@@ -1,29 +1,68 @@
 # Data, sources and scoring
 
-Signal's current snapshot is dated **18 December 2026**. The canonical files are `src/data/models.json` and `src/data/snapshot.json`; metric definitions and caveats live in `src/lib/benchmarks.ts`. The Data page (`/data`) renders the snapshot metadata, sources and downloads.
+Signal's current snapshot is dated **22 December 2026**. The canonical files are `src/data/models.json` and `src/data/snapshot.json`; metric definitions and caveats live in `src/lib/benchmarks.ts`. The Data page (`/data`) renders the snapshot metadata, sources and downloads.
 
 ## Snapshot summary
 
 | Field | Value |
 |---|---:|
-| Built at | `2026-12-18T12:00:00.000Z` |
-| Model configurations | 134 |
-| Creators | 26 |
-| Open-weight configurations | 38 |
+| Built at | `2026-12-22T12:00:00.000Z` |
+| Model configurations | 154 |
+| Creators | 27 |
+| Open-weight configurations | 39 |
 | Scoring dimensions | 15 |
 | Catalogued signals | 92 (85 scored, 7 display-only) |
 | Modeled proxies | 9 |
 | Sources | 26 |
-| LMArena matches | 36 |
-| DesignArena configurations | 51 |
-| Cyber Index rows | 22 |
+| LMArena matches | 39 |
+| DesignArena configurations | 55 |
+| Cyber Index rows | 23 |
 | Spatial metric rows | 31 |
-| Cost rows | 126 |
-| Context rows | 134 |
+| Cost rows | 146 |
+| Context rows | 154 |
 | Provider configurations | 4 (58 endpoints) |
-| Fresh AA Intelligence Index v5.1 rows | 82 |
+| Fresh AA Intelligence Index v5.1 rows | 103 |
 
-## What changed on 18 December 2026
+## What changed on 22 December 2026
+
+### Models added
+
+Twenty configurations were added across six new releases plus two additional Muse Ember 1.1 efforts:
+
+- Claude Opus 5.6: Max, Xhigh, High, Medium, Low (released 21 December)
+- Claude Sonnet 5.6: Max, Xhigh, High, Medium, Low (released 21 December)
+- Gemini Helium: Xhigh, High, Medium, Low, Minimal (released 18 December)
+- Kimi K3.2 Flash (released 21 December)
+- Muse Glimmer 1.5: Xhigh (released 18 December; Apache 2.0 open weights)
+- SubQ Savant 1.5 (released 21 December; new creator Subquadratic)
+- Muse Ember 1.1: Xhigh, High (joining the existing Max row)
+
+### Artificial Analysis refresh
+
+- Re-fetched the current cohort model pages and evaluation pages for 22 December 2026.
+- Ling 3.2 Flash now has a published AA Intelligence Index v5.1 value of 29.47 instead of a null index.
+- Filled refreshed AA fields across existing and new rows: HealthBench and HealthBench Professional (45/154), MKA (39/154), MLCR-AA (110/154), GDPval (97/154), FrontierPhysics (112/154), ATLAS-Finance-AA (27/154), MMMU-Pro (69/154), Cyber Index (23/154) and VIALS-AA (25/154), plus refreshed base scores such as HLE Diamond, FrontierCode 2.0, Terminal-Bench 4.1, Terminal-Bench Science and AutomationBench-AA.
+- 103 of 154 rows carry a fresh AA v5.1 index. The remaining 51 rows either predate the index or were retired from it by AA and stay null on this metric.
+- AA marks Claude Opus 5.5, Claude Sonnet 5.5 and several earlier families as deprecated. Their model pages still publish v5.1 index values, so the existing rows keep those published values.
+
+### External sources
+
+- **LMArena:** snapshot 20 December 2026; 39 matched configurations. New anchors were added for Gemini Helium (xHigh), Mistral 5 Flash (max) and Mistral 5 Nano (max). Muse Ember now appears as Muse Ember 1.0 (Max). DeepSeek V4.1 Flash 1017 keeps its older October row because LMArena no longer lists that name. Claude Opus 5.6, Claude Sonnet 5.6, Kimi K3.2 Flash, Muse Glimmer 1.5 and SubQ Savant 1.5 are not yet on the text board.
+- **DesignArena:** read 22 December 2026; 55 configurations across six boards. Gemini Helium (Overall 1424, Website 1298, Game Dev 1360, 3D 1463) and Muse Glimmer 1.5 (Overall 1359, Game Dev 1259, 3D 1293) were added. Claude Opus 5.6 (Game Dev 1537) and Claude Sonnet 5.6 (Game Dev 1437) appear on Game Dev only. Mistral 5 Flash and Nano gained Overall, Website, Game Dev and 3D entries. Existing ratings were refreshed.
+- **LiveBench 2.0:** release 20261216 table refreshed on 22 December 2026 with Claude Opus 5.6, Claude Sonnet 5.6 and Gemini Helium. Coverage is 45 models; existing rows were unchanged.
+- **GDPx (SemiAnalysis):** the public headline list now has 14 rows and 13 are in the cohort. Claude Opus 5.6 leads at 33.7, followed by GPT-6.3 Astra at 29.3 and Claude Sonnet 5.6 at 22.1. DeepSeek V4.1 Flash 1214 enters at 6.5. DeepSeek V4.1 Flash 1017 left the public list and its older value is cleared. GPT-Ada (33.6) appears on the public list but is excluded from the Signal cohort as an invite-only preview.
+- **Unchanged on recheck:** FrontierMemory v1.1 (25 rows), Xplore RWE-bench (20 rows, resultsDate 12 December 2026), Scale Labs MCP Atlas, AfterQuery CrossSearch, LisanBench, GameFeel Benchmark v1.5, PromptArmor FrontierBreach and Ramp Labs SWE-Bench v2 retain their prior snapshots.
+
+### Excluded from this cohort
+
+- GPT-6.3 Astra (Max, Default System Prompt): a special prompt variant with no index value, like the earlier Persistent mode.
+- GPT-Ada: OpenAI Voyager invite-only preview with no AA model page or public pricing.
+- Seed 2.2 Turbo and INTELLECT-4: no AA, LMArena text or DesignArena rows in the supported sources yet.
+- GPT-Live-1.2: realtime voice/video model.
+- GPT-6.2 Cyber: security-specific release.
+
+
+## Previous refresh: 18 December 2026
 
 ### Artificial Analysis
 
@@ -69,24 +108,22 @@ The full mechanics and module map are in [ARCHITECTURE.md](ARCHITECTURE.md). The
 
 | Signal or group | Coverage | Caveat |
 |---|---:|---|
-| AA Intelligence Index v5.1 | 82 / 134 | AA retired earlier models from the index; null is not zero |
-| Context window | 134 / 134 | Snapshot spec values |
-| Cost | 126 / 134 | List prices and subscription notes; regional/provider differences exist |
-| LMArena | 36 / 134 | One anchor effort per family; blind human preference is not correctness |
-| DesignArena | 51 / 134 | One family-level effort where needed; preference boards are not correctness tests |
-| LiveBench 2.0 overall | 42 / 134 | Highest-effort published configuration; exact matches only |
-| FrontierMemory v1.1 | 25 / 134 | Letta Dream rows only; exact configurations |
-| Xplore RWE-bench | 20 / 134 | Native harness at stated effort; deterministic verifiers |
-| GDPx | 11 / 134 | Public headline list only; older readings cleared |
-| FrontierPhysics | 91 / 134 | New in AA v5.1 at 10% index weight; low scores, private suite |
-| ATLAS-Finance-AA | 17 / 134 | Strict pass rate on a narrow finance task |
-| AA-CalendarBench | 45 / 134 | Pass^5 over 13 scenarios; new v0.1 suite |
-| CrossSearch | 9 / 134 | Thin specialist pass^3 signal |
-| Scale Labs MCP Atlas | 6 / 134 | Thin specialist tool-use signal |
-| LisanBench | 29 / 134 | Incomplete Muse Wonder Full run is marked |
-| GameFeel Benchmark v1.5 | 11 / 134 | Specialist game-development signal |
-
-Nine benchmark names in the catalogue are **modeled proxies** for this frozen cohort: ARC-AGI-2, SWE-bench Verified, LiveCodeBench, OSWorld, BFCL v3, SimpleQA, AIME 2026, FACTS Grounding and IFEval. Their values are derived from snapshot scores with formulas stated in `src/lib/benchmarks.ts`; they are not official runs of those benchmarks. IFBench and Global-MMLU-Lite are display-only because AA publishes no rows for this cohort.
+| AA Intelligence Index v5.1 | 103 / 154 | 51 rows have no v5.1 index; AA retired earlier models and null is not zero |
+| Context window | 154 / 154 | Snapshot spec values |
+| Cost | 146 / 154 | List prices and subscription notes; regional/provider differences exist |
+| LMArena | 39 / 154 | One anchor effort per family; blind human preference is not correctness |
+| DesignArena | 55 / 154 | One family-level entry attached to the highest effort row; preference boards are not correctness tests |
+| LiveBench 2.0 overall | 45 / 154 | Highest-effort published configuration; exact matches only |
+| FrontierMemory v1.1 | 25 / 154 | Letta Dream rows only; exact configurations |
+| Xplore RWE-bench | 20 / 154 | Native harness at stated effort; deterministic verifiers |
+| GDPx | 13 / 154 | Public headline list only; GPT-Ada on that list is excluded from the cohort |
+| FrontierPhysics | 112 / 154 | New in AA v5.1 at 10% index weight; low scores, private suite |
+| ATLAS-Finance-AA | 27 / 154 | Strict pass rate; Claude Opus 5.6 Max leads at 30.7% |
+| AA-CalendarBench | 45 / 154 | Pass^5 over 13 scenarios; v0.1 suite |
+| CrossSearch | 9 / 154 | Thin specialist pass^3 signal |
+| Scale Labs MCP Atlas | 6 / 154 | Thin specialist tool-use signal |
+| LisanBench | 29 / 154 | Incomplete Muse Wonder Full run is marked |
+| GameFeel Benchmark v1.5 | 11 / 154 | Specialist game-development signal |
 
 ## Sources
 
@@ -96,23 +133,23 @@ Snapshot metadata, URLs and license notes are stored in `src/data/snapshot.json`
 |---:|---|---|---|
 | 1 | PromptArmor FrontierBreach | 2026-11-18 | PromptArmor public data |
 | 2 | Ramp Labs SWE-Bench v2 | 2026-11-18 | Ramp Labs public data |
-| 3 | Artificial Analysis Intelligence Index v5.1 | 2026-12-18 | Artificial Analysis data terms |
-| 4 | Artificial Analysis expanded benchmark suite | 2026-12-18 | Artificial Analysis data terms |
-| 5 | BenchFlow FrontierPhysics | 2026-12-18 | BenchFlow / Artificial Analysis terms |
-| 6 | Handshake AI ATLAS-Finance-AA | 2026-12-18 | Handshake AI / Artificial Analysis terms |
-| 7 | AA-CalendarBench v0.1 | 2026-12-18 | Artificial Analysis data terms |
-| 8 | Artificial Analysis model pages (gap fill) | 2026-12-18 | Artificial Analysis data terms |
-| 9 | GDPx (SemiAnalysis) | 2026-12-18 | SemiAnalysis GDPx terms |
-| 10 | Artificial Analysis Cyber Index v1 | 2026-12-18 | Artificial Analysis data terms |
+| 3 | Artificial Analysis Intelligence Index v5.1 | 2026-12-22 | Artificial Analysis data terms |
+| 4 | Artificial Analysis expanded benchmark suite | 2026-12-22 | Artificial Analysis data terms |
+| 5 | BenchFlow FrontierPhysics | 2026-12-22 | BenchFlow / Artificial Analysis terms |
+| 6 | Handshake AI ATLAS-Finance-AA | 2026-12-22 | Handshake AI / Artificial Analysis terms |
+| 7 | AA-CalendarBench v0.1 | 2026-12-22 | Artificial Analysis data terms |
+| 8 | Artificial Analysis model pages (gap fill) | 2026-12-22 | Artificial Analysis data terms |
+| 9 | GDPx (SemiAnalysis) | 2026-12-22 | SemiAnalysis GDPx terms |
+| 10 | Artificial Analysis Cyber Index v1 | 2026-12-22 | Artificial Analysis data terms |
 | 11 | Artificial Analysis provider benchmarks | 2026-11-03 | Artificial Analysis data terms |
-| 12 | Terminal-Bench Science | 2026-12-18 | Terminal-Bench public benchmark terms |
+| 12 | Terminal-Bench Science | 2026-12-22 | Terminal-Bench public benchmark terms |
 | 13 | OpenAI HealthBench Professional | 2026-10-31 | OpenAI HealthBench terms |
-| 14 | Arena text leaderboard (style-controlled) | 2026-12-15 | CC BY 4.0 |
+| 14 | Arena text leaderboard (style-controlled) | 2026-12-20 | CC BY 4.0 |
 | 15 | Anthropic Claude Fable 5.2 and Mythos 5.2 | 2026-11-09 | Anthropic terms |
 | 16 | Meta Muse Ember | 2026-11-09 | Meta terms |
 | 17 | Thinking Machines Inkling 2 Small | 2026-11-05 | Thinking Machines terms |
 | 18 | Moonshot Kimi K3.1 Pro weights | 2026-11-05 | Moonshot open-weights licence |
-| 19 | DesignArena (Intelligence.ai) | 2026-12-18 | DesignArena terms |
+| 19 | DesignArena (Intelligence.ai) | 2026-12-22 | DesignArena terms |
 | 20 | AfterQuery CrossSearch | 2026-11-28 | AfterQuery terms |
 | 21 | GameFeel Benchmark v1.5 | 2026-11-13 | GameFeel public data |
 | 22 | LiveBench 2.0 | 2026-12-16 | LiveBench public data |

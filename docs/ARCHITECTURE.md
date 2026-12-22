@@ -51,7 +51,7 @@ Initial visits on `/` open the lens gate (`src/components/LensGate.tsx`). After 
 
 ### Snapshot files
 
-- `src/data/models.json`: 134 model configurations. Each record carries identity, creator, release date, license, context window, reasoning flag, modalities, `intelligenceIndex`, benchmark scores under `scores`, cost, tokens, latency, speed, arena data, providers, capabilities and per-field source dates.
+- `src/data/models.json`: 154 model configurations. Each record carries identity, creator, release date, license, context window, reasoning flag, modalities, `intelligenceIndex`, benchmark scores under `scores`, cost, tokens, latency, speed, arena data, providers, capabilities and per-field source dates.
 - `src/data/snapshot.json`: build timestamp, cohort counts, coverage counts and the 26 source records (name, URL, snapshot date, license or terms).
 
 `src/lib/models.ts` parses the JSON and exports `MODELS`, `SNAPSHOT`, `MODEL_BY_SLUG`, `CREATORS`, `OPEN_MODELS`, `HUMAN_RATED_MODELS` and helpers for providers, provider spread, provider cost, source count and metric coverage.
@@ -114,7 +114,7 @@ Style tokens and layout rules are documented in [DESIGN.md](DESIGN.md).
 3. `node scripts/postbuild-seo.mjs` creates static output from `dist/index.html`:
    - Shells for `/lens`, `/compare`, `/harnesses`, `/method`, `/data`
    - One shell per model at `/model/:slug`
-   - `dist/sitemap.xml` with 140 URLs
+   - `dist/sitemap.xml` with 160 URLs
    - `dist/vercel.json` and root `vercel.json` with static route rewrites, every model rewrite and SPA fallback
 
 The root `vercel.json` is generated. Do not hand-edit it; update model data and run the build. CI verifies that `vercel.json` is already in sync.
