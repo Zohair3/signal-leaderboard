@@ -1,12 +1,36 @@
 {
-  "name": "llm-leaderboard",
+  "name": "signal-leaderboard",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Signal - an independent, tunable AI model leaderboard that shows its formula, sources and gaps.",
+  "homepage": "https://signal-leaderboard.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zohair3/signal-leaderboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zohair3/signal-leaderboard/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "leaderboard",
+    "benchmarks",
+    "model-evaluation",
+    "react",
+    "typescript",
+    "vite"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/postbuild-seo.mjs",
     "lint": "oxlint src",
+    "validate": "node scripts/validate-data.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -31,8 +55,5 @@
     "oxlint": "^1.89.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.5"
-  },
-  "description": "Signal — an independent, tunable AI model leaderboard that shows its formula, sources and gaps.",
-  "main": "index.js",
-  "keywords": []
+  }
 }

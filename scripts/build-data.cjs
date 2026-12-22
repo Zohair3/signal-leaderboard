@@ -1,3 +1,6 @@
+// Legacy reference builder. The committed src/data/models.json is the canonical
+// snapshot; this script expects local AA capture files and does not rebuild the
+// current snapshot. See docs/DATA.md for the current refresh checklist.
 const fs = require('fs');
 const path = require('path');
 
