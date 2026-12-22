@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-12-18T12:00:00.000Z",
-  "modelCount": 134,
-  "withArena": 36,
+  "builtAt": "2026-12-22T12:00:00.000Z",
+  "modelCount": 154,
+  "withArena": 39,
   "withProviders": 4,
-  "openWeights": 38,
+  "openWeights": 39,
   "sources": [
     {
       "name": "PromptArmor FrontierBreach",
@@ -20,49 +20,49 @@
     {
       "name": "Artificial Analysis Intelligence Index v5.1",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "Artificial Analysis expanded benchmark suite",
       "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "BenchFlow FrontierPhysics",
       "url": "https://artificialanalysis.ai/evaluations/frontierphysics",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "BenchFlow / Artificial Analysis terms"
     },
     {
       "name": "Handshake AI ATLAS-Finance-AA",
       "url": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "Handshake AI / Artificial Analysis terms"
     },
     {
       "name": "AA-CalendarBench v0.1",
       "url": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "Artificial Analysis model pages (gap fill)",
       "url": "https://artificialanalysis.ai/models",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "Artificial Analysis data terms"
     },
     {
       "name": "GDPx (SemiAnalysis)",
       "url": "https://gdpx.semianalysis.com/",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "SemiAnalysis GDPx terms"
     },
     {
       "name": "Artificial Analysis Cyber Index v1",
       "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "Artificial Analysis data terms"
     },
     {
@@ -74,7 +74,7 @@
     {
       "name": "Terminal-Bench Science",
       "url": "https://www.tbench.ai/",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "Terminal-Bench public benchmark terms"
     },
     {
@@ -86,7 +86,7 @@
     {
       "name": "Arena text leaderboard (style-controlled)",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "snapshot": "2026-12-15",
+      "snapshot": "2026-12-20",
       "license": "CC BY 4.0"
     },
     {
@@ -116,7 +116,7 @@
     {
       "name": "DesignArena (Intelligence.ai)",
       "url": "https://www.designarena.ai/leaderboard",
-      "snapshot": "2026-12-18",
+      "snapshot": "2026-12-22",
       "license": "DesignArena terms"
     },
     {
@@ -163,12 +163,12 @@
     }
   ],
   "coverage": {
-    "arena": 36,
-    "design": 51,
-    "cyber": 22,
+    "arena": 39,
+    "design": 55,
+    "cyber": 23,
     "spatial": 31,
     "providers": 4,
-    "cost": 126,
-    "context": 134
+    "cost": 146,
+    "context": 154
   }
 }

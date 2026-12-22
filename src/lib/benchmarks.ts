@@ -643,7 +643,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Oct 2026',
     isNew: true,
     caveat:
-      'Coverage is 15/32. It is a strong signal for knowledge work, but a thin cohort makes cross-model gaps less certain.',
+      'Coverage is 32/154. It is a strong signal for knowledge work, but a thin cohort makes cross-model gaps less certain.',
   },
   gdpx: {
     id: 'gdpx',
@@ -652,7 +652,7 @@ export const METRICS: Record<string, MetricDef> = {
     shortLabel: 'GDPx',
     benchmark: 'GDPx (SemiAnalysis)',
     description:
-      'SemiAnalysis’s cross-domain agentic benchmark: 206 tasks across 11 high-value domains, scored pass@1 over three attempts with an 8-hour task limit. All domains are weighted equally. It is deliberately hard; the best model scores about 12%.',
+      'SemiAnalysis’s cross-domain agentic benchmark: 206 tasks across 11 high-value domains, scored pass@1 over three attempts with an 8-hour task limit. All domains are weighted equally. It is deliberately hard; the best model passes about one third of tasks.',
     path: 'scores.gdpX',
     kind: 'controlled',
     source: 'SemiAnalysis GDPx',
@@ -665,7 +665,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      'Only 14/32 models report it. Safety classifiers can depress scores in cyber, biology and alignment; finance and legal tasks are near-zero. Do not compare it directly with GDPval or GDP.pdf.',
+      '13 cohort models are on the public headline list. Safety classifiers can depress scores in cyber, biology and alignment; finance and legal tasks are near-zero. Do not compare it directly with GDPval or GDP.pdf.',
   },
   'harvey-lab': {
     id: 'harvey-lab',
@@ -687,7 +687,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Oct 2026',
     isNew: true,
     caveat:
-      'Only 15/32 models report it, and scores are very low. Useful for legal work; too narrow for a general lens.',
+      '51/154 coverage, and scores are very low. Useful for legal work; too narrow for a general lens.',
   },
   'tau3-banking': {
     id: 'tau3-banking',
@@ -709,7 +709,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Oct 2026',
     isNew: true,
     caveat:
-      'Only 8/32 models report it. Treat it as a domain probe; do not let it dominate a general agentic lens.',
+      '24/154 coverage. Treat it as a domain probe; do not let it dominate a general agentic lens.',
   },
   crosssearch: {
     id: 'crosssearch',
@@ -731,7 +731,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '9/134 coverage in this snapshot. Only exact published model names are mapped; Gemini 4 Argon, GPT-5.6 Sol, Grok 4.6, Opus 5, Kimi K3 and Sonnet 5 are not in this cohort. A measured 0% is retained; missing models stay unrated. Do not over-weight this thin specialist signal.',
+      '9/154 coverage in this snapshot. Only exact published model names are mapped; unmatched models stay unrated. A measured 0% is retained; missing models stay unrated. Do not over-weight this thin specialist signal.',
   },
   frontiermemory: {
     id: 'frontiermemory',
@@ -753,7 +753,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '25/134 coverage. Exact effort matches are mapped, including Fable 5.2 Max. Inkling 2 Small Max stays unrated because AA publishes no Max variant for it. Kimi K3 and Gemini 4 Argon are not in this cohort. Letta runs the benchmark and scores the task agent with the better of two task models at max effort. A thin specialist signal; do not over-weight it.',
+      '25/154 coverage. Exact effort matches are mapped, including Fable 5.2 Max. Unmatched configurations stay unrated. Letta runs the benchmark and scores the task agent with the better of two task models at max effort. A thin specialist signal; do not over-weight it.',
   },
   'atlas-finance': {
     id: 'atlas-finance',
@@ -775,7 +775,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Dec 2026',
     isNew: true,
     caveat:
-      'Strict pass rate: the best model passes 29.3% of attempts while earning 73.6% of rubric weight, so a high rubric score can hide critical errors. 17 models in this snapshot. A narrow finance signal.',
+      'Strict pass rate: Claude Opus 5.6 Max leads at 30.7%, so even the top model misses most attempts; a high rubric score can hide critical errors. 27 models in this snapshot. A narrow finance signal.',
   },
   'aa-calendar-bench': {
     id: 'aa-calendar-bench',
@@ -819,7 +819,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '6/134 coverage. Scale Labs’ default-configuration pass rate; tool exposure and judging are theirs. Fable 5.1, Opus 5.5, Inkling 2 Small and GLM-5.3 are base-name rows without a stated effort. Muse Spark Open is not mapped because Scale publishes Muse Spark and Muse Spark 1.1, not the Open variant. A thin specialist signal.',
+      '6/154 coverage. Scale Labs’ default-configuration pass rate; tool exposure and judging are theirs. Fable 5.1, Opus 5.5, Inkling 2 Small and GLM-5.3 are base-name rows without a stated effort. Muse Spark Open is not mapped because Scale publishes Muse Spark and Muse Spark 1.1, not the Open variant. A thin specialist signal.',
   },
   'livebench-overall': {
     id: 'livebench-overall',
@@ -841,7 +841,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '42/134 coverage. LiveBench publishes one highest-effort configuration per model; only exact configurations are mapped. GLM-5.3 is not mapped because LiveBench publishes only the Flash variant, and Muse Wonder Full is not mapped separately. The Overall overlaps its seven suites, so do not double-count it with them. This uses the published 6 Nov 2026 weighted Overall.',
+      '45/154 coverage. LiveBench publishes one highest-effort configuration per model; only exact configurations are mapped. GLM-5.3 is not mapped because LiveBench publishes only the Flash variant, and Muse Wonder Full is not mapped separately. The Overall overlaps its seven suites, so do not double-count it with them. This uses the published LiveBench 2.0 weighted Overall.',
   },
   'livebench-long-agentic': {
     id: 'livebench-long-agentic',
@@ -863,7 +863,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '42/134 coverage. This suite carries 2× weight in LiveBench Overall. A single failed agentic task moves the score by several points, so close results are ties.',
+      '45/154 coverage. This suite carries 2× weight in LiveBench Overall. A single failed agentic task moves the score by several points, so close results are ties.',
   },
   'livebench-coding': {
     id: 'livebench-coding',
@@ -885,7 +885,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '42/134 coverage. Deterministic grading; this suite carries 1.5× weight in LiveBench Overall.',
+      '45/154 coverage. Deterministic grading; this suite carries 1.5× weight in LiveBench Overall.',
   },
   'livebench-reasoning': {
     id: 'livebench-reasoning',
@@ -907,7 +907,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '42/134 coverage. Short, verifiable questions; one of the cheaper suites in the run.',
+      '45/154 coverage. Short, verifiable questions; one of the cheaper suites in the run.',
   },
   lisanbench: {
     id: 'lisanbench',
@@ -929,7 +929,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '29/134 coverage. Exact effort rows are mapped: Opus 5.5 Xhigh/High/Medium/Low, Sonnet 5.5 Xhigh/High/Medium/Low, Haiku 5.5 Xhigh/High/Medium/Low, GPT-6 Astra Medium/Low, GPT-6.1 Sol High/Medium/Low, Fable 5.1 Xhigh/High/Medium/Low, GPT-6 Luna High/Medium/Low, DeepSeek V4.1 Flash 1017 High/Max, Muse Wonder High/Max and Muse Wonder Full Max. The Muse Wonder Full Max run is incomplete (49/50 words, 134/150 trials). Max rows are absent from the source for several Anthropic and OpenAI families, so those Max configurations stay unrated. No LLM judge; chains are validated against a pinned dictionary.',
+      '29/154 coverage. Exact effort rows are mapped: Opus 5.5 Xhigh/High/Medium/Low, Sonnet 5.5 Xhigh/High/Medium/Low, Haiku 5.5 Xhigh/High/Medium/Low, GPT-6 Astra Medium/Low, GPT-6.1 Sol High/Medium/Low, Fable 5.1 Xhigh/High/Medium/Low, GPT-6 Luna High/Medium/Low, DeepSeek V4.1 Flash 1017 High/Max, Muse Wonder High/Max and Muse Wonder Full Max. The Muse Wonder Full Max run is incomplete (49/50 words, 134/150 trials). Max rows are absent from the source for several Anthropic and OpenAI families, so those Max configurations stay unrated. No LLM judge; chains are validated against a pinned dictionary.',
   },
   'livebench-browser': {
     id: 'livebench-browser',
@@ -951,7 +951,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '42/134 coverage. A model that cannot accept screenshots scores 0; this is a browser-agent signal, not general tool use.',
+      '45/154 coverage. A model that cannot accept screenshots scores 0; this is a browser-agent signal, not general tool use.',
   },
   'livebench-data-analysis': {
     id: 'livebench-data-analysis',
@@ -973,7 +973,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '42/134 coverage. Short table questions with one correct answer; not a full data-science workflow.',
+      '45/154 coverage. Short table questions with one correct answer; not a full data-science workflow.',
   },
   'livebench-research': {
     id: 'livebench-research',
@@ -995,7 +995,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '42/134 coverage. Rubric-graded reports; style and structure can move the score, not only factual coverage.',
+      '45/154 coverage. Rubric-graded reports; style and structure can move the score, not only factual coverage.',
   },
   'livebench-design': {
     id: 'livebench-design',
@@ -1017,7 +1017,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '42/134 coverage. This suite carries 1.5× weight in LiveBench Overall. It is design-file output, not code correctness.',
+      '45/154 coverage. This suite carries 1.5× weight in LiveBench Overall. It is design-file output, not code correctness.',
   },
   hle: {
     id: 'hle',
@@ -1075,7 +1075,7 @@ export const METRICS: Record<string, MetricDef> = {
     weight: 0,
     scored: false,
     tier: 'core',
-    caveat: '0/32 coverage in this snapshot. Do not assign weight until results exist.',
+    caveat: '0/154 coverage in this snapshot. Do not assign weight until results exist.',
   },
   'omniscience-accuracy': {
     id: 'omniscience-accuracy',
@@ -1163,7 +1163,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Oct 2026',
     isNew: true,
     caveat:
-      'Coverage is 29/32. A long context window does not guarantee good recall; this is the behavioural check.',
+      'Coverage is 82/154. A long context window does not guarantee good recall; this is the behavioural check.',
   },
   'healthbench-professional': {
     id: 'healthbench-professional',
@@ -1185,7 +1185,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Oct 2026',
     isNew: true,
     caveat:
-      'Only 10/32 models report it, and it is not clinical validation. Include it when health is the job; keep its weight modest otherwise.',
+      '45/154 coverage, and it is not clinical validation. Include it when health is the job; keep its weight modest otherwise.',
   },
   healthbench: {
     id: 'healthbench',
@@ -1207,7 +1207,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '35/134 coverage. A domain signal, not clinical validation. HealthBench Professional is a separate 525-task subset; do not double-count both.',
+      '45/154 coverage. A domain signal, not clinical validation. HealthBench Professional is a separate 525-task subset; do not double-count both.',
   },
   mlcr: {
     id: 'mlcr',
@@ -1229,7 +1229,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '105/134 coverage. Medical long-context synthesis; a domain signal, not general capability. AA grades complete, non-contradictory answers with a three-judge panel.',
+      '110/154 coverage. Medical long-context synthesis; a domain signal, not general capability. AA grades complete, non-contradictory answers with a three-judge panel.',
   },
   'global-mmlu-lite': {
     id: 'global-mmlu-lite',
@@ -1252,7 +1252,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '0/134 coverage in this cohort. AA lists this as a legacy multilingual evaluation and publishes no rows for these models. Display-only, not scored.',
+      '0/154 coverage in this cohort. AA lists this as a legacy multilingual evaluation and publishes no rows for these models. Display-only, not scored.',
   },
   'rwe-bench': {
     id: 'rwe-bench',
@@ -1274,7 +1274,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '20/134 coverage. Native harness at max effort; deterministic verifiers. Fable 5.2 Max and Qwen3.8 Max Xhigh are mapped; Gemini 4 Argon is not in the cohort. DeepSeek V4.1 Flash is mapped to the 1017 Max row. A measured 0% is retained.',
+      '20/154 coverage. Native harness at max effort; deterministic verifiers. Exact effort matches include Fable 5.2 Max, Qwen3.8 Max Xhigh and Gemini 4 Argon High; DeepSeek V4.1 Flash is mapped to the 1017 Max row. A measured 0% is retained.',
   },
   'critpt-hard': {
     id: 'critpt-hard',
@@ -1422,7 +1422,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '11/134 coverage. Exact effort matches are mapped, including Fable 5.2 High and Gemini 4 Hydrogen High. Missing configurations stay unrated. A thin specialist design signal; do not over-weight it.',
+      '11/154 coverage. Exact effort matches are mapped, including Fable 5.2 High and Gemini 4 Hydrogen High. Missing configurations stay unrated. A thin specialist design signal; do not over-weight it.',
   },
   'designarena-overall': {
     id: 'designarena-overall',
@@ -1678,7 +1678,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '24/134 coverage. Thin specialist signal. AA implementation of Handshake AI’s VIALS; it tests evidence reading, not general visual reasoning.',
+      '25/154 coverage. Thin specialist signal. AA implementation of Handshake AI’s VIALS; it tests evidence reading, not general visual reasoning.',
   },
   mka: {
     id: 'mka',
@@ -1700,7 +1700,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '28/134 coverage. A multimodal knowledge-work signal with thin coverage. AA implementation of Google DeepMind’s MKA; do not read it as general spatial intelligence.',
+      '39/154 coverage. A multimodal knowledge-work signal with thin coverage. AA implementation of Google DeepMind’s MKA; do not read it as general spatial intelligence.',
   },
   'cyber-index': {
     id: 'cyber-index',
@@ -1978,7 +1978,7 @@ export const METRICS: Record<string, MetricDef> = {
     released: 'Nov 2026',
     isNew: true,
     caveat:
-      '0/134 coverage in this cohort. AA removed IFBench from the Intelligence Index after saturation and publishes no rows for these models. Display-only, not scored.',
+      '0/154 coverage in this cohort. AA removed IFBench from the Intelligence Index after saturation and publishes no rows for these models. Display-only, not scored.',
   },
   'persona-warmth': {
     id: 'persona-warmth',
