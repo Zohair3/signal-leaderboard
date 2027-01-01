@@ -2142,7 +2142,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Composite and abstract-reasoning reads on frontier reasoning.',
     question: 'Can it work through unfamiliar, multi-step problems?',
     group: 'capability',
-    color: '#6D4A9E',
+    color: '#818CF8',
     metrics: ['aa-index', 'arc-agi-2', 'livebench-overall', 'livebench-reasoning', 'lisanbench'],
   },
   {
@@ -2152,7 +2152,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Held-out code, repository issue resolution, competitive coding, terminal work and human coding preference.',
     question: 'Can it ship correct code when the task gets real?',
     group: 'capability',
-    color: '#58733b',
+    color: '#34D399',
     metrics: [
       'frontier-code',
       'terminal-bench',
@@ -2171,7 +2171,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Long-horizon tool use, workplace operations and deliverable quality.',
     question: 'Can it take actions without losing the plot?',
     group: 'capability',
-    color: '#b67a2f',
+    color: '#F59E0B',
     metrics: [
       'automation-bench',
       'atlas-finance',
@@ -2201,7 +2201,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Hard academic questions, broad knowledge and document-heavy reasoning.',
     question: 'Does it know things — and know when it does not?',
     group: 'capability',
-    color: '#4e6076',
+    color: '#60A5FA',
     metrics: [
       'hle',
       'gpqa',
@@ -2224,7 +2224,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Physical reasoning, engineering design and graduate-level technical problem solving.',
     question: 'Can it do the technical work, not just talk about it?',
     group: 'capability',
-    color: '#7a5d8e',
+    color: '#A78BFA',
     metrics: [
       'frontier-physics',
       'critpt-hard',
@@ -2242,7 +2242,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Blind LMArena preference across real, open-ended prompts.',
     question: 'What do real people actually choose?',
     group: 'human',
-    color: '#4F6BED',
+    color: '#F59E0B',
     metrics: ['arena-overall'],
   },
   {
@@ -2252,7 +2252,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Human creative preference plus measurable style and imagination.',
     question: 'Does the output have taste, voice and control?',
     group: 'human',
-    color: '#9a6437',
+    color: '#FB923C',
     metrics: ['arena-creative', 'persona-imagination', 'persona-expressiveness'],
   },
   {
@@ -2263,7 +2263,7 @@ export const DIMENSIONS: DimensionDef[] = [
       'Human preference and game-development evaluation for generated websites, web apps, full-stack builds, games and 3D scenes.',
     question: 'Does the output look, play and work like something a person would choose?',
     group: 'human',
-    color: '#8a5a83',
+    color: '#F472B6',
     metrics: [
       'designarena-overall',
       'designarena-website',
@@ -2282,7 +2282,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: '3D generation, code-to-motion and multimodal visual reasoning.',
     question: 'Can it work in three dimensions and across media?',
     group: 'capability',
-    color: '#a2546c',
+    color: '#2DD4BF',
     metrics: ['aa3d-elo', 'code2video-elo', 'mmmu-pro', 'vials', 'mka'],
   },
   {
@@ -2292,7 +2292,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Exploit reasoning, defensive security and end-to-end cyber ranges.',
     question: 'Can it hold up in security-critical work?',
     group: 'capability',
-    color: '#a05939',
+    color: '#F87171',
     metrics: ['cyber-index', 'frontier-breach'],
   },
   {
@@ -2302,7 +2302,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Accuracy, inverse hallucination and multi-turn consistency.',
     question: 'Is it reliable enough to leave unsupervised?',
     group: 'human',
-    color: '#3d6a97',
+    color: '#38BDF8',
     metrics: [
       'trust-accuracy',
       'omniscience-hallucination',
@@ -2317,7 +2317,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Your chosen blend of warmth, clarity, voice and low-slop writing.',
     question: 'Does its personality fit the way you want to work?',
     group: 'human',
-    color: '#806551',
+    color: '#94A3B8',
     metrics: [
       'persona-organization',
       'persona-informativeness',
@@ -2338,7 +2338,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Modelled wall-clock time for the standard task, including TTFT, tools, commands and retries.',
     question: 'Will the wait fit into your workflow?',
     group: 'operations',
-    color: '#71881f',
+    color: '#10B981',
     metrics: ['task-time'],
   },
   {
@@ -2348,7 +2348,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'List-price cost to complete the AA task set; lower is better.',
     question: 'Can you afford to use it all day?',
     group: 'operations',
-    color: '#B08900',
+    color: '#EAB308',
     metrics: ['cost-per-task'],
   },
   {
@@ -2358,7 +2358,7 @@ export const DIMENSIONS: DimensionDef[] = [
     description: 'Stated context window. A reach number, not a quality guarantee.',
     question: 'Can it hold the whole brief in view?',
     group: 'operations',
-    color: '#9b7b4a',
+    color: '#64748B',
     metrics: ['context'],
   },
 ]
@@ -2375,19 +2375,19 @@ export const GROUP_META: Record<
     label: 'Capability',
     short: 'Capability',
     description: 'Measured work quality',
-    color: '#6D4A9E',
+    color: '#3B82F6',
   },
   human: {
     label: 'Human signal',
     short: 'Human',
     description: 'Preference and trust',
-    color: '#4F6BED',
+    color: '#F59E0B',
   },
   operations: {
     label: 'Practicality',
     short: 'Practical',
     description: 'Speed, cost, reach',
-    color: '#B08900',
+    color: '#10B981',
   },
 }
 

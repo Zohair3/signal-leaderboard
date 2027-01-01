@@ -67,19 +67,12 @@ export function InfoTip({ text, label = 'More information' }: { text: string; la
 
 export function SectionLabel({
   children,
-  index,
-  tone = 'default',
 }: {
   children: ReactNode
   index?: string
   tone?: 'default' | 'acid'
 }) {
-  return (
-    <div className={`section-label${tone === 'acid' ? ' section-label--acid' : ''}`}>
-      {index && <span className="section-label__index">{index}</span>}
-      <span>{children}</span>
-    </div>
-  )
+  return <div className="section-label">{children}</div>
 }
 
 export function ScoreDial({
