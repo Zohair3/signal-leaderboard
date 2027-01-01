@@ -54,7 +54,8 @@ Authoritative snapshot metadata lives in [`src/data/snapshot.json`](src/data/sna
 
 ## Features
 
-- **Lens-first entry.** A three-step introduction explains the product, scoring anatomy and six starting lenses before showing any ranking.
+- **Guided opening stage and live podium.** The home screen pairs the product thesis and snapshot KPIs with a live Top-3 podium (`ScoreDial`, Gold/Silver/Bronze ranks, live pillar split, preset switcher, and Private-only toggle).
+- **Feature guidance strip.** Four interactive cards direct visitors into Custom Lens Studio, Direct Benchmark Mix, Private Benchmarks Only, and Compare & Harnesses before the full cohort table.
 - **Tunable lens studio.** Category weights, dimension weights and direct benchmark shares must each total 100%; invalid totals pause scoring rather than being silently redistributed.
 - **Private benchmarks only mode.** Scores controlled or independent held-out suites, provider telemetry and modeled proxies, then drops dimensions without private evidence and renormalises the rest.
 - **Leaderboard and model receipts.** Sortable table, coverage and confidence labels, alternate boards, model pages with radar, contribution breakdown, provenance and availability details.
@@ -71,9 +72,9 @@ Authoritative snapshot metadata lives in [`src/data/snapshot.json`](src/data/sna
 | UI | React 19 |
 | Language | TypeScript 7 |
 | Build | Vite 8 (Rolldown) |
-| Styling | CSS custom properties plus Tailwind CSS 4 via `@tailwindcss/vite` |
+| Styling | Modular CSS design system (`src/styles/*`) with Obsidian Precision (dark default) and Swiss Paper & Cobalt (light) themes |
 | Icons | `lucide-react` |
-| Fonts | Fontsource: Archivo, Instrument Serif, IBM Plex Mono |
+| Fonts | Fontsource: Manrope Variable, JetBrains Mono Variable (`tabular-nums`) |
 | Analytics | Vercel Web Analytics and Speed Insights |
 | Lint | oxlint |
 | Tests / checks | Node data validation script, TypeScript build and CI workflow |

@@ -358,37 +358,63 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--creator-color) 18%, var(--surface-2));
-  border: 1px solid color-mix(in srgb, var(--creator-color) 38%, var(--border));
-  color: var(--ink);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--creator-color) 20%, var(--surface-2)) 0%,
+    color-mix(in srgb, var(--creator-color) 11%, var(--surface)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--creator-color) 36%, var(--border));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: color-mix(in srgb, var(--creator-color) 65%, var(--ink));
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   flex-shrink: 0;
 }
 
+.creator-glyph svg {
+  width: 16px;
+  height: 16px;
+}
+
 .creator-glyph--sm {
-  width: 22px;
-  height: 22px;
-  font-size: 0.6875rem;
-  border-radius: 5px;
+  width: 24px;
+  height: 24px;
+  font-size: 0.625rem;
+  border-radius: 6px;
+}
+
+.creator-glyph--sm svg {
+  width: 13px;
+  height: 13px;
 }
 
 .creator-glyph--lg {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   font-size: 0.875rem;
   border-radius: var(--radius);
 }
 
+.creator-glyph--lg svg {
+  width: 21px;
+  height: 21px;
+}
+
 .creator-glyph--xl {
-  width: 44px;
-  height: 44px;
-  font-size: 1.125rem;
-  border-radius: var(--radius);
+  width: 48px;
+  height: 48px;
+  font-size: 1.0625rem;
+  border-radius: 10px;
+}
+
+.creator-glyph--xl svg {
+  width: 25px;
+  height: 25px;
 }
 
 .creator-glyph.is-muted {
@@ -640,15 +666,12 @@
 }
 
 .score-dial {
-  --score: 0deg;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 84px;
   height: 84px;
-  border-radius: 50%;
-  background: conic-gradient(var(--accent) var(--score), var(--surface-3) var(--score) 360deg);
   flex-shrink: 0;
 }
 
@@ -662,15 +685,29 @@
   height: 108px;
 }
 
+.score-dial__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.score-dial__track {
+  stroke: var(--surface-3);
+}
+
+.score-dial__arc {
+  transition: stroke-dashoffset 320ms var(--ease-out), stroke 200ms var(--ease-out);
+}
+
 .score-dial__inner {
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
-  border-radius: 50%;
-  background: var(--surface);
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
 .score-dial__value {
@@ -974,19 +1011,42 @@
   outline: none;
 }
 
-.model-combobox__list {
+.model-combobox__popover {
   position: absolute;
-  top: calc(100% + 4px);
+  top: calc(100% + 6px);
   left: 0;
-  right: 0;
-  z-index: 80;
-  max-height: 300px;
-  overflow-y: auto;
-  padding: 5px;
+  z-index: 90;
+  width: min(360px, 90vw);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface-elevated);
   box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: modal-in 140ms var(--ease-out);
+}
+
+.model-combobox__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-3);
+}
+
+.model-combobox__copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.model-combobox__list {
+  position: static;
+  max-height: 290px;
+  overflow-y: auto;
+  padding: 5px;
   overscroll-behavior: contain;
 }
 

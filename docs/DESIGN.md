@@ -45,6 +45,14 @@ Product truth is unchanged: same 154-configuration cohort, 15 dimensions, 92 sig
 - `pages.css` — Leaderboard (command header + inline lens preset strip + docked filter bar + sortable table), Lens, Model detail, Compare, Harnesses, Method, Data.
 - `charts.css` — SVG/CSS theme integration for all 8 charts in `src/components/charts.tsx`.
 - `polish.css` — inner component grid alignment, drawer header spacing, responsive specificity rules.
+- `coverage.css` — complete coverage for `/method`, `/data` Coverage Heatmap, `/compare` takeaways, `/harnesses` value badges, `ModelCombobox`, chart hover tooltips, `ProfileStudio` Guided/Benchmark-mix modes, and subtle dark specular elevation highlights.
+
+## Emblems & gauges (v2.0.0)
+
+- **`BrandMark`:** framed `26×26` precision badge housing three balanced ascending bars in the pillar palette.
+- **`CreatorGlyph`:** bespoke minimalist geometric SVG marks for major labs (Anthropic, OpenAI, Google, DeepSeek, Meta, Mistral, SpaceXAI, Alibaba, Kimi, MiniMax, NVIDIA, Z AI, Amazon, Thinking Machines) and 2-letter monograms for remaining creators.
+- **`ScoreDial`:** precision SVG radial arc gauge (`viewBox="0 0 100 100"`, rounded stroke cap, animated `stroke-dashoffset`, tabular numeral centered).
+- **`/method` navigation:** horizontal single-row sticky TOC bar (`~49px`) paired with a wide-left / sticky-right layout (`minmax(0, 1fr) 300px`).
 
 ## Motion & accessibility
 

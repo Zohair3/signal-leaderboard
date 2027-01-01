@@ -10,7 +10,7 @@
   --surface-2: #161a23;
   --surface-3: #1e2430;
   --surface-elevated: #181d27;
-  --header-bg: rgba(11, 13, 17, 0.86);
+  --header-bg: rgba(11, 13, 17, 0.96);
 
   /* Hairlines */
   --border: #222834;
@@ -138,7 +138,7 @@
   --surface-2: #f1f4f8;
   --surface-3: #e6ebf2;
   --surface-elevated: #ffffff;
-  --header-bg: rgba(247, 248, 250, 0.88);
+  --header-bg: rgba(247, 248, 250, 0.96);
 
   /* Hairlines */
   --border: #e2e7ef;

@@ -182,6 +182,7 @@ img {
 .site-main {
   flex: 1;
   min-width: 0;
+  padding-bottom: 84px;
 }
 
 .page-shell {
