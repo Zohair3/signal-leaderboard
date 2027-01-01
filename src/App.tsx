@@ -160,8 +160,8 @@ function App() {
   )
   const [replayIntro, setReplayIntro] = useState(false)
   const [theme, setTheme] = usePersistentState<Theme>(
-    'signal:theme:v1',
-    'dark',
+    'signal:theme:v2',
+    'light',
     isTheme,
   )
   const routeCompare =

@@ -1,6 +1,6 @@
 # Design System — Signal v2 (Swiss Precision Index)
 
-Signal v2 replaces the legacy 367 KB stacked CSS system with a modular, high-density analytical design system built around two calibrated themes: **Obsidian Precision** (dark default) and **Swiss Paper & Cobalt** (light alternate).
+Signal v2 replaces the legacy 367 KB stacked CSS system with a modular, high-density analytical design system built around two calibrated themes: **Swiss Paper & Cobalt** (light default) and **Obsidian Precision** (dark alternate).
 
 Product truth is unchanged: same 154-configuration cohort, 15 dimensions, 92 signals, 26 sources, scoring engine, routes, deep links, caveats, and SEO shells.
 
@@ -14,21 +14,21 @@ Product truth is unchanged: same 154-configuration cohort, 15 dimensions, 92 sig
 
 ## Palette
 
-### Dark theme — Obsidian Precision (default)
-- Surfaces: `--bg: #0b0d11`, `--surface: #11141b`, `--surface-2: #161a23`, `--surface-3: #1e2430`
-- Borders: `--border: #222834`, `--border-strong: #323b4d`
-- Text: `--ink: #f3f5f8`, `--ink-2: #b8c2d1`, `--ink-3: #8c99ae`
-- Primary accent: Cobalt (`--accent: #3b82f6`, `--accent-text: #60a5fa`)
-- Leader gold: `--gold: #e5b54a`
-- Lens pillars: Capability `#60a5fa`, Human `#f59e0b`, Practical `#10b981`
-
-### Light theme — Swiss Paper & Cobalt
+### Light theme — Swiss Paper & Cobalt (default)
 - Surfaces: `--bg: #f7f8fa`, `--surface: #ffffff`, `--surface-2: #f1f4f8`, `--surface-3: #e6ebf2`
 - Borders: `--border: #e2e7ef`, `--border-strong: #c4cdd9`
 - Text: `--ink: #0d131f`, `--ink-2: #334055`, `--ink-3: #556277`
 - Primary accent: Cobalt (`--accent: #1d4ed8`)
 - Leader gold: `--gold: #9a5d06`
 - Lens pillars: Capability `#1d4ed8`, Human `#c26b00`, Practical `#047857`
+
+### Dark theme — Obsidian Precision
+- Surfaces: `--bg: #0b0d11`, `--surface: #11141b`, `--surface-2: #161a23`, `--surface-3: #1e2430`
+- Borders: `--border: #222834`, `--border-strong: #323b4d`
+- Text: `--ink: #f3f5f8`, `--ink-2: #b8c2d1`, `--ink-3: #8c99ae`
+- Primary accent: Cobalt (`--accent: #3b82f6`, `--accent-text: #60a5fa`)
+- Leader gold: `--gold: #e5b54a`
+- Lens pillars: Capability `#60a5fa`, Human `#f59e0b`, Practical `#10b981`
 
 ## Typography
 
