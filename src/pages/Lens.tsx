@@ -1,14 +1,12 @@
 import { useEffect, useRef } from 'react'
 import {
   ArrowLeft,
-  ArrowRight,
   Check,
   LayoutGrid,
   SlidersHorizontal,
   WandSparkles,
 } from 'lucide-react'
 import { ProfileControls, ProfileSummary } from '../components/ProfileStudio'
-import { SectionLabel } from '../components/ui'
 import {
   lensIsValid,
   switchWeightMode,
@@ -51,16 +49,10 @@ export function Lens({
   return (
     <div className="lens-page page-shell">
       <header className="page-hero lens-hero">
-        <SectionLabel index="01">Lens &amp; benchmarks</SectionLabel>
-        <h1>
-          Weight what
-          <br />
-          <em>matters.</em>
-        </h1>
+        <h1>Lens &amp; benchmark weights</h1>
         <p className="page-hero__deck">
-          This is the benchmark lens. Set the category and parameter hierarchy, or switch to
-          Benchmark mix and give any number of scored benchmarks a direct share of the total score.
-          Every level must reach 100%; the board updates as soon as it does.
+          Tune the category and parameter hierarchy, or switch to Benchmark mix to assign direct
+          shares across scored metrics. Every level must total 100% before scores update.
         </p>
 
         <div className="lens-mode-cards" role="tablist" aria-label="Lens editing mode">
@@ -72,14 +64,11 @@ export function Lens({
             onClick={() => changeMode('hierarchy')}
             disabled={blocked && mode !== 'hierarchy'}
           >
-            <LayoutGrid size={20} strokeWidth={1.7} />
+            <LayoutGrid size={18} strokeWidth={1.7} aria-hidden="true" />
             <span>
               <b>Categories &amp; parameters</b>
-              <small>
-                Set the group and parameter split, then tune the benchmarks inside each parameter.
-              </small>
+              <small>Set group and dimension splits, then tune metrics inside each.</small>
             </span>
-            <ArrowRight size={15} />
           </button>
           <button
             type="button"
@@ -89,14 +78,11 @@ export function Lens({
             onClick={() => changeMode('benchmarks')}
             disabled={blocked && mode !== 'benchmarks'}
           >
-            <SlidersHorizontal size={20} strokeWidth={1.7} />
+            <SlidersHorizontal size={18} strokeWidth={1.7} aria-hidden="true" />
             <span>
               <b>Benchmark mix</b>
-              <small>
-                Give any number of scored benchmarks a global share. The hierarchy is derived.
-              </small>
+              <small>Give any scored benchmarks a direct share of the total score.</small>
             </span>
-            <ArrowRight size={15} />
           </button>
         </div>
       </header>
@@ -113,9 +99,9 @@ export function Lens({
             showModeSwitch={false}
           />
           <p className="lens-page__note">
-            <Check size={12} />
-            Changes are live and auto-saved. Every category, parameter and benchmark total must
-            reach 100% before scores update.
+            <Check size={12} aria-hidden="true" />
+            Changes save automatically. Every category, parameter, and benchmark total must reach
+            100% before rankings recalculate.
           </p>
         </section>
 
@@ -129,21 +115,20 @@ export function Lens({
           />
           <div className="lens-page__links">
             <a href="/" className="button button--dark button--wide">
-              <ArrowLeft size={13} />
-              Back to the board
+              <ArrowLeft size={13} aria-hidden="true" />
+              Back to leaderboard
             </a>
             <button
               type="button"
               className="button button--ghost button--wide"
               onClick={() => onOpenStudio('guided')}
             >
-              <WandSparkles size={13} />
+              <WandSparkles size={13} aria-hidden="true" />
               Guided setup
             </button>
           </div>
           <p className="lens-page__aside-note">
-            The guided setup and presets open in the studio. The inline editor keeps the full
-            category, parameter and benchmark controls on this page.
+            Presets and guided setup open in the studio drawer while inline controls remain editable here.
           </p>
         </aside>
       </div>

@@ -46,7 +46,6 @@ import {
   CreatorGlyph,
   ProvenanceBadge,
   ScoreBar,
-  SectionLabel,
   StatusChip,
 } from '../components/ui'
 
@@ -348,7 +347,7 @@ function DimensionAgreementMatrix({ scoreSet }: { scoreSet: ScoreSet }) {
               <b>
                 {pair.a.shortLabel} × {pair.b.shortLabel}
               </b>
-              <em>{pair.r.toFixed(2)}</em>
+              {pair.r.toFixed(2)}
             </span>
           ))}
         </div>
@@ -360,13 +359,13 @@ function DimensionAgreementMatrix({ scoreSet }: { scoreSet: ScoreSet }) {
                 <b>
                   {pair.a.shortLabel} × {pair.b.shortLabel}
                 </b>
-                <em>{pair.r.toFixed(2)}</em>
+                {pair.r.toFixed(2)}
               </span>
             ))
           ) : (
             <span>
               <b>No negative pairs</b>
-              <em>—</em>
+              —
             </span>
           )}
         </div>
@@ -1001,11 +1000,11 @@ export function Data({
   return (
     <div className="data-page page-shell">
       <header className="page-hero data-hero">
-        <SectionLabel index="01">Data & sources · snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}</SectionLabel>
+        
         <h1>
           Show me
           <br />
-          <em>the evidence.</em>
+          the evidence.
         </h1>
         <p className="page-hero__deck">
           Every number on Signal comes from a dated source and a named model mapping. Here is the
@@ -1025,7 +1024,7 @@ export function Data({
       <section className="data-section" aria-labelledby="sources-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="02">Sources</SectionLabel>
+            
             <h2 id="sources-title">The source snapshots, one frozen reading.</h2>
             <p>
               The sources are external. Signal does not run these evaluations. We normalise and
@@ -1066,7 +1065,7 @@ export function Data({
       <section className="data-section" aria-labelledby="coverage-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="03">Coverage</SectionLabel>
+            
             <h2 id="coverage-title">Missingness is part of the result.</h2>
             <p>
               A blank is not a low score. The matrix below shows where each model has at least one
@@ -1087,7 +1086,7 @@ export function Data({
       <section className="data-section" aria-labelledby="catalog-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="04">Catalogue</SectionLabel>
+            
             <h2 id="catalog-title">Every signal has a passport.</h2>
             <p>
               Benchmarks, modeled proxies, composites, human votes, provider telemetry, prices and
@@ -1102,7 +1101,7 @@ export function Data({
       <section className="data-section" aria-labelledby="models-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="05">Models</SectionLabel>
+            
             <h2 id="models-title">The cohort, with its holes.</h2>
             <p>
               Coverage counts are per model across all catalogued signals, including display-only
@@ -1116,7 +1115,7 @@ export function Data({
       <section className="data-section" aria-labelledby="operating-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="06">Operating methods</SectionLabel>
+            
             <h2 id="operating-title">Time, money and access, with the maths.</h2>
             <p>
               These are display and scoring inputs derived from the snapshot, not extra provider
@@ -1186,7 +1185,7 @@ export function Data({
       <section className="data-section" aria-labelledby="exports-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="07">Exports</SectionLabel>
+            
             <h2 id="exports-title">Take the data with you.</h2>
             <p>
               Downloads are generated locally from this snapshot. They include the full model
@@ -1276,7 +1275,7 @@ export function Data({
       <section className="data-section data-section--mapping" aria-labelledby="mapping-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="08">Mappings & caveats</SectionLabel>
+            
             <h2 id="mapping-title">How we joined the sources.</h2>
             <p>
               Model names are not stable identifiers. Arena and provider rows were matched by

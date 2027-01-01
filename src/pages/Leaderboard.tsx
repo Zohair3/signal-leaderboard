@@ -1,9 +1,8 @@
-import { useMemo, useRef, useState } from 'react'
-import type { ComponentType, PointerEvent as ReactPointerEvent } from 'react'
+import { useMemo, useState } from 'react'
+import type { ComponentType } from 'react'
 import {
   Activity,
   ArrowDown,
-  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Box,
@@ -12,6 +11,7 @@ import {
   CircleDollarSign,
   GitCompareArrows,
   Gauge,
+  HelpCircle,
   Info,
   Lock,
   Rows2,
@@ -19,6 +19,7 @@ import {
   Scan,
   Search,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   Timer,
   Triangle,
@@ -28,6 +29,7 @@ import {
 import {
   DIMENSIONS,
   DIMENSION_BY_ID,
+  GROUP_META,
   type DimensionId,
 } from '../lib/benchmarks'
 import {
@@ -40,11 +42,6 @@ import {
 } from '../lib/format'
 import { navigate, usePersistentState } from '../lib/hooks'
 import { trackEvent } from '../lib/analytics'
-import { CountUp } from '../components/motion'
-import { HeroAtmosphere } from '../components/Atmosphere'
-import { LensGroupChips } from '../components/LensInstrument'
-import { Marquee } from '../components/Marquee'
-import { SignalWave } from '../components/SignalWave'
 import { SNAPSHOT } from '../lib/models'
 import {
   modelAvailability,
@@ -54,7 +51,15 @@ import {
   providerTimeSpread,
   taskCost,
 } from '../lib/operations'
-import { scoringWeights, type Profile } from '../lib/profiles'
+import {
+  GROUP_DIMENSIONS,
+  GROUP_ORDER,
+  PROFILE_PRESETS,
+  applyPreset,
+  scoringWeights,
+  type PresetId,
+  type Profile,
+} from '../lib/profiles'
 import {
   groupContributions,
   type ScoreSet,
@@ -71,7 +76,6 @@ import {
 } from '../components/charts'
 import {
   CreatorGlyph,
-  SectionLabel,
   CheckMark,
   WeightChip,
   XIcon,
@@ -94,22 +98,13 @@ const CHART_TABS: Array<{
   { id: 'providers', label: 'Provider lottery', icon: Zap },
 ]
 
-function setSpotlight(event: ReactPointerEvent<HTMLElement>) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const rect = event.currentTarget.getBoundingClientRect()
-  const x = ((event.clientX - rect.left) / rect.width) * 100
-  const y = ((event.clientY - rect.top) / rect.height) * 100
-  event.currentTarget.style.setProperty('--spot-x', `${x}%`)
-  event.currentTarget.style.setProperty('--spot-y', `${y}%`)
-}
-
 function contributionTitle(result: ScoredModel): string {
   const groups = groupContributions(result)
   return [
     `Capability ${groups.capability.toFixed(1)}`,
     `Human signal ${groups.human.toFixed(1)}`,
     `Practicality ${groups.operations.toFixed(1)}`,
-    `Missing-data penalty −${(result.rawScore - result.score).toFixed(1)}`,
+    `Missing-data penalty -${(result.rawScore - result.score).toFixed(1)}`,
   ].join('\n')
 }
 
@@ -132,7 +127,7 @@ function QuickPicks({
     )[0]
   const fastClocks = [...results]
     .map((result) => ({ result, clock: modelTaskClock(result.model) }))
-    .filter(entry => entry.clock != null)
+    .filter((entry) => entry.clock != null)
     .sort((a, b) => (a.clock?.total ?? 0) - (b.clock?.total ?? 0))
   const fastest = fastClocks[0]
   const spread = [...results]
@@ -147,18 +142,14 @@ function QuickPicks({
       icon: Sparkles,
       result: top,
       value: formatScore(top.score),
-      numeric: top.score,
-      format: formatScore,
       detail: `Rank #${top.rank} · ${formatPct(top.coverage * 100)} evidence`,
       accent: true,
     },
     {
-      label: 'Human favourite',
+      label: 'Human favorite',
       icon: Gauge,
       result: human,
       value: human?.model.arena ? `${Math.round(human.model.arena.overall.rating)}` : '—',
-      numeric: human?.model.arena ? Math.round(human.model.arena.overall.rating) : undefined,
-      format: (value: number) => String(Math.round(value)),
       detail: human?.model.arena
         ? `${human.model.arena.overall.votes.toLocaleString()} Arena votes`
         : 'No human votes',
@@ -169,46 +160,25 @@ function QuickPicks({
       icon: Zap,
       result: fastest?.result,
       value: fastest?.clock ? formatDuration(fastest.clock.total) : '—',
-      numeric: fastest?.clock?.total,
-      format: formatDuration,
       detail: fastest?.clock
         ? fastest.clock.rangeSource === 'single'
-          ? 'standard task · no range measured'
-          : `${formatDuration(fastest.clock.low)}–${formatDuration(fastest.clock.high)} across endpoints`
+          ? 'Standard task, single estimate'
+          : `${formatDuration(fastest.clock.low)} to ${formatDuration(fastest.clock.high)} across endpoints`
         : 'No task-time data',
       accent: false,
     },
     {
-      label: 'Widest time gap',
+      label: 'Widest endpoint gap',
       icon: GitCompareArrows,
       result: spread?.result,
       value: spread ? `${spread.spread.toFixed(1)}×` : '—',
-      numeric: spread?.spread,
-      format: (value: number) => `${value.toFixed(1)}×`,
-      detail: spread && spreadRange
-        ? `${spread.result.model.name}: ${formatDuration(spreadRange.low)}–${formatDuration(
-            spreadRange.high,
-          )}`
-        : 'No provider data',
+      detail:
+        spread && spreadRange
+          ? `${formatDuration(spreadRange.low)} to ${formatDuration(spreadRange.high)}`
+          : 'No provider data',
       accent: false,
     },
   ]
-
-  const tilt = (event: ReactPointerEvent<HTMLElement>) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-    const rect = event.currentTarget.getBoundingClientRect()
-    const x = (event.clientX - rect.left) / rect.width - 0.5
-    const y = (event.clientY - rect.top) / rect.height - 0.5
-    event.currentTarget.style.setProperty('--tilt-x', `${(-y * 2.2).toFixed(2)}deg`)
-    event.currentTarget.style.setProperty('--tilt-y', `${(x * 2.2).toFixed(2)}deg`)
-    event.currentTarget.style.setProperty('--spot-x', `${(x + 0.5) * 100}%`)
-    event.currentTarget.style.setProperty('--spot-y', `${(y + 0.5) * 100}%`)
-  }
-  const resetTilt = (event: ReactPointerEvent<HTMLElement>) => {
-    event.currentTarget.style.setProperty('--tilt-x', '0deg')
-    event.currentTarget.style.setProperty('--tilt-y', '0deg')
-  }
 
   return (
     <div className="quick-picks">
@@ -218,7 +188,7 @@ function QuickPicks({
           return (
             <div className="quick-card is-empty" key={card.label}>
               <span className="quick-card__label">{card.label}</span>
-              <span className="quick-card__empty">No model in this view</span>
+              <span className="quick-card__detail">No model in this view</span>
             </div>
           )
         }
@@ -227,12 +197,10 @@ function QuickPicks({
           <article
             className={`quick-card${card.accent ? ' quick-card--accent' : ''}`}
             key={card.label}
-            onPointerMove={tilt}
-            onPointerLeave={resetTilt}
           >
             <div className="quick-card__head">
               <span className="quick-card__label">
-                <Icon size={13} strokeWidth={1.8} />
+                <Icon size={13} strokeWidth={1.8} aria-hidden="true" />
                 {card.label}
               </span>
               <button
@@ -244,28 +212,15 @@ function QuickPicks({
                 } comparison`}
                 title={selected ? 'Remove from compare' : 'Add to compare'}
               >
-                {selected ? <CheckMark checked /> : <GitCompareArrows size={13} />}
+                {selected ? <CheckMark checked /> : <GitCompareArrows size={12} />}
               </button>
             </div>
-            <a
-              className="quick-card__model"
-              href={`/model/${card.result.model.slug}`}
-            >
+            <a className="quick-card__model" href={`/model/${card.result.model.slug}`}>
               <CreatorGlyph creator={card.result.model.creator} size="sm" />
               <span>{card.result.model.name}</span>
-              <ArrowUpRight size={14} />
+              <ArrowUpRight size={13} aria-hidden="true" />
             </a>
-            <div className="quick-card__value">
-              {typeof card.numeric === 'number' && card.format ? (
-                <CountUp
-                  key={`${card.label}-${card.value}`}
-                  value={card.numeric}
-                  format={card.format}
-                />
-              ) : (
-                card.value
-              )}
-            </div>
+            <div className="quick-card__value">{card.value}</div>
             <div className="quick-card__detail">{card.detail}</div>
           </article>
         )
@@ -277,7 +232,10 @@ function QuickPicks({
 function ScoreCell({ result }: { result: ScoredModel }) {
   const groups = groupContributions(result)
   return (
-    <div className="score-cell" title={result.rankable ? contributionTitle(result) : 'Not ranked: coverage below 25%'}>
+    <div
+      className="score-cell"
+      title={result.rankable ? contributionTitle(result) : 'Not ranked: coverage below 25%'}
+    >
       <div className="score-cell__top">
         <span className="score-cell__number">{result.rankable ? formatScore(result.score) : '—'}</span>
         <span
@@ -293,7 +251,7 @@ function ScoreCell({ result }: { result: ScoredModel }) {
           title={`${formatPct(result.coverage * 100)} of your weight has evidence`}
         />
       </div>
-      <div className="contribution-bar score-cell__bar" aria-hidden="true">
+      <div className="contribution-bar" aria-hidden="true">
         <span
           className="contribution-bar__part contribution-bar__part--capability"
           style={{ width: `${groups.capability}%` }}
@@ -311,29 +269,7 @@ function ScoreCell({ result }: { result: ScoredModel }) {
   )
 }
 
-function SourceMarquee() {
-  return (
-    <section className="source-marquee page-shell" aria-label="Evidence sources">
-      <span className="source-marquee__label">Evidence from</span>
-      <Marquee speed={42}>
-        {SNAPSHOT.sources.map((source) => (
-          <a
-            className="source-marquee__item"
-            href={source.url}
-            key={source.name}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {source.name}
-            <ArrowUpRight size={11} />
-          </a>
-        ))}
-      </Marquee>
-    </section>
-  )
-}
-
-function BoardLensReceipt({
+function InlineLensStrip({
   profile,
   onChange,
   onOpen,
@@ -342,36 +278,92 @@ function BoardLensReceipt({
   onChange: (profile: Profile) => void
   onOpen: () => void
 }) {
+  const weights = scoringWeights(profile)
+  const groupTotals = GROUP_ORDER.map((id) => ({
+    id,
+    label: GROUP_META[id].short,
+    value: GROUP_DIMENSIONS[id].reduce((sum, dimId) => sum + weights[dimId], 0),
+  }))
+  const cap = groupTotals[0].value
+  const hum = groupTotals[1].value
+  const ops = groupTotals[2].value
+
+  const handlePreset = (presetId: PresetId) => {
+    const next = applyPreset(presetId)
+    onChange({ ...next, openOnly: profile.openOnly, privateOnly: profile.privateOnly })
+    trackEvent('lens_preset', { preset: presetId, surface: 'inline_strip' })
+  }
+
   return (
-    <div className="board-lens" data-reveal>
-      <div className="board-lens__identity">
-        <span className="eyebrow">Your lens</span>
-        <b>{profile.name}</b>
+    <div className="lens-strip" role="region" aria-label="Active lens controls">
+      <div className="lens-strip__row">
+        <div className="lens-strip__presets" role="group" aria-label="Lens presets">
+          <span className="lens-strip__preset-label">Lens</span>
+          {PROFILE_PRESETS.map((preset) => {
+            const active = profile.preset === preset.id
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                className={`lens-preset-pill${active ? ' is-active' : ''}`}
+                aria-pressed={active}
+                onClick={() => handlePreset(preset.id)}
+                title={preset.description}
+              >
+                {preset.name}
+              </button>
+            )
+          })}
+        </div>
+        <div className="lens-strip__controls">
+          <button
+            type="button"
+            className={`board-lens__private${profile.privateOnly ? ' is-on' : ''}`}
+            onClick={() => {
+              const next = !profile.privateOnly
+              onChange({ ...profile, privateOnly: next })
+              trackEvent('filter_private_only', { active: next, surface: 'inline_strip' })
+            }}
+            aria-pressed={profile.privateOnly}
+            title="Score only controlled held-out evaluations, provider telemetry and modeled proxies."
+          >
+            <Lock size={11} aria-hidden="true" />
+            Private only
+          </button>
+        </div>
       </div>
-      <LensGroupChips profile={profile} className="board-lens__groups" />
-      <button
-        type="button"
-        className={`board-lens__private${profile.privateOnly ? ' is-on' : ''}`}
-        onClick={() => {
-          const next = !profile.privateOnly
-          onChange({ ...profile, privateOnly: next })
-          trackEvent('filter_private_only', { active: next, surface: 'board_receipt' })
-        }}
-        aria-pressed={profile.privateOnly}
-        title="Score only controlled held-out evaluations, provider telemetry and modeled proxies."
-      >
-        <Lock size={11} />
-        Private only
-      </button>
-      <div className="board-lens__actions">
-        <button type="button" className="text-button" onClick={onOpen}>
-          Change lens
-          <ArrowRight size={11} />
-        </button>
-        <a className="text-link" href="/lens?mode=benchmarks">
-          Benchmark mix
-          <ArrowRight size={11} />
-        </a>
+
+      <div className="lens-strip__row">
+        <div className="lens-strip__mix">
+          <div className="lens-strip__bar" aria-hidden="true">
+            <span className="lens-strip__bar-cap" style={{ width: `${cap}%` }} />
+            <span className="lens-strip__bar-hum" style={{ width: `${hum}%` }} />
+            <span className="lens-strip__bar-ops" style={{ width: `${ops}%` }} />
+          </div>
+          <div className="lens-strip__legend">
+            <span>
+              <i style={{ background: 'var(--pillar-capability)' }} aria-hidden="true" />
+              Capability <b>{Math.round(cap)}%</b>
+            </span>
+            <span>
+              <i style={{ background: 'var(--pillar-human)' }} aria-hidden="true" />
+              Human <b>{Math.round(hum)}%</b>
+            </span>
+            <span>
+              <i style={{ background: 'var(--pillar-ops)' }} aria-hidden="true" />
+              Practical <b>{Math.round(ops)}%</b>
+            </span>
+          </div>
+        </div>
+        <div className="lens-strip__actions">
+          <button type="button" className="text-button" onClick={onOpen}>
+            <SlidersHorizontal size={12} aria-hidden="true" />
+            Tune weights
+          </button>
+          <a className="text-link" href="/lens?mode=benchmarks">
+            Benchmark mix
+          </a>
+        </div>
       </div>
     </div>
   )
@@ -409,7 +401,7 @@ function SortHeader({
         <span>{label}</span>
         {info && (
           <span className="sort-header__info" title={info}>
-            <Info size={11} />
+            <Info size={11} aria-hidden="true" />
           </span>
         )}
         <span className="sort-header__icon" aria-hidden="true">
@@ -465,24 +457,21 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
         id: 'overall',
         label: 'All-round',
         metric: 'Signal score',
-        note: 'The main board: best overall under your current lens, after the missing-data penalty.',
+        note: 'Best overall under your current lens, after the missing-data penalty.',
         rows: rows(byScore, (result) => formatScore(result.score)),
       },
       {
         id: 'value',
         label: 'Best value',
         metric: 'Signal points per $',
-        note: 'Signal score divided by modelled cost per task. A ratio, not a separate score.',
-        rows: rows(
-          byValue,
-          (result) => `${Math.round(result.score / costOf(result))} pts/$`,
-        ),
+        note: 'Signal score divided by modelled cost per task.',
+        rows: rows(byValue, (result) => `${Math.round(result.score / costOf(result))} pts/$`),
       },
       {
         id: 'fastest',
         label: 'Fastest',
         metric: 'Task clock',
-        note: 'Shortest modelled wall-clock time for the Signal standard task. Lower is faster.',
+        note: 'Shortest modelled wall-clock time for the Signal standard task.',
         rows: rows(
           bySpeed.map((entry) => entry.result),
           (result) => formatDuration(modelTaskClock(result.model)?.total ?? 0),
@@ -492,24 +481,21 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
         id: 'cheapest',
         label: 'Cheapest',
         metric: 'Cost per task',
-        note: 'Lowest modelled task cost at list prices. Not a subscription quote or a plan price.',
+        note: 'Lowest modelled task cost at API list prices.',
         rows: rows(byCost, (result) => formatUsd(costOf(result))),
       },
       {
         id: 'human',
         label: 'Human-rated',
         metric: 'Arena rating',
-        note: 'Blind human preference. A vote, not a controlled test, and unrated is not zero.',
-        rows: rows(
-          byHuman,
-          (result) => `${Math.round(result.model.arena?.overall.rating ?? 0)}`,
-        ),
+        note: 'Blind human preference votes. Unrated is not zero.',
+        rows: rows(byHuman, (result) => `${Math.round(result.model.arena?.overall.rating ?? 0)}`),
       },
       {
         id: 'open',
         label: 'Open weights',
         metric: 'Signal score',
-        note: 'Best score among models you can download and self-host. A different question from the API board.',
+        note: 'Top downloadable models scored under your current lens.',
         rows: rows(byOpen, (result) => formatScore(result.score)),
       },
     ]
@@ -519,18 +505,11 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
   const active = boards.find((board) => board.id === activeBoard) ?? boards[0]
 
   return (
-    <section
-      className="alternate-boards page-shell"
-      aria-labelledby="alternate-boards-title"
-      data-reveal
-    >
+    <section className="alternate-boards page-shell" aria-labelledby="alternate-boards-title">
       <div className="alternate-boards__head">
-        <SectionLabel index="03">More than one leaderboard</SectionLabel>
-        <h2 id="alternate-boards-title">The best all-round model is not the best at everything.</h2>
+        <h2 id="alternate-boards-title">Alternate rankings</h2>
         <p>
-          The board above answers one question: best all-round under your current lens. Switch
-          between the other boards to ask a different question of the same {scoreSet.cohortSize}{' '}
-          configurations and the same evidence.
+          Same {scoreSet.cohortSize} configurations and evidence, sorted to answer a different question.
         </p>
       </div>
       <div className="alternate-boards__panel">
@@ -551,10 +530,12 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
             </button>
           ))}
         </div>
-        <article className="mini-board mini-board--active">
+        <article className="mini-board">
           <div className="mini-board__head">
-            <span className="eyebrow">{active.label}</span>
-            <span className="mini-board__metric">{active.metric} · top 5 of {scoreSet.cohortSize}</span>
+            <h3>{active.label}</h3>
+            <span className="mini-board__metric">
+              {active.metric} · top 5 of {scoreSet.cohortSize}
+            </span>
           </div>
           <ol>
             {active.rows.map((row, index) => (
@@ -568,29 +549,13 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
           <p>{active.note}</p>
         </article>
       </div>
-      <p className="alternate-boards__footnote">
-        A rank is a claim about what matters. The same model can be first here and fifteenth on
-        another board; that is the point, not a contradiction.
-      </p>
     </section>
   )
 }
 
 function FoundersSection() {
   return (
-    <section
-      className="founders-section page-shell"
-      aria-labelledby="founders-title"
-      data-reveal
-    >
-      <div className="founders-section__head">
-        <SectionLabel index="06">The people behind Signal</SectionLabel>
-        <h2 id="founders-title">Built by AI_Luffy.</h2>
-        <p>
-          Signal is an independent project. Follow the builder and the work on X — the lens, the
-          leaderboard, the evidence and the interface.
-        </p>
-      </div>
+    <section className="founders-section page-shell" aria-labelledby="founders-title">
       <a
         className="founder-card"
         href="https://x.com/KlockSmith009"
@@ -598,18 +563,21 @@ function FoundersSection() {
         rel="me noopener noreferrer"
         onClick={() => trackEvent('founder_x_click', { handle: 'KlockSmith009' })}
       >
-        <span className="founder-card__role">Founder &amp; builder</span>
-        <span className="founder-card__name">AI_Luffy</span>
-        <span className="founder-card__handle">
-          <XIcon size={18} />
-          @KlockSmith009
-        </span>
+        <div className="founder-card__info">
+          <span className="founder-card__name" id="founders-title">
+            Built by AI_Luffy
+          </span>
+          <span className="founder-card__handle">
+            <XIcon size={12} />
+            @KlockSmith009
+          </span>
+        </div>
         <span className="founder-card__copy">
-          Co-founded Signal and built the lens, the leaderboard, the evidence and the interface.
+          Independent project covering the lens, cohort data, scoring engine, and interface.
         </span>
         <span className="founder-card__cta">
           Follow on X
-          <ArrowUpRight size={13} />
+          <ArrowUpRight size={13} aria-hidden="true" />
         </span>
       </a>
     </section>
@@ -648,13 +616,12 @@ export function Leaderboard({
     (value): value is 'comfortable' | 'compact' =>
       value === 'comfortable' || value === 'compact',
   )
-  const heroRef = useRef<HTMLElement>(null)
 
   const creators = useMemo(
     () =>
-      Array.from(new Map(scoreSet.results.map((result) => [result.model.creator.slug, result.model.creator])).values()).sort(
-        (a, b) => a.name.localeCompare(b.name),
-      ),
+      Array.from(
+        new Map(scoreSet.results.map((result) => [result.model.creator.slug, result.model.creator])).values(),
+      ).sort((a, b) => a.name.localeCompare(b.name)),
     [scoreSet],
   )
 
@@ -752,10 +719,10 @@ export function Leaderboard({
     switch (chartTab) {
       case 'ternary':
         return {
-          label: 'The ternary map',
+          label: 'Ternary map',
           title: 'Smart, cheap or fast?',
           copy:
-            'A ternary plot of capability under your lens, cost efficiency and task time. Each model sits at the weighted share of the three; move the weights to change what the triangle rewards.',
+            'A ternary plot of capability under your lens, cost efficiency, and task time. Move the weights to shift what the triangle rewards.',
           notes: [
             'Top = Smart, bottom-left = Cheap, bottom-right = Fast.',
             'Dot size = capability; hollow rings are open weights.',
@@ -764,78 +731,76 @@ export function Leaderboard({
         }
       case 'volume':
         return {
-          label: 'The volume field',
-          title: 'Your lens, in three dimensions.',
+          label: 'Volume field',
+          title: 'Capability, cost, and speed in 3D',
           copy:
-            'Capability under your lens, cost efficiency and task time. The volume weights decide how much each axis counts; set time to 0 if you do not care about the wait.',
+            'Capability under your lens, cost efficiency, and task time. Volume weights decide how strongly each axis shapes the block.',
           notes: [
-            'Capability is your capability-group score under the current lens.',
+            'Capability uses your capability-group score under the current lens.',
             'Cost and time are cohort percentiles; shorter task time scores higher.',
-            'Block dimensions scale with both the axis score and its volume weight.',
-            'Volume weights only change this field, never the leaderboard score.',
+            'Volume weights affect only this chart, not the leaderboard score.',
           ],
         }
       case 'map':
         return {
-          label: 'The frontier',
-          title: 'Better, left.',
+          label: 'Cost frontier',
+          title: 'Better vs cheaper per task',
           copy:
-            'Capability against cost per task on a log scale. The dotted edge is the efficient frontier — no model to its upper-left is both cheaper and better.',
+            'Capability against cost per task on a log scale. The dotted edge marks the efficient frontier where no model is both cheaper and stronger.',
           notes: [
             'Bubble size reflects context reach; hollow dots are open weights.',
-            'Costs are modelled task costs from Artificial Analysis, not subscription prices.',
-            'Log axes make low-cost differences look wider than linear dollars.',
+            'Costs are modelled task costs from Artificial Analysis.',
+            'Log axes widen low-cost differences relative to linear dollars.',
           ],
         }
       case 'time':
         return {
-          label: 'The time frontier',
-          title: 'Faster is not automatically better.',
+          label: 'Time frontier',
+          title: 'Better vs faster per task',
           copy:
-            'Capability against modelled task time on a log scale. The dotted edge is the efficient frontier — no model to its upper-left is both faster and better.',
+            'Capability against modelled task time on a log scale. Models above the dotted edge define the speed-quality frontier.',
           notes: [
-            'Task time is the modelled Signal standard task, not your queue or region.',
+            'Task time models the Signal standard task, not live queue load.',
             'Bubble size reflects context reach; hollow dots are open weights.',
-            'A fast model below the frontier is trading quality for speed; a slow model above it is buying quality with time.',
-            'Provider spread can move the clock; the all-round board shows one estimate.',
+            'Provider spread can shift real wall-clock latency significantly.',
           ],
         }
       case 'human':
         return {
-          label: 'The taste gap',
-          title: 'Do people agree with the benchmarks?',
+          label: 'Taste gap',
+          title: 'Benchmarks vs human votes',
           copy:
-            'Benchmark percentile on the horizontal, blind Arena preference on the vertical. Distance from the diagonal is a disagreement worth reading.',
+            'Benchmark percentile horizontally, blind Arena preference vertically. Distance from the diagonal reveals disagreement.',
           notes: [
-            'Above the diagonal: people like it more than benchmarks predict.',
-            'Below: it wins evals but not the room.',
-            'Only models with a matched Arena entry are plotted. Unrated is not a zero.',
+            'Above diagonal: humans prefer it more than benchmarks predict.',
+            'Below diagonal: stronger on evals than in blind votes.',
+            'Only models with a matched Arena entry appear; unrated is omitted.',
           ],
         }
       case 'stability':
         return {
-          label: 'The humility check',
-          title: 'How fragile is this rank?',
+          label: 'Rank stability',
+          title: 'How fragile is this ordering?',
           copy:
-            'We jitter your weights and re-rank the entire cohort 120 times. The band is the 10th–90th percentile rank — a confidence interval for your point of view.',
+            'Perturbs your weights 120 times and plots the 10th to 90th percentile rank range for each leader.',
           notes: [
-            'A short band means the rank survives small changes in priorities.',
-            'A long band means the ordering is a close call, not a verdict.',
-            'This only perturbs weights; it does not model benchmark noise.',
+            'Short band means the rank holds up under weight changes.',
+            'Long band indicates a close call among neighboring models.',
+            'Models weight sensitivity, not benchmark measurement noise.',
           ],
         }
       case 'providers':
         return {
-          label: 'The provider lottery',
-          title: 'One model, many realities.',
+          label: 'Provider lottery',
+          title: 'Endpoint spread across hosts',
           copy:
-            'The same open weights can be served at radically different task clocks and costs. The leaderboard’s single time estimate hides this.',
+            'Open-weight models run at widely varying task clocks and costs depending on the inference provider.',
           notes: [
             spreadLeader
-              ? `${spreadLeader.result.model.name} ranges ${spreadLeader.spread.toFixed(1)}× from fastest to slowest endpoint.`
+              ? `${spreadLeader.result.model.name} spans ${spreadLeader.spread.toFixed(1)}× from fastest to slowest endpoint.`
               : 'No provider spread is measurable in this view.',
-            'Each dot is one endpoint, not one model.',
-            'Your latency is a provider decision as much as a model decision.',
+            'Each dot represents one measured endpoint.',
+            'Latency is a provider choice as much as a model choice.',
           ],
         }
     }
@@ -864,81 +829,30 @@ export function Leaderboard({
 
   return (
     <>
-      <section className="leaderboard-hero page-shell" ref={heroRef}>
-        <HeroAtmosphere targetRef={heroRef} />
-        <SignalWave />
-        <div className="hero-copy hero-enter">
-          <SectionLabel index="01">Your lens · {profile.name}</SectionLabel>
-          <h1>
-            A leaderboard
-            <br />
-            <em>you aim.</em>
-          </h1>
-          <p className="hero-deck">
-            {scoreSet.cohortSize} model configurations, scored against the work you actually do. Your
-            lens sets what counts; the board below re-ranks around it.
-          </p>
-          <div className="hero-actions">
-            <button
-              type="button"
-              className="button button--dark"
-              onClick={() => onOpenStudio()}
-            >
-              Change lens
-              <ArrowRight size={15} />
-            </button>
-            <a href="/method" className="button button--ghost">
-              How the score works
-            </a>
-            <button
-              type="button"
-              className="text-button hero-replay"
-              onClick={onReplayIntro}
-            >
-              Replay introduction
-              <ArrowRight size={12} />
-            </button>
+      <section className="page-shell" aria-labelledby="board-title">
+        <header className="board-topbar">
+          <div className="board-topbar__copy">
+            <h1 id="board-title" tabIndex={-1}>
+              AI Model Leaderboard
+            </h1>
+            <div className="board-topbar__meta">
+              <span>
+                <b>{scoreSet.cohortSize}</b> configurations
+              </span>
+              <span>
+                <b>{DIMENSIONS.length}</b> dimensions
+              </span>
+              <span>
+                <b>{SNAPSHOT.sources.length}</b> sources
+              </span>
+              <span>Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}</span>
+            </div>
           </div>
-          <p className="hero-note">
-            <span className="live-dot" />
-            <span>
-              Current lens: <b>{profile.name}</b>. Change it and the board re-ranks.
-            </span>
-          </p>
-          <div className="hero-meta">
-            <span>
-              <b>{scoreSet.cohortSize}</b> configurations
-            </span>
-            <span>
-              <b>{DIMENSIONS.length}</b> dimensions
-            </span>
-            <span>
-              <b>{SNAPSHOT.sources.length}</b> sources
-            </span>
-            <span className="hero-meta__source">
-              Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section className="board-section page-shell" aria-labelledby="board-title">
-        <div className="board-heading" data-reveal>
-          <div>
-            <SectionLabel index="02">The board</SectionLabel>
-            <h2 id="board-title" tabIndex={-1}>
-              This is one lens. <span>Not the ranking.</span>
-            </h2>
-            <p>
-              Ranks respond to your lens and filters. Percentiles are fixed across all{' '}
-              {scoreSet.cohortSize} configurations; change the lens and the order changes.
-            </p>
-          </div>
-          <div className="board-heading__actions">
+          <div className="board-topbar__actions">
             {compareResults.length > 0 && (
               <button
                 type="button"
-                className="button button--ghost compare-tray-button"
+                className="button button--ghost"
                 onClick={() =>
                   navigate({
                     name: 'compare',
@@ -946,415 +860,400 @@ export function Leaderboard({
                   })
                 }
               >
-                <GitCompareArrows size={14} />
+                <GitCompareArrows size={14} aria-hidden="true" />
                 Compare {compareResults.length}
-                <span className="compare-tray-button__faces">
+                <span className="compare-tray-button__faces" aria-hidden="true">
                   {compareResults.map((result) => (
                     <span
                       key={result.model.slug}
                       style={{ background: result.model.creator.color }}
-                      title={result.model.name}
                     />
                   ))}
                 </span>
               </button>
             )}
+            <button type="button" className="button button--ghost" onClick={onReplayIntro}>
+              <HelpCircle size={14} aria-hidden="true" />
+              How it works
+            </button>
+            <button type="button" className="button button--dark" onClick={() => onOpenStudio()}>
+              <SlidersHorizontal size={14} aria-hidden="true" />
+              Customize lens
+            </button>
           </div>
-        </div>
+        </header>
 
-        <BoardLensReceipt
+        <InlineLensStrip
           profile={profile}
           onChange={onProfileChange}
           onOpen={() => onOpenStudio()}
         />
 
-        <div className="board-layout board-layout--simple">
-          <div className="board-main">
-            <div className="board-filters">
-              <div className="filter-search">
-                <Search size={15} strokeWidth={1.8} />
-                <input
-                  type="search"
-                  placeholder="Search models, labs or licenses…"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  onBlur={() => {
-                    if (query.trim()) {
-                      trackEvent('search_used', { length: query.trim().length })
-                    }
-                  }}
-                  aria-label="Search models"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    className="filter-search__clear"
-                    onClick={() => setQuery('')}
-                    aria-label="Clear search"
-                  >
-                    <X size={13} />
-                  </button>
-                )}
-              </div>
-              <label className="filter-select">
-                <span>Lab</span>
-                <select value={creator} onChange={(event) => setCreator(event.target.value)}>
-                  <option value="all">All labs</option>
-                  {creators.map((candidate) => (
-                    <option key={candidate.slug} value={candidate.slug}>
-                      {candidate.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div className="filter-chips">
+        <div className="table-panel">
+          <div className="board-filters">
+            <div className="filter-search">
+              <Search size={14} strokeWidth={1.8} aria-hidden="true" />
+              <input
+                type="search"
+                placeholder="Search models, labs or licenses…"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onBlur={() => {
+                  if (query.trim()) {
+                    trackEvent('search_used', { length: query.trim().length })
+                  }
+                }}
+                aria-label="Search models"
+              />
+              {query && (
                 <button
                   type="button"
-                  className={`filter-chip${profile.openOnly ? ' is-active' : ''}`}
-                  onClick={() => {
-                    const next = !profile.openOnly
-                    onProfileChange({ ...profile, openOnly: next })
-                    trackEvent('filter_open_weights', { active: next })
-                  }}
-                  aria-pressed={profile.openOnly}
+                  className="filter-search__clear"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
                 >
-                  Open weights
+                  <X size={13} aria-hidden="true" />
                 </button>
-                <button
-                  type="button"
-                  className={`filter-chip${humanOnly ? ' is-active' : ''}`}
-                  onClick={() => {
-                    const next = !humanOnly
-                    setHumanOnly(next)
-                    trackEvent('filter_human_rated', { active: next })
-                  }}
-                  aria-pressed={humanOnly}
-                >
-                  Human-rated
-                </button>
-                <button
-                  type="button"
-                  className={`filter-chip${strongOnly ? ' is-active' : ''}`}
-                  onClick={() => {
-                    const next = !strongOnly
-                    setStrongOnly(next)
-                    trackEvent('filter_strong_evidence', { active: next })
-                  }}
-                  aria-pressed={strongOnly}
-                >
-                  Strong evidence
-                </button>
-                {activeFilters && (
-                  <button type="button" className="filter-clear" onClick={clearFilters}>
-                    Clear
-                  </button>
-                )}
-              </div>
-              <div className="density-toggle" role="group" aria-label="Table density">
-                <button
-                  type="button"
-                  className={density === 'comfortable' ? 'is-active' : ''}
-                  onClick={() => setDensity('comfortable')}
-                  aria-pressed={density === 'comfortable'}
-                  title="Comfortable rows"
-                >
-                  <Rows2 size={13} />
-                  <span className="sr-only">Comfortable rows</span>
-                </button>
-                <button
-                  type="button"
-                  className={density === 'compact' ? 'is-active' : ''}
-                  onClick={() => setDensity('compact')}
-                  aria-pressed={density === 'compact'}
-                  title="Compact rows"
-                >
-                  <Rows4 size={13} />
-                  <span className="sr-only">Compact rows</span>
-                </button>
-              </div>
-              <span className="filter-count">
-                {visible.length} / {scoreSet.cohortSize} shown
-              </span>
-            </div>
-
-            <div className="table-panel">
-              <div className="table-scroll">
-                <table
-                  className={`leaderboard-table${
-                    density === 'compact' ? ' leaderboard-table--compact' : ''
-                  }`}
-                >
-                  <thead>
-                    <tr>
-                      <SortHeader
-                        className="col-rank"
-                        label="Rank"
-                        sortKey="rank"
-                        activeKey={sortKey}
-                        direction={sortDir}
-                        onSort={changeSort}
-                      />
-                      <th className="col-model" scope="col">
-                        Model
-                      </th>
-                      <SortHeader
-                        className="col-score"
-                        label="Signal"
-                        sortKey="score"
-                        activeKey={sortKey}
-                        direction={sortDir}
-                        onSort={changeSort}
-                        info="Your weighted score, after missing-data penalty"
-                      />
-                      <SortHeader
-                        className="col-arena"
-                        label="Human"
-                        sortKey="human"
-                        activeKey={sortKey}
-                        direction={sortDir}
-                        onSort={changeSort}
-                        info="LMArena overall rating. A vote, not a controlled test."
-                      />
-                      <SortHeader
-                        className="col-speed"
-                        label="Task time"
-                        sortKey="speed"
-                        activeKey={sortKey}
-                        direction={sortDir}
-                        onSort={changeSort}
-                        info="Modelled wall-clock time for the Signal standard task: 4,000 working tokens, 1,000 answer tokens, four tool calls, two command runs and 10% retries. Lower is better."
-                      />
-                      <SortHeader
-                        className="col-cost"
-                        label="$ / task"
-                        sortKey="cost"
-                        activeKey={sortKey}
-                        direction={sortDir}
-                        onSort={changeSort}
-                        info="Modelled cost for the Artificial Analysis task set. The second line is the Standard monthly bill: 10M input and 2.5M output tokens at list prices."
-                      />
-                      <SortHeader
-                        className="col-context"
-                        label="Context"
-                        sortKey="context"
-                        activeKey={sortKey}
-                        direction={sortDir}
-                        onSort={changeSort}
-                      />
-                      <th className="col-compare" scope="col">
-                        <span className="sr-only">Compare</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sortedVisible.map((result) => {
-                      const model = result.model
-                      const clock = modelTaskClock(model)
-                      const spread = providerTimeSpread(model)
-                      const monthly = monthlyCost(model)
-                      const availability = modelAvailability(model)
-                      const inCompare = compare.includes(model.slug)
-                      const compareDisabled = compare.length >= 4 && !inCompare
-                      return (
-                        <tr
-                          key={model.slug}
-                          className={result.rankable && result.rank <= 3 ? 'is-podium' : undefined}
-                        >
-                          <td className="col-rank">
-                            <span
-                              className={`rank-number${
-                                result.rankable && result.rank === 1 ? ' rank-number--first' : ''
-                              }`}
-                            >
-                              {result.rankable ? String(result.rank).padStart(2, '0') : '—'}
-                            </span>
-                          </td>
-                          <td className="col-model">
-                            <div className="model-cell">
-                              <CreatorGlyph creator={model.creator} />
-                              <div className="model-cell__copy">
-                                <div className="model-cell__topline">
-                                  <a className="model-cell__name" href={`/model/${model.slug}`}>
-                                    {model.name}
-                                  </a>
-                                  {model.isOpenWeights && (
-                                    <span className="tiny-tag">open</span>
-                                  )}
-                                </div>
-                                <div className="model-cell__meta">
-                                  <span>{model.creator.name}</span>
-                                  <span>·</span>
-                                  <span>{model.variant ?? 'base'}</span>
-                                  {model.providers && (
-                                    <>
-                                      <span>·</span>
-                                      <span className="model-cell__providers">
-                                        {model.providers.length} endpoints
-                                      </span>
-                                    </>
-                                  )}
-                                </div>
-                                <div className="model-cell__mobile-stats">
-                                  {model.arena
-                                    ? `Human ${Math.round(model.arena.overall.rating)}`
-                                    : 'No human votes'}
-                                  {' · '}
-                                  {clock ? formatDuration(clock.total) : 'no clock'}
-                                  {' · '}
-                                  {formatUsd(taskCost(model))}
-                                </div>
-                              </div>
-                            </div>
-                          </td>
-                          <td className="col-score">
-                            <ScoreCell result={result} />
-                          </td>
-                          <td className="col-arena">
-                            {model.arena ? (
-                              <div className="human-cell">
-                                <span>{Math.round(model.arena.overall.rating)}</span>
-                                <span className="human-cell__votes">
-                                  {model.arena.overall.votes >= 1000
-                                    ? `${(model.arena.overall.votes / 1000).toFixed(1)}k`
-                                    : model.arena.overall.votes}{' '}
-                                  votes
-                                </span>
-                              </div>
-                            ) : (
-                              <span className="missing-cell" title="No matched Arena entry">
-                                unrated
-                              </span>
-                            )}
-                          </td>
-                          <td className="col-speed">
-                            <div className="numeric-cell">
-                              {clock ? (
-                                <>
-                                  <span>{formatDuration(clock.total)}</span>
-                                  {spread != null ? (
-                                    <span
-                                      className="spread-tag"
-                                      title={`${spread.toFixed(1)}× gap between fastest and slowest measured endpoint`}
-                                    >
-                                      {spread.toFixed(1)}× spread
-                                    </span>
-                                  ) : (
-                                    <span className="numeric-cell__sub">
-                                      {clock.rangeSource === 'percentile'
-                                        ? `${formatDuration(clock.low)}–${formatDuration(clock.high)}`
-                                        : 'single estimate'}
-                                    </span>
-                                  )}
-                                </>
-                              ) : (
-                                <span className="missing-cell" title="No measured throughput">
-                                  no clock
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className="col-cost">
-                            <div className="numeric-cell">
-                              <span>{formatUsd(taskCost(model))}</span>
-                              <span className="numeric-cell__unit">/ task</span>
-                              {monthly != null && (
-                                <span className="numeric-cell__sub">
-                                  {formatUsd(monthly)}/mo standard
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className="col-context">
-                            <div className="context-cell">
-                              <span className="context-value">{formatContext(model.contextWindow)}</span>
-                              <span className="context-cell__meta" title={availability.detail}>
-                                {availability.label}
-                              </span>
-                            </div>
-                          </td>
-                          <td className="col-compare">
-                            <button
-                              type="button"
-                              className={`compare-toggle${inCompare ? ' is-selected' : ''}`}
-                              onClick={() => onToggleCompare(model.slug)}
-                              disabled={compareDisabled}
-                              aria-pressed={inCompare}
-                              aria-label={`${inCompare ? 'Remove' : 'Add'} ${model.name} ${
-                                inCompare ? 'from' : 'to'
-                              } comparison`}
-                              title={
-                                compareDisabled
-                                  ? 'Compare is limited to four models'
-                                  : inCompare
-                                    ? 'Remove from compare'
-                                    : 'Add to compare'
-                              }
-                            >
-                              {inCompare ? <CheckMark checked /> : <GitCompareArrows size={13} />}
-                            </button>
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
-              {!visible.length && (
-                <div className="table-empty">
-                  <Search size={21} />
-                  <h3>No model survives that filter.</h3>
-                  <p>Try a broader search, another lab, or turn off the evidence floor.</p>
-                  <button type="button" className="button button--ghost" onClick={clearFilters}>
-                    Clear filters
-                  </button>
-                </div>
               )}
-              <div className="table-footer">
-                <span>
-                  Showing {visible.length} of {scoreSet.cohortSize} · normalised percentile scores
-                  across the full cohort
-                </span>
-                <span className="table-footer__key">
-                  <i className="key-dot key-dot--capability" /> capability
-                  <i className="key-dot key-dot--human" /> human
-                  <i className="key-dot key-dot--ops" /> practical
-                </span>
-              </div>
             </div>
+            <label className="filter-select">
+              <span>Lab</span>
+              <select value={creator} onChange={(event) => setCreator(event.target.value)}>
+                <option value="all">All labs</option>
+                {creators.map((candidate) => (
+                  <option key={candidate.slug} value={candidate.slug}>
+                    {candidate.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="filter-chips">
+              <button
+                type="button"
+                className={`filter-chip${profile.openOnly ? ' is-active' : ''}`}
+                onClick={() => {
+                  const next = !profile.openOnly
+                  onProfileChange({ ...profile, openOnly: next })
+                  trackEvent('filter_open_weights', { active: next })
+                }}
+                aria-pressed={profile.openOnly}
+              >
+                Open weights
+              </button>
+              <button
+                type="button"
+                className={`filter-chip${humanOnly ? ' is-active' : ''}`}
+                onClick={() => {
+                  const next = !humanOnly
+                  setHumanOnly(next)
+                  trackEvent('filter_human_rated', { active: next })
+                }}
+                aria-pressed={humanOnly}
+              >
+                Human-rated
+              </button>
+              <button
+                type="button"
+                className={`filter-chip${strongOnly ? ' is-active' : ''}`}
+                onClick={() => {
+                  const next = !strongOnly
+                  setStrongOnly(next)
+                  trackEvent('filter_strong_evidence', { active: next })
+                }}
+                aria-pressed={strongOnly}
+              >
+                Strong evidence
+              </button>
+              {activeFilters && (
+                <button type="button" className="filter-clear" onClick={clearFilters}>
+                  Clear
+                </button>
+              )}
+            </div>
+            <div className="density-toggle" role="group" aria-label="Table density">
+              <button
+                type="button"
+                className={density === 'comfortable' ? 'is-active' : ''}
+                onClick={() => setDensity('comfortable')}
+                aria-pressed={density === 'comfortable'}
+                title="Comfortable rows"
+              >
+                <Rows2 size={13} aria-hidden="true" />
+                <span className="sr-only">Comfortable rows</span>
+              </button>
+              <button
+                type="button"
+                className={density === 'compact' ? 'is-active' : ''}
+                onClick={() => setDensity('compact')}
+                aria-pressed={density === 'compact'}
+                title="Compact rows"
+              >
+                <Rows4 size={13} aria-hidden="true" />
+                <span className="sr-only">Compact rows</span>
+              </button>
+            </div>
+            <span className="filter-count">
+              {visible.length} / {scoreSet.cohortSize} shown
+            </span>
+          </div>
+
+          <div className="table-scroll">
+            <table
+              className={`leaderboard-table${
+                density === 'compact' ? ' leaderboard-table--compact' : ''
+              }`}
+            >
+              <thead>
+                <tr>
+                  <SortHeader
+                    className="col-rank"
+                    label="Rank"
+                    sortKey="rank"
+                    activeKey={sortKey}
+                    direction={sortDir}
+                    onSort={changeSort}
+                  />
+                  <th className="col-model" scope="col">
+                    Model
+                  </th>
+                  <SortHeader
+                    className="col-score"
+                    label="Signal"
+                    sortKey="score"
+                    activeKey={sortKey}
+                    direction={sortDir}
+                    onSort={changeSort}
+                    info="Your weighted score, after missing-data penalty"
+                  />
+                  <SortHeader
+                    className="col-arena"
+                    label="Human"
+                    sortKey="human"
+                    activeKey={sortKey}
+                    direction={sortDir}
+                    onSort={changeSort}
+                    info="LMArena overall rating. A vote, not a controlled test."
+                  />
+                  <SortHeader
+                    className="col-speed"
+                    label="Task time"
+                    sortKey="speed"
+                    activeKey={sortKey}
+                    direction={sortDir}
+                    onSort={changeSort}
+                    info="Modelled wall-clock time for the Signal standard task. Lower is better."
+                  />
+                  <SortHeader
+                    className="col-cost"
+                    label="$ / task"
+                    sortKey="cost"
+                    activeKey={sortKey}
+                    direction={sortDir}
+                    onSort={changeSort}
+                    info="Modelled cost for the Artificial Analysis task set."
+                  />
+                  <SortHeader
+                    className="col-context"
+                    label="Context"
+                    sortKey="context"
+                    activeKey={sortKey}
+                    direction={sortDir}
+                    onSort={changeSort}
+                  />
+                  <th className="col-compare" scope="col">
+                    <span className="sr-only">Compare</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedVisible.map((result) => {
+                  const model = result.model
+                  const clock = modelTaskClock(model)
+                  const spread = providerTimeSpread(model)
+                  const monthly = monthlyCost(model)
+                  const availability = modelAvailability(model)
+                  const inCompare = compare.includes(model.slug)
+                  const compareDisabled = compare.length >= 4 && !inCompare
+                  return (
+                    <tr
+                      key={model.slug}
+                      className={result.rankable && result.rank <= 3 ? 'is-podium' : undefined}
+                    >
+                      <td className="col-rank">
+                        <span
+                          className={`rank-number${
+                            result.rankable && result.rank === 1 ? ' rank-number--first' : ''
+                          }`}
+                        >
+                          {result.rankable ? String(result.rank).padStart(2, '0') : '—'}
+                        </span>
+                      </td>
+                      <td className="col-model">
+                        <div className="model-cell">
+                          <CreatorGlyph creator={model.creator} />
+                          <div className="model-cell__copy">
+                            <div className="model-cell__topline">
+                              <a className="model-cell__name" href={`/model/${model.slug}`}>
+                                {model.name}
+                              </a>
+                              {model.isOpenWeights && <span className="tiny-tag">open</span>}
+                            </div>
+                            <div className="model-cell__meta">
+                              <span>{model.creator.name}</span>
+                              <span>·</span>
+                              <span>{model.variant ?? 'base'}</span>
+                              {model.providers && (
+                                <>
+                                  <span>·</span>
+                                  <span className="model-cell__providers">
+                                    {model.providers.length} endpoints
+                                  </span>
+                                </>
+                              )}
+                            </div>
+                            <div className="model-cell__mobile-stats">
+                              {model.arena
+                                ? `Human ${Math.round(model.arena.overall.rating)}`
+                                : 'No human votes'}
+                              {' · '}
+                              {clock ? formatDuration(clock.total) : 'no clock'}
+                              {' · '}
+                              {formatUsd(taskCost(model))}
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="col-score">
+                        <ScoreCell result={result} />
+                      </td>
+                      <td className="col-arena">
+                        {model.arena ? (
+                          <div className="human-cell">
+                            <span>{Math.round(model.arena.overall.rating)}</span>
+                            <span className="human-cell__votes">
+                              {model.arena.overall.votes >= 1000
+                                ? `${(model.arena.overall.votes / 1000).toFixed(1)}k`
+                                : model.arena.overall.votes}{' '}
+                              votes
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="missing-cell" title="No matched Arena entry">
+                            unrated
+                          </span>
+                        )}
+                      </td>
+                      <td className="col-speed">
+                        <div className="numeric-cell">
+                          {clock ? (
+                            <>
+                              <span>{formatDuration(clock.total)}</span>
+                              {spread != null ? (
+                                <span
+                                  className="spread-tag"
+                                  title={`${spread.toFixed(1)}× gap between fastest and slowest measured endpoint`}
+                                >
+                                  {spread.toFixed(1)}× spread
+                                </span>
+                              ) : (
+                                <span className="numeric-cell__sub">
+                                  {clock.rangeSource === 'percentile'
+                                    ? `${formatDuration(clock.low)}–${formatDuration(clock.high)}`
+                                    : 'single estimate'}
+                                </span>
+                              )}
+                            </>
+                          ) : (
+                            <span className="missing-cell" title="No measured throughput">
+                              no clock
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="col-cost">
+                        <div className="numeric-cell">
+                          <span>{formatUsd(taskCost(model))}</span>
+                          {monthly != null && (
+                            <span className="numeric-cell__sub">
+                              {formatUsd(monthly)}/mo
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="col-context">
+                        <div className="context-cell">
+                          <span className="context-value">{formatContext(model.contextWindow)}</span>
+                          <span className="context-cell__meta" title={availability.detail}>
+                            {availability.label}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="col-compare">
+                        <button
+                          type="button"
+                          className={`compare-toggle${inCompare ? ' is-selected' : ''}`}
+                          onClick={() => onToggleCompare(model.slug)}
+                          disabled={compareDisabled}
+                          aria-pressed={inCompare}
+                          aria-label={`${inCompare ? 'Remove' : 'Add'} ${model.name} ${
+                            inCompare ? 'from' : 'to'
+                          } comparison`}
+                          title={
+                            compareDisabled
+                              ? 'Compare is limited to four models'
+                              : inCompare
+                                ? 'Remove from compare'
+                                : 'Add to compare'
+                          }
+                        >
+                          {inCompare ? <CheckMark checked /> : <GitCompareArrows size={13} />}
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+          {!visible.length && (
+            <div className="table-empty">
+              <Search size={20} aria-hidden="true" />
+              <h3>No model matches these filters</h3>
+              <p>Try a broader search, switch labs, or clear the evidence floor.</p>
+              <button type="button" className="button button--ghost" onClick={clearFilters}>
+                Clear filters
+              </button>
+            </div>
+          )}
+          <div className="table-footer">
+            <span>
+              Showing {visible.length} of {scoreSet.cohortSize} · cohort midrank percentiles
+            </span>
+            <span className="table-footer__key">
+              <i className="key-dot key-dot--capability" aria-hidden="true" /> Capability
+              <i className="key-dot key-dot--human" aria-hidden="true" /> Human
+              <i className="key-dot key-dot--ops" aria-hidden="true" /> Practical
+            </span>
           </div>
         </div>
       </section>
 
-      <section
-        className="board-readout page-shell"
-        aria-labelledby="board-readout-title"
-        data-reveal
-      >
+      <section className="board-readout page-shell" aria-labelledby="board-readout-title">
         <div className="board-readout__head">
-          <div>
-            <span className="eyebrow">From the board above</span>
-            <h3 id="board-readout-title">Four readings from this lens.</h3>
-          </div>
-          <p>Not a second ranking — the same evidence read four ways.</p>
+          <h2 id="board-readout-title">Key readouts</h2>
+          <p>Four slices of the current filtered view.</p>
         </div>
         <QuickPicks results={visible} onCompare={onToggleCompare} compare={compare} />
       </section>
 
       <AlternateBoards scoreSet={scoreSet} />
 
-      <section
-        className="chart-section page-shell"
-        aria-labelledby="chart-title"
-        data-reveal
-      >
+      <section className="chart-section page-shell" aria-labelledby="chart-title">
         <div className="chart-section__head">
           <div>
-            <SectionLabel index="04">Read the frontier</SectionLabel>
-            <h2 id="chart-title">The table is not the whole story.</h2>
+            <h2 id="chart-title">Frontier charts</h2>
             <p>
-              Seven views of the same evidence, each built to expose a trade-off the all-round board
-              compresses into one number. Cost/performance and time/performance are the fundamental
-              frontier views.
+              Seven views of the same cohort data to inspect trade-offs compressed by any single rank.
             </p>
           </div>
           <div className="chart-tabs" role="tablist" aria-label="Explorer views">
@@ -1372,7 +1271,7 @@ export function Leaderboard({
                     trackEvent('chart_tab', { tab: tab.id })
                   }}
                 >
-                  <Icon size={14} strokeWidth={1.7} />
+                  <Icon size={14} strokeWidth={1.7} aria-hidden="true" />
                   {tab.label}
                 </button>
               )
@@ -1389,13 +1288,13 @@ export function Leaderboard({
               </div>
               <span className="chart-panel__n">
                 {chartTab === 'stability'
-                  ? `${scoreSet.cohortSize} configurations`
-                  : `${visible.length} in view`}
+                  ? `${scoreSet.cohortSize} configs`
+                  : `${visible.length} shown`}
               </span>
             </div>
             {chartTab !== 'volume' && (
-              <span className="scroll-cue chart-panel__swipe" aria-hidden="true">
-                Swipe the chart sideways →
+              <span className="scroll-cue" aria-hidden="true">
+                Scroll chart horizontally
               </span>
             )}
             {activeChart}
@@ -1435,86 +1334,60 @@ export function Leaderboard({
               </div>
             )}
             <a className="chart-guide__link" href="/method">
-              See the calculation
-              <ArrowUpRight size={13} />
+              Scoring formula
+              <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           </aside>
         </div>
       </section>
 
-      <section className="transparency-strip page-shell" data-reveal>
-        <div>
-          <SectionLabel index="05" tone="acid">No black box</SectionLabel>
-          <h2>
-            A rank is a claim.
-            <br />
-            <em>We show the claim.</em>
-          </h2>
-        </div>
+      <section className="transparency-strip page-shell" aria-labelledby="principles-title">
+        <h2 id="principles-title">Methodology principles</h2>
         <div className="transparency-strip__grid">
-          <div
-              className="transparency-card transparency-card--spotlight"
-              onPointerMove={setSpotlight}
-            >
-            <Zap size={18} />
-            <h3>Speed is not one number.</h3>
+          <div className="transparency-card">
+            <Zap size={16} aria-hidden="true" />
+            <h3>Speed is not one number</h3>
             <p>
               {(() => {
                 const range = spreadLeader ? providerTimeRange(spreadLeader.result.model) : null
                 return range
                   ? `The same task can take ${formatDuration(range.low)} to ${formatDuration(
                       range.high,
-                    )} depending on the endpoint.`
-                  : 'The same task can take very different times depending on the endpoint.'
+                    )} depending on endpoint.`
+                  : 'Task latency varies widely by endpoint.'
               })()}{' '}
-              Signal scores the modelled task clock and exposes the measured endpoints in the model
-              receipt.
+              Measured providers are broken out on every model page.
             </p>
             <a href="/method" className="text-link">
-              How the task clock is built
-              <ArrowRight size={12} />
+              Task clock model
             </a>
           </div>
-          <div
-              className="transparency-card transparency-card--spotlight"
-              onPointerMove={setSpotlight}
-            >
-            <ShieldCheck size={18} />
-            <h3>Missing is not zero.</h3>
+          <div className="transparency-card">
+            <ShieldCheck size={16} aria-hidden="true" />
+            <h3>Missing is not zero</h3>
             <p>
               {scoreSet.results.filter((result) => result.coverage < 0.65).length} models have
-              thinner evidence than your lens asks for. We re-normalise available evidence, show
-              the gap, and apply a penalty you control.
+              thinner coverage than your lens requests. Missing weights are shown and penalized openly.
             </p>
             <a href="/data" className="text-link">
-              Inspect data coverage
-              <ArrowRight size={12} />
+              Data coverage
             </a>
           </div>
-          <div
-              className="transparency-card transparency-card--spotlight"
-              onPointerMove={setSpotlight}
-            >
-            <Gauge size={18} />
-            <h3>Human votes are not tests.</h3>
+          <div className="transparency-card">
+            <Gauge size={16} aria-hidden="true" />
+            <h3>Human votes are not tests</h3>
             <p>
-              Arena preference is a useful, noisy signal. Only{' '}
               {scoreSet.results.filter((result) => result.model.arena).length} of{' '}
-              {scoreSet.cohortSize} configurations have a matched LMArena rating, and{' '}
-              {SNAPSHOT.coverage.design} have a DesignArena score. We never borrow an unrated
-              model’s predecessor score.
+              {scoreSet.cohortSize} configs have matched LMArena rows, and{' '}
+              {SNAPSHOT.coverage.design} have DesignArena scores.
             </p>
             <a href="/method" className="text-link">
-              Read the limitations
-              <ArrowRight size={12} />
+              Read limitations
             </a>
           </div>
-          <div
-              className="transparency-card transparency-card--weight transparency-card--spotlight"
-              onPointerMove={setSpotlight}
-            >
-            <CircleDollarSign size={18} />
-            <h3>Weights are visible.</h3>
+          <div className="transparency-card">
+            <CircleDollarSign size={16} aria-hidden="true" />
+            <h3>Weights stay editable</h3>
             <div className="transparency-weights">
               {Object.entries(scoringWeights(profile))
                 .sort((a, b) => b[1] - a[1])
@@ -1529,15 +1402,13 @@ export function Leaderboard({
                 ))}
             </div>
             <button type="button" className="text-link" onClick={onOpenAssistant}>
-              Change the terms
-              <ArrowRight size={12} />
+              Change weights
             </button>
           </div>
         </div>
       </section>
 
       <FoundersSection />
-      <SourceMarquee />
     </>
   )
 }

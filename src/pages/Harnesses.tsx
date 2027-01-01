@@ -27,7 +27,6 @@ import {
 } from '../lib/harnesses'
 import { MODELS, MODEL_BY_SLUG } from '../lib/models'
 import { taskCost } from '../lib/operations'
-import { SectionLabel } from '../components/ui'
 
 const CONFIDENCE_LABEL: Record<ValueConfidence, string> = {
   published: 'Published credit',
@@ -115,7 +114,7 @@ function CodingAgentStacks() {
     <section className="harness-section" aria-labelledby="agent-stacks-title">
       <div className="data-section__head">
         <div>
-          <SectionLabel index="05">Coding agent stacks</SectionLabel>
+          
           <h2 id="agent-stacks-title">The harness changes the score.</h2>
           <p>
             Terminal-Bench 4.0 results for harness + model + effort combinations, 330 trials per
@@ -208,11 +207,11 @@ export function Harnesses() {
     <div className="harnesses-page page-shell">
       <header className="page-hero harness-hero">
         <div className="harness-hero__copy">
-          <SectionLabel index="01">Harnesses & subscriptions</SectionLabel>
+          
           <h1>
             The model is not
             <br />
-            <em>the whole bill.</em>
+            the whole bill.
           </h1>
           <p className="page-hero__deck">
             The same model can cost very different amounts depending on the harness and plan. A
@@ -296,7 +295,7 @@ export function Harnesses() {
       <section className="harness-section" aria-labelledby="subscription-chart-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="02">Effective task cost</SectionLabel>
+            
             <h2 id="subscription-chart-title">What the plan does to the meter.</h2>
             <p>
               Shorter bars are cheaper per task after the subscription adjustment. The task count
@@ -314,7 +313,7 @@ export function Harnesses() {
       <section className="harness-section" aria-labelledby="plan-table-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="03">Plans</SectionLabel>
+            
             <h2 id="plan-table-title">Every harness, with the fine print.</h2>
             <p>
               Prices are monthly list prices. Included value is a published credit where the vendor
@@ -376,7 +375,7 @@ export function Harnesses() {
       <section className="harness-section" aria-labelledby="fit-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="04">Harness fit</SectionLabel>
+            
             <h2 id="fit-title">The same model, different harness.</h2>
             <p>
               Harness choice changes context handling, tool use, permissions and cost. These notes
@@ -422,7 +421,7 @@ export function Harnesses() {
       <section className="harness-section harness-method" aria-labelledby="harness-method-title">
         <div className="data-section__head">
           <div>
-            <SectionLabel index="06">The math & caveats</SectionLabel>
+            
             <h2 id="harness-method-title">A subscription is not a discount coupon.</h2>
             <p>
               It is a quota, a credit pool or a seat. The effective cost only falls if you actually

@@ -714,7 +714,7 @@ function OperationsPanel({ model }: { model: Model }) {
                   </small>
                 </span>
                 <b>{formatUsd(value)}</b>
-                <em>/mo</em>
+                /mo
               </div>
             ))}
           </div>

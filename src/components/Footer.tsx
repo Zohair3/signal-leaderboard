@@ -13,9 +13,7 @@ export function Footer() {
           <div className="site-footer__brand">
             <BrandMark />
             <p className="site-footer__tagline">
-              A leaderboard that shows its work,
-              <br />
-              and lets you set the terms.
+              An independent, tunable AI model leaderboard that shows its formula, sources and gaps.
             </p>
             <a
               className="site-footer__x"
@@ -39,34 +37,41 @@ export function Footer() {
             <a href="/data">Data &amp; sources</a>
           </div>
           <div className="site-footer__col">
-            <span className="footer-label">Evidence</span>
-            {SNAPSHOT.sources.map((source) => (
-              <a key={source.name} href={source.url} target="_blank" rel="noopener noreferrer">
-                {source.name}
-                <ArrowUpRight size={11} />
-              </a>
-            ))}
+            <span className="footer-label">Sources ({SNAPSHOT.sources.length})</span>
+            <div className="site-footer__sources">
+              {SNAPSHOT.sources.map((source) => (
+                <a
+                  key={source.name}
+                  className="site-footer__source-chip"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.name}
+                  <ArrowUpRight size={10} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
           <div className="site-footer__col site-footer__col--note">
             <span className="footer-label">Snapshot</span>
             <p>
-              {formatDate(SNAPSHOT.builtAt.slice(0, 10))}.
+              {formatDate(SNAPSHOT.builtAt.slice(0, 10))}
               <br />
-              {SNAPSHOT.modelCount} configurations · {SNAPSHOT.sources.length} sources.
+              {SNAPSHOT.modelCount} configurations · {SNAPSHOT.sources.length} sources
             </p>
             <a href="/method" className="text-link">
-              Read the limitations
-              <ArrowUpRight size={12} />
+              Read limitations
+              <ArrowUpRight size={12} aria-hidden="true" />
             </a>
           </div>
         </div>
         <div className="site-footer__bottom">
           <p>
-            Signal is an independent prototype. Not affiliated with Artificial Analysis, LMArena,
-            or any model provider. Scores are opinions made explicit — not declarations of
-            intelligence.
+            Signal is an independent project. Not affiliated with Artificial Analysis, LMArena,
+            DesignArena, or any model provider. Rankings are cohort-relative and depend on your lens.
           </p>
-          <span className="mono">Built with evidence, not vibes.</span>
+          <span className="mono">v1.1.0 · MIT License</span>
         </div>
       </div>
     </footer>

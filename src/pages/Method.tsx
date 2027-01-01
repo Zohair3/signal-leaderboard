@@ -57,7 +57,6 @@ import {
   InfoTip,
   ProvenanceBadge,
   ScoreBar,
-  SectionLabel,
 } from '../components/ui'
 
 const GROUP_ORDER: DimensionGroup[] = ['capability', 'human', 'operations']
@@ -199,11 +198,11 @@ export function Method({
     <div className="method-page page-shell">
       <header className="page-hero method-hero">
         <div className="method-hero__copy">
-          <SectionLabel index="01">Method · v1.1 · snapshot 10 Nov 2026</SectionLabel>
+          
           <h1>
             The score is a sentence.
             <br />
-            <em>Here is the grammar.</em>
+            Here is the grammar.
           </h1>
           <p className="page-hero__deck">
             Signal turns benchmark results and human votes into cohort percentiles, then combines
@@ -284,7 +283,7 @@ export function Method({
         <main className="method-main">
           <section className="method-section" id="formula">
             <div className="method-section__head">
-              <SectionLabel index="01">Formula</SectionLabel>
+              
               <h2>From raw result to rank, in five moves.</h2>
               <p>
                 Every step is deterministic and inspectable. The only randomness in Signal is the
@@ -421,7 +420,7 @@ export function Method({
 
           <section className="method-section" id="percentiles">
             <div className="method-section__head">
-              <SectionLabel index="02">Live worked example</SectionLabel>
+              
               <h2>Leader, with the arithmetic exposed.</h2>
               <p>
                 This is not a static screenshot. It recomputes with your lens. Change a weight and
@@ -503,7 +502,7 @@ export function Method({
 
           <section className="method-section" id="dimensions">
             <div className="method-section__head">
-              <SectionLabel index="03">Dimensions</SectionLabel>
+              
               <h2>{DIMENSIONS.length} lenses. No universal answer.</h2>
               <p>
                 Each dimension is a small bundle of related evidence. The table shows your current
@@ -576,7 +575,7 @@ export function Method({
 
           <section className="method-section" id="evidence">
             <div className="method-section__head">
-              <SectionLabel index="04">Evidence</SectionLabel>
+              
               <h2>Not all numbers are the same kind of number.</h2>
               <p>
                 Signal uses {scoredMetricCount} scored metrics from {metricCount} catalogued
@@ -643,7 +642,7 @@ export function Method({
 
           <section className="method-section method-section--speed" id="speed">
             <div className="method-section__head">
-              <SectionLabel index="05">Task time</SectionLabel>
+              
               <h2>A task clock you can argue with.</h2>
               <p>
                 Tokens per second is an input, not the answer. Signal scores modelled wall-clock
@@ -824,7 +823,7 @@ export function Method({
 
           <section className="method-section" id="operating">
             <div className="method-section__head">
-              <SectionLabel index="06">Operating data</SectionLabel>
+              
               <h2>What it costs to keep the answer coming.</h2>
               <p>
                 A rank is not a bill. Signal derives a subscription-equivalent from published list
@@ -859,7 +858,7 @@ export function Method({
                           ? formatUsd(monthlyCost(exampleModel, tier))
                           : '—'}
                       </b>
-                      <em>/mo</em>
+                      /mo
                     </div>
                   ))}
                 </div>
@@ -962,7 +961,7 @@ export function Method({
 
           <section className="method-section" id="human">
             <div className="method-section__head">
-              <SectionLabel index="07">Human signal</SectionLabel>
+              
               <h2>People are a benchmark, not an oracle.</h2>
               <p>
                 LMArena and DesignArena ratings come from blind pairwise votes. They capture
@@ -1009,7 +1008,7 @@ export function Method({
 
           <section className="method-section" id="presets">
             <div className="method-section__head">
-              <SectionLabel index="08">Profiles</SectionLabel>
+              
               <h2>Eight starting points. All editable.</h2>
               <p>
                 A preset is a starting weight vector plus a coverage penalty, voice preference and
@@ -1055,7 +1054,7 @@ export function Method({
 
           <section className="method-section" id="limits">
             <div className="method-section__head">
-              <SectionLabel index="09">Limits</SectionLabel>
+              
               <h2>What this leaderboard cannot tell you.</h2>
               <p>
                 A transparent method does not make the underlying evidence perfect. These are the
@@ -1142,7 +1141,7 @@ export function Method({
 
           <section className="method-section method-section--repro" id="reproduce">
             <div className="method-section__head">
-              <SectionLabel index="10">Reproducibility</SectionLabel>
+              
               <h2>Check our work.</h2>
               <p>
                 The data page exposes the cohort, benchmark catalogue, coverage matrix and raw

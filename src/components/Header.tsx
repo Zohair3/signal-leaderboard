@@ -40,17 +40,15 @@ export function Header({
   onOpenCommand: () => void
   onToggleTheme: () => void
 }) {
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [openRoute, setOpenRoute] = useState<string | null>(null)
+  const routeKey = route.name === 'model' ? `model:${route.slug}` : route.name
+  const mobileOpen = openRoute === routeKey
   const activeRoute = route.name === 'model' ? 'leaderboard' : route.name
-
-  useEffect(() => {
-    setMobileOpen(false)
-  }, [route.name])
 
   useEffect(() => {
     if (!mobileOpen) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileOpen(false)
+      if (event.key === 'Escape') setOpenRoute(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -86,12 +84,12 @@ export function Header({
             aria-label="Search Signal (Command K)"
             title="Search Signal (Ctrl or Cmd K)"
           >
-            <Search size={14} />
+            <Search size={14} aria-hidden="true" />
             <span>Search</span>
             <kbd>⌘K</kbd>
           </button>
           <a className="snapshot-status" href="/data" title="Inspect the data snapshot">
-            <span className="snapshot-status__dot" />
+            <span className="snapshot-status__dot" aria-hidden="true" />
             <span>{formatDate(SNAPSHOT.builtAt.slice(0, 10))}</span>
           </a>
           <button
@@ -101,26 +99,26 @@ export function Header({
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
           >
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
           </button>
           <button
             type="button"
             className="lens-button"
             onClick={onOpenProfile}
-            aria-label={`Lens studio ${profile.name}`}
+            aria-label={`Lens studio: ${profile.name}`}
           >
-            <SlidersHorizontal size={14} strokeWidth={1.8} />
-            <span className="lens-button__label">Lens studio</span>
+            <SlidersHorizontal size={14} strokeWidth={1.8} aria-hidden="true" />
+            <span className="lens-button__label">Lens</span>
             <span className="lens-button__name">{profile.name}</span>
           </button>
           <button
             type="button"
             className="icon-button mobile-menu-button"
-            onClick={() => setMobileOpen((open) => !open)}
+            onClick={() => setOpenRoute(mobileOpen ? null : routeKey)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
@@ -135,21 +133,27 @@ export function Header({
                   href={item.href}
                   className={`mobile-nav__link${isActive ? ' is-active' : ''}`}
                   aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setOpenRoute(null)}
                 >
                   <span>{item.label}</span>
-                  {item.route === 'compare' ? (
+                  {item.route === 'compare' && (
                     <span className="mobile-nav__aside">
-                      <GitCompareArrows size={14} />
+                      <GitCompareArrows size={14} aria-hidden="true" />
                       {compareCount}
                     </span>
-                  ) : (
-                    <span className="mobile-nav__index">0{NAV.indexOf(item) + 1}</span>
                   )}
                 </a>
               )
             })}
-            <button type="button" className="mobile-nav__profile" onClick={onOpenProfile}>
-              <SlidersHorizontal size={15} />
+            <button
+              type="button"
+              className="mobile-nav__profile"
+              onClick={() => {
+                setOpenRoute(null)
+                onOpenProfile()
+              }}
+            >
+              <SlidersHorizontal size={15} aria-hidden="true" />
               Tune “{profile.name}”
             </button>
           </nav>

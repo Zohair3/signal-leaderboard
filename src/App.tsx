@@ -5,7 +5,6 @@ import { Footer } from './components/Footer'
 import { ProfileStudio } from './components/ProfileStudio'
 import { CommandPalette } from './components/CommandPalette'
 import { LensGate } from './components/LensGate'
-import { ScrollProgress } from './components/motion'
 import { useToast } from './lib/toast'
 import { CreatorGlyph } from './components/ui'
 import {
@@ -23,7 +22,6 @@ import {
   navigate,
   useHashRoute,
   usePersistentState,
-  useScrollReveal,
 } from './lib/hooks'
 import { applyRouteSeo } from './lib/seo'
 import { trackEvent } from './lib/analytics'
@@ -37,7 +35,6 @@ import { Compare } from './pages/Compare'
 import { Harnesses } from './pages/Harnesses'
 import { Method } from './pages/Method'
 import { Data } from './pages/Data'
-import './index.css'
 
 type Theme = 'light' | 'dark'
 type StudioStart = 'auto' | 'guided'
@@ -77,8 +74,6 @@ function isProfile(value: unknown): value is Profile {
   ) {
     return false
   }
-  // `design` was added after the first saved profiles. Missing values are
-  // migrated by normalizeLensShares; every older dimension must still exist.
   const requiredDimensions = DIMENSIONS.filter((dimension) => dimension.id !== 'design')
   if (
     !requiredDimensions.every(
@@ -133,7 +128,7 @@ function CompareDock({
           </span>
           <span className="compare-dock__cta">
             Open
-            <ArrowRight size={13} />
+            <ArrowRight size={13} aria-hidden="true" />
           </span>
         </button>
         <button
@@ -143,7 +138,7 @@ function CompareDock({
           aria-label="Clear comparison"
           title="Clear comparison"
         >
-          <X size={14} />
+          <X size={14} aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -152,15 +147,15 @@ function CompareDock({
 
 function App() {
   const [route] = useHashRoute()
-  useScrollReveal(route.name === 'model' ? `model:${route.slug}` : route.name)
   const [storedProfile, setStoredProfile] = usePersistentState<Profile>(
     'signal:profile:v2',
     DEFAULT_PROFILE,
     isProfile,
   )
+  // Default to true so visitors land directly on the live leaderboard.
   const [introSeen, setIntroSeen] = usePersistentState<boolean>(
     'signal:intro-seen:v3',
-    false,
+    true,
     (value): value is boolean => typeof value === 'boolean',
   )
   const [replayIntro, setReplayIntro] = useState(false)
@@ -251,24 +246,11 @@ function App() {
     setStudioOpen(true)
   }
 
-  const gateOpen = route.name === 'leaderboard' && (!introSeen || replayIntro)
+  const gateOpen = route.name === 'leaderboard' && replayIntro
 
   const chooseProfile = (next: Profile) => {
     setStoredProfile(next)
     if (!introSeen) setIntroSeen(true)
-  }
-
-  const scrollToBoard = () => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.setTimeout(() => {
-      const target = document.getElementById('board-title')
-      if (!target) return
-      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-      window.setTimeout(
-        () => target.focus({ preventScroll: true }),
-        reduce ? 0 : 700,
-      )
-    }, 80)
   }
 
   const chooseLens = (preset: PresetId) => {
@@ -278,23 +260,16 @@ function App() {
     setReplayIntro(false)
     trackEvent('lens_gate_choice', { preset })
     toast({
-      title: `${next.name} lens set`,
-      description: 'The board is now ranked around your priorities.',
+      title: `${next.name} lens applied`,
+      description: 'Rankings updated to match your priorities.',
       tone: 'success',
     })
-    scrollToBoard()
   }
 
   const skipLensGate = () => {
     setIntroSeen(true)
     setReplayIntro(false)
     trackEvent('lens_gate_skip', { lens: profile.name })
-    toast({
-      title: `${profile.name} lens kept`,
-      description: 'The board is ready. Change the lens any time.',
-      tone: 'success',
-    })
-    scrollToBoard()
   }
 
   const customLens = () => {
@@ -322,7 +297,7 @@ function App() {
       trackEvent('compare_toggle', { slug, action: 'remove' })
       toast({
         title: `${model.name} removed`,
-        description: 'The comparison tray has been updated.',
+        description: 'Comparison tray updated.',
       })
     } else if (compare.length < 4) {
       updateCompare([...compare, slug])
@@ -357,7 +332,7 @@ function App() {
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e1513' : '#f2ebdd')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0d11' : '#f7f8fa')
   }, [theme])
 
   useEffect(() => {
@@ -367,7 +342,6 @@ function App() {
         .slice(0, 4)
       if (isCompareList(valid)) updateCompare(valid)
     }
-    // Only react to a new comparison URL, not to every local state change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.name, route.name === 'compare' ? route.slugs.join(',') : ''])
 
@@ -411,7 +385,7 @@ function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === '/' && !studioOpen) {
+      if (event.key === '/' && !studioOpen && !commandOpen) {
         const target = event.target as HTMLElement | null
         const tag = target?.tagName?.toLowerCase()
         if (tag === 'input' || tag === 'textarea' || target?.isContentEditable) return
@@ -425,7 +399,7 @@ function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [studioOpen])
+  }, [studioOpen, commandOpen])
 
   const page =
     route.name === 'model' ? (
@@ -482,6 +456,19 @@ function App() {
       />
     )
 
+  const handleToggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light'
+    setTheme(next)
+    trackEvent('theme_toggle', { theme: next })
+    toast({
+      title: next === 'dark' ? 'Dark mode' : 'Light mode',
+      description:
+        next === 'dark'
+          ? 'Obsidian Precision theme enabled.'
+          : 'Swiss Paper theme enabled.',
+    })
+  }
+
   return (
     <>
       <div
@@ -489,72 +476,47 @@ function App() {
         aria-hidden={gateOpen || undefined}
         inert={gateOpen}
       >
-      <ScrollProgress />
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Header
-        route={route}
-        compareCount={compare.length}
-        profile={profile}
-        theme={theme}
-        onOpenProfile={() => openStudio()}
-        onOpenCommand={() => setCommandOpen(true)}
-        onToggleTheme={() => {
-          const next = theme === 'light' ? 'dark' : 'light'
-          setTheme(next)
-          trackEvent('theme_toggle', { theme: next })
-          toast({
-            title: next === 'dark' ? 'Deep Mineral' : 'Bone & Ink',
-            description:
-              next === 'dark'
-                ? 'Dark ink-green surfaces are active.'
-                : 'Bone paper surfaces are active.',
-            tone: 'success',
-          })
-        }}
-      />
-      <main id="main" className="site-main">
-        {page}
-      </main>
-      <Footer />
-      {route.name !== 'compare' && compare.length > 0 && (
-        <CompareDock slugs={compare} onClear={() => updateCompare([])} />
-      )}
-      <ProfileStudio
-        open={studioOpen}
-        startIn={studioStartIn}
-        profile={profile}
-        onChange={chooseProfile}
-        onClose={() => setStudioOpen(false)}
-      />
-      {commandOpen && (
-        <CommandPalette
-          open={commandOpen}
-          onClose={() => setCommandOpen(false)}
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Header
+          route={route}
+          compareCount={compare.length}
           profile={profile}
-          onProfileChange={chooseProfile}
           theme={theme}
-          onToggleTheme={() => {
-            const next = theme === 'light' ? 'dark' : 'light'
-            setTheme(next)
-            trackEvent('theme_toggle', { theme: next })
-            toast({
-              title: next === 'dark' ? 'Deep Mineral' : 'Bone & Ink',
-              description:
-                next === 'dark'
-                  ? 'Dark ink-green surfaces are active.'
-                  : 'Bone paper surfaces are active.',
-              tone: 'success',
-            })
-          }}
-          onOpenStudio={() => openStudio()}
+          onOpenProfile={() => openStudio()}
+          onOpenCommand={() => setCommandOpen(true)}
+          onToggleTheme={handleToggleTheme}
         />
-      )}
-      {studioOpen && <span className="sr-only" aria-live="polite">Profile studio open</span>}
-      <span className="sr-only" aria-live="polite">
-        {compare.length ? `${compare.length} models selected for comparison` : ''}
-      </span>
+        <main id="main" className="site-main">
+          {page}
+        </main>
+        <Footer />
+        {route.name !== 'compare' && compare.length > 0 && (
+          <CompareDock slugs={compare} onClear={() => updateCompare([])} />
+        )}
+        <ProfileStudio
+          open={studioOpen}
+          startIn={studioStartIn}
+          profile={profile}
+          onChange={chooseProfile}
+          onClose={() => setStudioOpen(false)}
+        />
+        {commandOpen && (
+          <CommandPalette
+            open={commandOpen}
+            onClose={() => setCommandOpen(false)}
+            profile={profile}
+            onProfileChange={chooseProfile}
+            theme={theme}
+            onToggleTheme={handleToggleTheme}
+            onOpenStudio={() => openStudio()}
+          />
+        )}
+        {studioOpen && <span className="sr-only" aria-live="polite">Lens studio open</span>}
+        <span className="sr-only" aria-live="polite">
+          {compare.length ? `${compare.length} models selected for comparison` : ''}
+        </span>
       </div>
       {gateOpen && (
         <LensGate

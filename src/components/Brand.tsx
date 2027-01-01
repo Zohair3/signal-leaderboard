@@ -2,21 +2,15 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <a className={`brand${compact ? ' brand--compact' : ''}`} href="/">
       <span className="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 38 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M2 15.5h5.2l3.1-9.3 5.2 15.2 5.3-12.1 3.5 7.1 3.4-4.3H36"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="35" cy="11.8" r="2.2" fill="var(--acid)" />
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+          <rect x="2" y="13" width="4.5" height="8" rx="1.5" fill="var(--pillar-capability)" />
+          <rect x="9.75" y="8" width="4.5" height="13" rx="1.5" fill="var(--pillar-human)" />
+          <rect x="17.5" y="3" width="4.5" height="18" rx="1.5" fill="var(--pillar-ops)" />
         </svg>
       </span>
       <span className="brand__word">
-        Signal<span className="brand__period">.</span>
+        Signal<span className="brand__dot">.</span>
       </span>
-      {!compact && <span className="brand__meta">model intelligence</span>}
     </a>
   )
 }

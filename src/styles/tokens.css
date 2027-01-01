@@ -1,0 +1,207 @@
+/* Signal v2 Design Tokens — Obsidian Precision (dark default) & Swiss Paper (light) */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --bg: #0b0d11;
+  --surface: #11141b;
+  --surface-2: #161a23;
+  --surface-3: #1e2430;
+  --surface-elevated: #181d27;
+  --header-bg: rgba(11, 13, 17, 0.86);
+
+  /* Hairlines */
+  --border: #222834;
+  --border-strong: #323b4d;
+
+  /* Typography inks */
+  --ink: #f3f5f8;
+  --ink-2: #b8c2d1;
+  --ink-3: #8c99ae;
+  --ink-4: #6c798f;
+
+  /* Primary Cobalt accent */
+  --accent: #3b82f6;
+  --accent-text: #60a5fa;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --on-accent: #ffffff;
+
+  /* Leader gold */
+  --gold: #e5b54a;
+  --gold-soft: rgba(229, 181, 74, 0.14);
+
+  /* Lens pillars */
+  --pillar-capability: #60a5fa;
+  --pillar-human: #f59e0b;
+  --pillar-ops: #10b981;
+
+  /* Semantic tokens */
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --info: #a78bfa;
+  --info-soft: rgba(167, 139, 250, 0.14);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.58);
+
+  /* Typography */
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & geometry */
+  --header-h: 56px;
+  --shell-max: 1380px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Legacy token bridge (charts.tsx & inline styles) */
+  --paper: var(--bg);
+  --paper-raised: var(--surface);
+  --paper-sunk: var(--surface-2);
+  --paper-deep: var(--surface-3);
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --signal: var(--accent-text);
+  --acid: var(--accent);
+  --acid-soft: var(--accent-soft);
+  --leader: var(--gold);
+  --blue: var(--pillar-capability);
+  --amber: var(--pillar-human);
+  --teal: var(--pillar-ops);
+  --olive: var(--ok);
+  --rust: var(--danger);
+  --violet: var(--info);
+  --focus: var(--accent);
+  --ink-a04: rgba(243, 245, 248, 0.04);
+  --ink-a08: rgba(243, 245, 248, 0.08);
+  --grid: rgba(140, 153, 174, 0.09);
+
+  /* Dark high-contrast panels (receipt, formula, dock) */
+  --night: #0e1219;
+  --night-2: #161c27;
+  --night-ink: #f3f5f8;
+  --night-muted: #98a6bc;
+  --night-accent: #60a5fa;
+  --on-dark: #f3f5f8;
+  --on-dark-2: #c8d2e1;
+  --on-dark-3: #8c99ae;
+
+  /* Inverted panels */
+  --invert-surface: #161b26;
+  --invert-ink: #f3f5f8;
+  --invert-muted: #98a6bc;
+  --invert-accent: #60a5fa;
+  --invert-line: #283142;
+  --invert-signal: #3b82f6;
+
+  /* Charts */
+  --chart-cube-top: #2b3a55;
+  --chart-cube-front: #1d283d;
+  --chart-cube-side: #151d2e;
+  --chart-cube-stroke: #3b4f73;
+  --chart-leader: var(--gold);
+  --chart-shadow: rgba(0, 0, 0, 0.45);
+  --heatmap-positive: rgba(52, 211, 153, 0.24);
+  --heatmap-negative: rgba(248, 113, 113, 0.24);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Core surfaces */
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f4f8;
+  --surface-3: #e6ebf2;
+  --surface-elevated: #ffffff;
+  --header-bg: rgba(247, 248, 250, 0.88);
+
+  /* Hairlines */
+  --border: #e2e7ef;
+  --border-strong: #c4cdd9;
+
+  /* Typography inks */
+  --ink: #0d131f;
+  --ink-2: #334055;
+  --ink-3: #556277;
+  --ink-4: #657287;
+
+  /* Primary Cobalt accent */
+  --accent: #1d4ed8;
+  --accent-text: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --on-accent: #ffffff;
+
+  /* Leader gold */
+  --gold: #9a5d06;
+  --gold-soft: rgba(154, 93, 6, 0.1);
+
+  /* Lens pillars */
+  --pillar-capability: #1d4ed8;
+  --pillar-human: #c26b00;
+  --pillar-ops: #047857;
+
+  /* Semantic tokens */
+  --ok: #047857;
+  --ok-soft: rgba(4, 120, 87, 0.09);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.09);
+  --info: #6d28d9;
+  --info-soft: rgba(109, 40, 217, 0.09);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(13, 19, 31, 0.05);
+  --shadow-md: 0 8px 24px rgba(13, 19, 31, 0.08);
+  --shadow-lg: 0 20px 48px rgba(13, 19, 31, 0.14);
+
+  /* Legacy bridge */
+  --ink-a04: rgba(13, 19, 31, 0.04);
+  --ink-a08: rgba(13, 19, 31, 0.08);
+  --grid: rgba(51, 64, 85, 0.08);
+
+  --night: #0f1623;
+  --night-2: #172133;
+  --night-ink: #f3f5f8;
+  --night-muted: #a6b4c8;
+  --night-accent: #60a5fa;
+  --on-dark: #f3f5f8;
+  --on-dark-2: #cbd5e1;
+  --on-dark-3: #94a3b8;
+
+  --invert-surface: #0f1623;
+  --invert-ink: #f3f5f8;
+  --invert-muted: #a6b4c8;
+  --invert-accent: #60a5fa;
+  --invert-line: #263248;
+  --invert-signal: #3b82f6;
+
+  --chart-cube-top: #dbe7fb;
+  --chart-cube-front: #bfdbfe;
+  --chart-cube-side: #93c5fd;
+  --chart-cube-stroke: #3b82f6;
+  --chart-leader: #b45309;
+  --chart-shadow: rgba(13, 19, 31, 0.12);
+  --heatmap-positive: rgba(4, 120, 87, 0.16);
+  --heatmap-negative: rgba(185, 28, 28, 0.16);
+}

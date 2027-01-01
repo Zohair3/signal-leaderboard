@@ -47,11 +47,10 @@ import {
   ProvenanceBadge,
   ScoreBar,
   ScoreDial,
-  SectionLabel,
   StatusChip,
 } from '../components/ui'
 
-const COMPARE_COLORS = ['#4F6BED', '#B08900', '#6D4A9E', '#2F6F8F']
+const COMPARE_COLORS = ['#3B82F6', '#F59E0B', '#10B981', '#8B5CF6']
 
 const PRACTICAL_ROWS: Array<{
   id: string
@@ -442,7 +441,7 @@ function HeadToHead({ results, profile }: { results: ScoredModel[]; profile: Pro
     <section className="compare-section head-to-head">
       <div className="compare-section__head">
         <div>
-          <SectionLabel index="02">Head to head</SectionLabel>
+          
           <h2>A direct matchup.</h2>
           <p>
             The first two selected models under your current lens. A “win” is a comparison inside
@@ -541,7 +540,7 @@ function HeadToHead({ results, profile }: { results: ScoredModel[]; profile: Pro
           {edges.map((edge) => (
             <span key={edge.label}>
               <b>{edge.label}</b>
-              <em>{edge.winner.model.name}</em>
+              {edge.winner.model.name}
               <small>{edge.detail}</small>
             </span>
           ))}
@@ -891,7 +890,7 @@ function Takeaways({ results }: { results: ScoredModel[] }) {
   return (
     <div className="compare-takeaways">
       <div className="compare-takeaways__head">
-        <SectionLabel index="07">What the comparison says</SectionLabel>
+        
         <h2>Trade-offs, not winners.</h2>
         <p>{tradeoff}</p>
       </div>
@@ -964,11 +963,11 @@ export function Compare({
     return (
       <div className="compare-page page-shell">
         <header className="page-hero compare-hero">
-          <SectionLabel index="01">Compare</SectionLabel>
+          
           <h1>
             Put the claims
             <br />
-            <em>side by side.</em>
+            side by side.
           </h1>
           <p className="page-hero__deck">
             Select up to four models. Compare their scores, evidence, task time, cost and human
@@ -1019,11 +1018,11 @@ export function Compare({
   return (
     <div className="compare-page page-shell">
       <header className="page-hero compare-hero">
-        <SectionLabel index="01">Compare · {results.length} of 4 slots</SectionLabel>
+        
         <h1>
           Put the claims
           <br />
-          <em>side by side.</em>
+          side by side.
         </h1>
         <p className="page-hero__deck">
           Scores respond to your lens. Evidence, task time, cost and human signal keep their
@@ -1132,7 +1131,7 @@ export function Compare({
 
           <section className="compare-radar-section">
             <div className="compare-radar-copy">
-              <SectionLabel index="03">Shape, not score</SectionLabel>
+              
               <h2>Where each one bends.</h2>
               <p>
                 Eleven cohort percentiles. A spike is a strength; a collapsed edge is missing evidence,
@@ -1160,7 +1159,7 @@ export function Compare({
           <section className="compare-section">
             <div className="compare-section__head">
               <div>
-                <SectionLabel index="04">Dimension by dimension</SectionLabel>
+                
                 <h2>Score anatomy.</h2>
                 <p>
                   Percentiles are computed across all {scoreSet.cohortSize} configurations, not just this
@@ -1174,7 +1173,7 @@ export function Compare({
           <section className="compare-section">
             <div className="compare-section__head">
               <div>
-                <SectionLabel index="05">Practicalities</SectionLabel>
+                
                 <h2>The bill and the wait.</h2>
                 <p>
                   Price and task time keep their own units. A “best” tag here means best among
@@ -1188,7 +1187,7 @@ export function Compare({
           <section className="compare-section">
             <div className="compare-section__head">
               <div>
-                <SectionLabel index="06">The ledger</SectionLabel>
+                
                 <h2>Benchmarks, without borrowing.</h2>
                 <p>
                   Raw reported values, provenance and sample context. A blank cell means the
