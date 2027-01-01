@@ -1313,3 +1313,208 @@
   flex-direction: column;
   gap: 4px;
 }
+
+/* ── /compare complete visual overhaul ─────────────────────────────────── */
+.compare-slot--empty {
+  justify-content: flex-start;
+  gap: 10px;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+
+.compare-builder__add .model-combobox {
+  width: auto;
+  min-width: 240px;
+  max-width: 320px;
+}
+
+.compare-card__name,
+.head-to-head__name,
+.compare-radar-legend a,
+.compare-radar-legend > span,
+.chart-tip__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+}
+
+.compare-card__name:hover,
+.head-to-head__name:hover,
+.compare-radar-legend a:hover {
+  color: var(--accent-text);
+}
+
+.head-to-head__fighter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--fighter-color, var(--accent));
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.head-to-head__identity > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.head-to-head__identity > div > span {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.head-to-head__edges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.head-to-head__edges > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.head-to-head__edges > span b {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.head-to-head__edges > span small {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.compare-radar-section {
+  align-items: stretch;
+}
+
+.compare-radar-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.compare-radar-copy p {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.compare-radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+/* Compare tables: Dimension, Practical, Benchmark */
+.compare-table thead th .compare-table__swatch {
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+
+.compare-table tbody th {
+  vertical-align: top;
+  min-width: 220px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.compare-table tbody th small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.compare-table__dim {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.compare-table__dim i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.compare-table__score {
+  display: grid;
+  grid-template-columns: 32px minmax(72px, 1fr) 16px;
+  align-items: center;
+  gap: 8px;
+}
+
+.compare-table__score b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.compare-table__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.compare-table td small {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.compare-table__best {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.compare-table td.is-best {
+  background: color-mix(in srgb, var(--ok-soft) 30%, transparent);
+}
