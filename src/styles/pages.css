@@ -1873,10 +1873,9 @@
 
 .model-hero {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
 }
@@ -1934,7 +1933,7 @@
 
 .model-stat-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -1942,7 +1941,7 @@
   overflow: hidden;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 680px) {
   .model-stat-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2667,12 +2666,12 @@
 
 .method-layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
   align-items: start;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1060px) {
   .method-layout {
     grid-template-columns: 1fr;
   }
@@ -2680,22 +2679,25 @@
 
 .method-toc {
   position: sticky;
-  top: calc(var(--header-h) + 16px);
+  top: var(--header-h);
+  z-index: 25;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-@media (max-width: 960px) {
-  .method-toc {
-    position: static;
-    flex-direction: row;
-    overflow-x: auto;
-  }
+.method-toc::-webkit-scrollbar {
+  display: none;
 }
 
 .method-toc a {
@@ -2705,6 +2707,8 @@
   font-weight: 550;
   color: var(--ink-3);
   white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 130ms var(--ease-out), color 130ms var(--ease-out);
 }
 
 .method-toc a:hover,
@@ -2716,9 +2720,9 @@
 .method-main {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
   min-width: 0;
-  max-width: 78ch;
+  max-width: none;
 }
 
 .method-section {

@@ -2,6 +2,31 @@
 
 All notable changes to Signal are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Snapshot dates and source dates are recorded separately from repository release dates.
 
+## [2.0.0] - 2027-01-01
+
+### Added
+
+- **Complete Signal v2 visual and UX redesign (Swiss Precision Index):** replaced ~20k lines of legacy stacked CSS with a modular 8-file architecture under `src/styles/` (`tokens.css`, `base.css`, `shell.css`, `components.css`, `pages.css`, `charts.css`, `polish.css`, `coverage.css`).
+- **Flagship Opening Stage (`SignalStage`):** 2-column entry stage pairing product thesis, primary CTAs, and snapshot KPIs with a live interactive **Podium Card** (Gold `#1` SVG radial `ScoreDial`, Silver `#2`, Bronze `#3`, live pillar breakdown, `Private only` toggle, and instant preset switcher).
+- **Feature Guidance Strip (`FeatureGuideStrip`):** 4-card interactive strip highlighting **Custom Lens Studio**, **Direct Benchmark Mix**, **Private Benchmarks Only**, and **Compare & Harnesses** directly above the full cohort table.
+- **Bespoke lab emblems and precision SVG gauge:** minimalist geometric SVG marks in `CreatorGlyph` for major model creators (Anthropic, OpenAI, Google, DeepSeek, Meta, Mistral, SpaceXAI, Alibaba, Kimi, MiniMax, NVIDIA, Z AI, Amazon, Thinking Machines) with 2-letter monograms for remaining labs, plus a precision SVG radial `ScoreDial` and framed `BrandMark`.
+- **Two calibrated themes:** Obsidian Precision (dark default) and Swiss Paper & Cobalt (light alternate) with Manrope Variable and JetBrains Mono Variable (`tabular-nums`).
+
+### Changed
+
+- Updated `Footer` to display `v2.0.0`, GitHub repository link, and direct link to latest release notes.
+- Rebuilt `/method` navigation into a sleek horizontal single-row sticky bar with corrected wide-left/narrow-right layout (`1fr 300px`).
+- Balanced `/model/:slug` operating stat strip to a crisp `3×2` grid with zero orphan cells.
+- Updated `docs/assets/leaderboard.png`, `README.md`, and `docs/DESIGN.md` for Signal v2.0.0.
+- Motion tokens follow GPU-only easing (`--ease-out`, `--ease-drawer`) with full `prefers-reduced-motion` support and zero animation on `CommandPalette`.
+
+### Fixed
+
+- Fixed pre-existing `oxlint` `set-state-in-effect` warning in `Header.tsx` (now 0 warnings, 0 errors).
+- Fixed desktop mobile-menu visibility, Lens Studio drawer header/padding, `/lens` `Private benchmarks only` switch spacing, `/compare` card stat grid and centered `VS` order, `Benchmark mix` search input border overlap, `ProfileStudio` guided card layout, Ledger group header alignment, chart tooltip styling, `/data` Coverage Heatmap styling, and sticky header bleed-through.
+- Cleaned all pre-existing literal `?` encoding placeholders in `src/pages/Data.tsx` and `src/lib/benchmarks.ts`.
+- Added `.vercel` and `.env*` to `.gitignore`.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added

@@ -676,3 +676,122 @@
   font-size: 0.8125rem;
   color: var(--ink-2);
 }
+
+/* ── Chart hover tooltips & interactive primitives ─────────────────────── */
+.chart-tip {
+  position: absolute;
+  z-index: 40;
+  min-width: 200px;
+  max-width: 280px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-elevated);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+  transform: translate(12px, -102%);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.chart-tip--left {
+  transform: translate(calc(-100% - 12px), -102%);
+}
+
+.chart-tip--below {
+  transform: translate(12px, 14px);
+}
+
+.chart-tip--left.chart-tip--below {
+  transform: translate(calc(-100% - 12px), 14px);
+}
+
+.chart-tip__eyebrow {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-bottom: 2px;
+}
+
+.chart-tip > strong {
+  display: block;
+  font-size: 0.84375rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.chart-tip__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+
+.chart-tip__rows b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+
+.chart-tip__cta {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--accent-text);
+}
+
+.chart-legend__swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--swatch-color, var(--accent));
+  flex-shrink: 0;
+}
+
+.chart-point,
+.ternary-point,
+.stability-row,
+.volume-cube {
+  cursor: pointer;
+}
+
+.chart-point:focus-visible,
+.ternary-point:focus-visible,
+.stability-row:focus-visible,
+.volume-cube:focus-visible {
+  outline: none;
+}
+
+.chart-point.is-active circle,
+.ternary-point.is-active circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.chart-block {
+  width: 100%;
+  min-width: 0;
+}
+
+.volume-chart__swipe {
+  margin-bottom: 6px;
+}
+
+.volume-legend__volume {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.volume-scale__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
