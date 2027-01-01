@@ -72,7 +72,7 @@ Authoritative snapshot metadata lives in [`src/data/snapshot.json`](src/data/sna
 | UI | React 19 |
 | Language | TypeScript 7 |
 | Build | Vite 8 (Rolldown) |
-| Styling | Modular CSS design system (`src/styles/*`) with Obsidian Precision (dark default) and Swiss Paper & Cobalt (light) themes |
+| Styling | Modular CSS design system (`src/styles/*`) with Swiss Paper & Cobalt (light default) and Obsidian Precision (dark) themes |
 | Icons | `lucide-react` |
 | Fonts | Fontsource: Manrope Variable, JetBrains Mono Variable (`tabular-nums`) |
 | Analytics | Vercel Web Analytics and Speed Insights |
