@@ -3,6 +3,7 @@ import type { ComponentType } from 'react'
 import {
   Activity,
   ArrowDown,
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Box,
@@ -13,6 +14,7 @@ import {
   Gauge,
   HelpCircle,
   Info,
+  Layers,
   Lock,
   Rows2,
   Rows4,
@@ -23,6 +25,7 @@ import {
   Sparkles,
   Timer,
   Triangle,
+  WandSparkles,
   X,
   Zap,
 } from 'lucide-react'
@@ -30,6 +33,7 @@ import {
   DIMENSIONS,
   DIMENSION_BY_ID,
   GROUP_META,
+  METRICS,
   type DimensionId,
 } from '../lib/benchmarks'
 import {
@@ -75,8 +79,10 @@ import {
   VolumeChart,
 } from '../components/charts'
 import {
-  CreatorGlyph,
   CheckMark,
+  CreatorGlyph,
+  EvidenceBadge,
+  ScoreDial,
   WeightChip,
   XIcon,
 } from '../components/ui'
@@ -98,6 +104,8 @@ const CHART_TABS: Array<{
   { id: 'providers', label: 'Provider lottery', icon: Zap },
 ]
 
+const STAGE_PRESET_IDS: PresetId[] = ['balanced', 'ship-code', 'research', 'budget', 'chat']
+
 function contributionTitle(result: ScoredModel): string {
   const groups = groupContributions(result)
   return [
@@ -106,6 +114,364 @@ function contributionTitle(result: ScoredModel): string {
     `Practicality ${groups.operations.toFixed(1)}`,
     `Missing-data penalty -${(result.rawScore - result.score).toFixed(1)}`,
   ].join('\n')
+}
+
+function rankMedalClass(rankable: boolean, rank: number): string {
+  if (!rankable) return 'rank-number'
+  if (rank === 1) return 'rank-number rank-number--first'
+  if (rank === 2) return 'rank-number rank-number--second'
+  if (rank === 3) return 'rank-number rank-number--third'
+  return 'rank-number'
+}
+
+function SignalStage({
+  scoreSet,
+  profile,
+  onProfileChange,
+  onOpenStudio,
+  onOpenAssistant,
+  onReplayIntro,
+}: {
+  scoreSet: ScoreSet
+  profile: Profile
+  onProfileChange: (profile: Profile) => void
+  onOpenStudio: () => void
+  onOpenAssistant: () => void
+  onReplayIntro: () => void
+}) {
+  const topThree = scoreSet.results.filter((result) => result.rankable).slice(0, 3)
+  const leader = topThree[0]
+  const runners = topThree.slice(1, 3)
+  const weights = scoringWeights(profile)
+  const cap = Math.round(GROUP_DIMENSIONS.capability.reduce((sum, id) => sum + weights[id], 0))
+  const hum = Math.round(GROUP_DIMENSIONS.human.reduce((sum, id) => sum + weights[id], 0))
+  const ops = Math.round(GROUP_DIMENSIONS.operations.reduce((sum, id) => sum + weights[id], 0))
+  const signalCount = Object.keys(METRICS).length
+  const stagePresets = STAGE_PRESET_IDS.map((id) =>
+    PROFILE_PRESETS.find((preset) => preset.id === id),
+  ).filter((preset): preset is (typeof PROFILE_PRESETS)[number] => preset != null)
+
+  const handleStagePreset = (presetId: PresetId) => {
+    const next = applyPreset(presetId)
+    onProfileChange({ ...next, openOnly: profile.openOnly, privateOnly: profile.privateOnly })
+    trackEvent('lens_preset', { preset: presetId, surface: 'opening_stage' })
+  }
+
+  const scrollToBoard = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const target = document.getElementById('board')
+    target?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  }
+
+  return (
+    <section className="signal-stage" aria-labelledby="signal-stage-title">
+      <div className="page-shell signal-stage__grid">
+        <div className="signal-stage__lead stage-enter stage-enter--1">
+          <div className="signal-stage__status">
+            <span className="live-dot" aria-hidden="true" />
+            <span>
+              Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {scoreSet.cohortSize} configs
+            </span>
+          </div>
+          <h1 className="signal-stage__title" id="signal-stage-title">
+            Every AI ranking is a lens.
+            <br />
+            <span className="signal-stage__accent">Aim yours.</span>
+          </h1>
+          <p className="signal-stage__deck">
+            Signal replaces black-box scores with editable weights, source percentiles, and visible
+            gaps. Switch a preset on the right and watch the podium re-rank live.
+          </p>
+          <div className="signal-stage__actions">
+            <button type="button" className="button button--dark" onClick={onOpenAssistant}>
+              <WandSparkles size={14} aria-hidden="true" />
+              Build custom lens
+            </button>
+            <button type="button" className="button button--ghost" onClick={scrollToBoard}>
+              Explore the board
+              <ArrowDown size={14} aria-hidden="true" />
+            </button>
+            <button type="button" className="text-button" onClick={onReplayIntro}>
+              <HelpCircle size={13} aria-hidden="true" />
+              Walkthrough
+            </button>
+          </div>
+          <div className="signal-stage__kpis" aria-label="Snapshot coverage">
+            <div className="signal-stage__kpi">
+              <strong>{scoreSet.cohortSize}</strong>
+              <span>Configurations</span>
+            </div>
+            <div className="signal-stage__kpi">
+              <strong>{signalCount}</strong>
+              <span>Signals</span>
+            </div>
+            <div className="signal-stage__kpi">
+              <strong>{DIMENSIONS.length}</strong>
+              <span>Dimensions</span>
+            </div>
+            <div className="signal-stage__kpi">
+              <strong>{SNAPSHOT.sources.length}</strong>
+              <span>Sources</span>
+            </div>
+          </div>
+        </div>
+
+        <aside
+          className="signal-stage__podium stage-enter stage-enter--2"
+          aria-label="Live top three preview"
+        >
+          <div className="podium-head">
+            <div className="podium-head__copy">
+              <span className="podium-head__label">Live podium under</span>
+              <span className="podium-head__lens">{profile.name}</span>
+              <span className="podium-head__split">
+                Cap {cap}% · Human {hum}% · Practical {ops}%
+              </span>
+            </div>
+            <button
+              type="button"
+              className={`board-lens__private${profile.privateOnly ? ' is-on' : ''}`}
+              onClick={() => {
+                const next = !profile.privateOnly
+                onProfileChange({ ...profile, privateOnly: next })
+                trackEvent('filter_private_only', { active: next, surface: 'opening_stage' })
+              }}
+              aria-pressed={profile.privateOnly}
+              title="Score only controlled evaluations, provider telemetry, and modeled proxies."
+            >
+              <Lock size={11} aria-hidden="true" />
+              Private only
+            </button>
+          </div>
+
+          {leader && (() => {
+            const groups = groupContributions(leader)
+            return (
+              <div className="podium-leader">
+                <div className="podium-leader__top">
+                  <div className="podium-leader__info">
+                    <CreatorGlyph creator={leader.model.creator} size="lg" />
+                    <div className="podium-leader__meta">
+                      <div className="podium-leader__rank-row">
+                        <span className="rank-number rank-number--first">01</span>
+                        <EvidenceBadge coverage={leader.coverage} />
+                      </div>
+                      <a className="podium-leader__name" href={`/model/${leader.model.slug}`}>
+                        {leader.model.name}
+                      </a>
+                      <span className="podium-leader__sub">
+                        {leader.model.creator.name} · {leader.model.variant ?? 'base'} ·{' '}
+                        {formatUsd(taskCost(leader.model))} / task
+                      </span>
+                    </div>
+                  </div>
+                  <ScoreDial score={leader.score} size="md" label="Signal" />
+                </div>
+                <div
+                  className="contribution-bar"
+                  title={contributionTitle(leader)}
+                  aria-hidden="true"
+                >
+                  <span
+                    className="contribution-bar__part contribution-bar__part--capability"
+                    style={{ width: `${groups.capability}%` }}
+                  />
+                  <span
+                    className="contribution-bar__part contribution-bar__part--human"
+                    style={{ width: `${groups.human}%` }}
+                  />
+                  <span
+                    className="contribution-bar__part contribution-bar__part--operations"
+                    style={{ width: `${groups.operations}%` }}
+                  />
+                </div>
+              </div>
+            )
+          })()}
+
+          <div className="podium-runners">
+            {runners.map((runner) => {
+              const groups = groupContributions(runner)
+              return (
+                <div className="podium-runner" key={runner.model.slug}>
+                  <span className={rankMedalClass(true, runner.rank)}>
+                    {String(runner.rank).padStart(2, '0')}
+                  </span>
+                  <CreatorGlyph creator={runner.model.creator} size="sm" />
+                  <div className="podium-runner__name">
+                    <a href={`/model/${runner.model.slug}`}>{runner.model.name}</a>
+                    <small>
+                      {runner.model.creator.name} · {formatPct(runner.coverage * 100)} evidence
+                    </small>
+                  </div>
+                  <div
+                    className="contribution-bar"
+                    title={contributionTitle(runner)}
+                    aria-hidden="true"
+                  >
+                    <span
+                      className="contribution-bar__part contribution-bar__part--capability"
+                      style={{ width: `${groups.capability}%` }}
+                    />
+                    <span
+                      className="contribution-bar__part contribution-bar__part--human"
+                      style={{ width: `${groups.human}%` }}
+                    />
+                    <span
+                      className="contribution-bar__part contribution-bar__part--operations"
+                      style={{ width: `${groups.operations}%` }}
+                    />
+                  </div>
+                  <span className="podium-runner__score">{formatScore(runner.score)}</span>
+                </div>
+              )
+            })}
+          </div>
+
+          <div className="podium-presets" role="group" aria-label="Preview lens presets">
+            <span className="podium-presets__label">Try</span>
+            {stagePresets.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                className={`lens-preset-pill${profile.preset === preset.id ? ' is-active' : ''}`}
+                aria-pressed={profile.preset === preset.id}
+                onClick={() => handleStagePreset(preset.id)}
+              >
+                {preset.name}
+              </button>
+            ))}
+            <button type="button" className="podium-presets__custom" onClick={onOpenStudio}>
+              <SlidersHorizontal size={11} aria-hidden="true" />
+              Custom
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
+function FeatureGuideStrip({
+  profile,
+  compareCount,
+  onProfileChange,
+  onOpenAssistant,
+}: {
+  profile: Profile
+  compareCount: number
+  onProfileChange: (profile: Profile) => void
+  onOpenAssistant: () => void
+}) {
+  const scoredCount = Object.values(METRICS).filter((m) => m.scored !== false && m.weight > 0).length
+  const weights = scoringWeights(profile)
+  const cap = Math.round(GROUP_DIMENSIONS.capability.reduce((sum, id) => sum + weights[id], 0))
+  const hum = Math.round(GROUP_DIMENSIONS.human.reduce((sum, id) => sum + weights[id], 0))
+  const ops = Math.round(GROUP_DIMENSIONS.operations.reduce((sum, id) => sum + weights[id], 0))
+
+  return (
+    <section
+      className="feature-guide page-shell stage-enter stage-enter--3"
+      aria-labelledby="feature-guide-title"
+    >
+      <div className="feature-guide__head">
+        <h2 id="feature-guide-title">Start with what matters to you</h2>
+        <p>Four core controls to reshape the board, verify gaps, and defend a choice.</p>
+      </div>
+      <div className="feature-guide__grid">
+        <button type="button" className="guide-card" onClick={onOpenAssistant}>
+          <span className="guide-card__top">
+            <span className="guide-card__icon" aria-hidden="true">
+              <WandSparkles size={16} />
+            </span>
+            <span className="tiny-tag">
+              {cap}/{hum}/{ops}
+            </span>
+          </span>
+          <h3>Custom Lens Studio</h3>
+          <p>
+            Use the guided builder or manual sliders across 15 dimensions to tune a ranking for your
+            exact workload.
+          </p>
+          <span className="guide-card__cta">
+            Open guided builder
+            <ArrowRight size={12} aria-hidden="true" />
+          </span>
+        </button>
+
+        <a className="guide-card" href="/lens?mode=benchmarks">
+          <span className="guide-card__top">
+            <span className="guide-card__icon guide-card__icon--amber" aria-hidden="true">
+              <Layers size={16} />
+            </span>
+            <span className="tiny-tag">{scoredCount} metrics</span>
+          </span>
+          <h3>Direct Benchmark Mix</h3>
+          <p>
+            Skip the hierarchy and assign exact percentage shares straight to individual benchmarks
+            like SWE-bench or GPQA.
+          </p>
+          <span className="guide-card__cta">
+            Edit benchmark mix
+            <ArrowRight size={12} aria-hidden="true" />
+          </span>
+        </a>
+
+        <button
+          type="button"
+          className={`guide-card${profile.privateOnly ? ' is-active' : ''}`}
+          aria-pressed={profile.privateOnly}
+          onClick={() => {
+            const next = !profile.privateOnly
+            onProfileChange({ ...profile, privateOnly: next })
+            trackEvent('filter_private_only', { active: next, surface: 'feature_guide' })
+          }}
+        >
+          <span className="guide-card__top">
+            <span className="guide-card__icon guide-card__icon--violet" aria-hidden="true">
+              <Lock size={16} />
+            </span>
+            <span className={`tiny-tag${profile.privateOnly ? ' tiny-tag--private' : ''}`}>
+              {profile.privateOnly ? 'Active · ON' : 'Off · all data'}
+            </span>
+          </span>
+          <h3>Private Benchmarks Only</h3>
+          <p>
+            Drop public benchmarks, human votes, and list prices. Score strictly held-out tests,
+            provider telemetry, and proxies.
+          </p>
+          <span className="guide-card__cta">
+            {profile.privateOnly ? 'Turn off private mode' : 'Enable private mode'}
+            <ArrowRight size={12} aria-hidden="true" />
+          </span>
+        </button>
+
+        <div className="guide-card">
+          <span className="guide-card__top">
+            <span className="guide-card__icon guide-card__icon--green" aria-hidden="true">
+              <GitCompareArrows size={16} />
+            </span>
+            <span className="tiny-tag">{compareCount} / 4 selected</span>
+          </span>
+          <h3>Compare &amp; Harnesses</h3>
+          <p>
+            Put up to four models head to head on radar and benchmarks, or compare coding-agent
+            subscriptions and task costs.
+          </p>
+          <div className="guide-card__multi-links">
+            <a className="guide-card__cta" href="/compare">
+              Compare
+              <ArrowRight size={12} aria-hidden="true" />
+            </a>
+            <a className="guide-card__cta" href="/harnesses">
+              Harnesses
+              <ArrowRight size={12} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 function QuickPicks({
@@ -200,7 +566,9 @@ function QuickPicks({
           >
             <div className="quick-card__head">
               <span className="quick-card__label">
-                <Icon size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span className="quick-card__icon" aria-hidden="true">
+                  <Icon size={13} strokeWidth={1.8} />
+                </span>
                 {card.label}
               </span>
               <button
@@ -423,13 +791,33 @@ function SortHeader({
 function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
   const boards = useMemo(() => {
     const results = scoreSet.results
-    const rows = (items: ScoredModel[], value: (result: ScoredModel) => string) =>
-      items.slice(0, 5).map((result) => ({
-        slug: result.model.slug,
-        name: result.model.name,
-        value: value(result),
-      }))
     const costOf = (result: ScoredModel) => taskCost(result.model) ?? 0
+
+    const makeRows = (
+      items: ScoredModel[],
+      labelValue: (result: ScoredModel) => string,
+      numeric: (result: ScoredModel) => number,
+      invert = false,
+    ) => {
+      const top = items.slice(0, 5)
+      const vals = top.map(numeric)
+      const max = Math.max(...vals, 0.0001)
+      const min = Math.min(...vals, 0)
+      return top.map((result, idx) => {
+        const raw = vals[idx]
+        const pct = invert
+          ? raw > 0
+            ? Math.max(25, Math.min(100, (min / raw) * 100))
+            : 25
+          : Math.max(25, Math.min(100, (raw / max) * 100))
+        return {
+          slug: result.model.slug,
+          name: result.model.name,
+          value: labelValue(result),
+          pct,
+        }
+      })
+    }
 
     const byScore = [...results].sort((a, b) => b.score - a.score)
     const byValue = [...results]
@@ -458,23 +846,29 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
         label: 'All-round',
         metric: 'Signal score',
         note: 'Best overall under your current lens, after the missing-data penalty.',
-        rows: rows(byScore, (result) => formatScore(result.score)),
+        rows: makeRows(byScore, (r) => formatScore(r.score), (r) => r.score),
       },
       {
         id: 'value',
         label: 'Best value',
         metric: 'Signal points per $',
         note: 'Signal score divided by modelled cost per task.',
-        rows: rows(byValue, (result) => `${Math.round(result.score / costOf(result))} pts/$`),
+        rows: makeRows(
+          byValue,
+          (r) => `${Math.round(r.score / costOf(r))} pts/$`,
+          (r) => r.score / costOf(r),
+        ),
       },
       {
         id: 'fastest',
         label: 'Fastest',
         metric: 'Task clock',
         note: 'Shortest modelled wall-clock time for the Signal standard task.',
-        rows: rows(
+        rows: makeRows(
           bySpeed.map((entry) => entry.result),
-          (result) => formatDuration(modelTaskClock(result.model)?.total ?? 0),
+          (r) => formatDuration(modelTaskClock(r.model)?.total ?? 0),
+          (r) => modelTaskClock(r.model)?.total ?? 0,
+          true,
         ),
       },
       {
@@ -482,21 +876,25 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
         label: 'Cheapest',
         metric: 'Cost per task',
         note: 'Lowest modelled task cost at API list prices.',
-        rows: rows(byCost, (result) => formatUsd(costOf(result))),
+        rows: makeRows(byCost, (r) => formatUsd(costOf(r)), (r) => costOf(r), true),
       },
       {
         id: 'human',
         label: 'Human-rated',
         metric: 'Arena rating',
         note: 'Blind human preference votes. Unrated is not zero.',
-        rows: rows(byHuman, (result) => `${Math.round(result.model.arena?.overall.rating ?? 0)}`),
+        rows: makeRows(
+          byHuman,
+          (r) => `${Math.round(r.model.arena?.overall.rating ?? 0)}`,
+          (r) => r.model.arena?.overall.rating ?? 0,
+        ),
       },
       {
         id: 'open',
         label: 'Open weights',
         metric: 'Signal score',
         note: 'Top downloadable models scored under your current lens.',
-        rows: rows(byOpen, (result) => formatScore(result.score)),
+        rows: makeRows(byOpen, (r) => formatScore(r.score), (r) => r.score),
       },
     ]
   }, [scoreSet])
@@ -540,8 +938,19 @@ function AlternateBoards({ scoreSet }: { scoreSet: ScoreSet }) {
           <ol>
             {active.rows.map((row, index) => (
               <li key={row.slug}>
-                <span className="mini-board__rank">{String(index + 1).padStart(2, '0')}</span>
+                <span className={rankMedalClass(true, index + 1)}>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 <a href={`/model/${row.slug}`}>{row.name}</a>
+                <span className="mini-board__bar" aria-hidden="true">
+                  <span
+                    className="mini-board__bar-fill"
+                    style={{
+                      width: `${row.pct}%`,
+                      background: index === 0 ? 'var(--gold)' : 'var(--accent)',
+                    }}
+                  />
+                </span>
                 <b>{row.value}</b>
               </li>
             ))}
@@ -829,23 +1238,33 @@ export function Leaderboard({
 
   return (
     <>
-      <section className="page-shell" aria-labelledby="board-title">
+      <SignalStage
+        scoreSet={scoreSet}
+        profile={profile}
+        onProfileChange={onProfileChange}
+        onOpenStudio={onOpenStudio}
+        onOpenAssistant={onOpenAssistant}
+        onReplayIntro={onReplayIntro}
+      />
+
+      <FeatureGuideStrip
+        profile={profile}
+        compareCount={compareResults.length}
+        onProfileChange={onProfileChange}
+        onOpenAssistant={onOpenAssistant}
+      />
+
+      <section className="page-shell" id="board" aria-labelledby="board-title">
         <header className="board-topbar">
           <div className="board-topbar__copy">
-            <h1 id="board-title" tabIndex={-1}>
-              AI Model Leaderboard
-            </h1>
+            <h2 id="board-title" tabIndex={-1}>
+              Full cohort ranking
+            </h2>
             <div className="board-topbar__meta">
               <span>
-                <b>{scoreSet.cohortSize}</b> configurations
+                Click any model name to open its full score receipt, benchmark ledger, and provider
+                endpoints.
               </span>
-              <span>
-                <b>{DIMENSIONS.length}</b> dimensions
-              </span>
-              <span>
-                <b>{SNAPSHOT.sources.length}</b> sources
-              </span>
-              <span>Snapshot {formatDate(SNAPSHOT.builtAt.slice(0, 10))}</span>
             </div>
           </div>
           <div className="board-topbar__actions">
@@ -872,10 +1291,6 @@ export function Leaderboard({
                 </span>
               </button>
             )}
-            <button type="button" className="button button--ghost" onClick={onReplayIntro}>
-              <HelpCircle size={14} aria-hidden="true" />
-              How it works
-            </button>
             <button type="button" className="button button--dark" onClick={() => onOpenStudio()}>
               <SlidersHorizontal size={14} aria-hidden="true" />
               Customize lens
@@ -1080,11 +1495,7 @@ export function Leaderboard({
                       className={result.rankable && result.rank <= 3 ? 'is-podium' : undefined}
                     >
                       <td className="col-rank">
-                        <span
-                          className={`rank-number${
-                            result.rankable && result.rank === 1 ? ' rank-number--first' : ''
-                          }`}
-                        >
+                        <span className={rankMedalClass(result.rankable, result.rank)}>
                           {result.rankable ? String(result.rank).padStart(2, '0') : '—'}
                         </span>
                       </td>
@@ -1345,7 +1756,9 @@ export function Leaderboard({
         <h2 id="principles-title">Methodology principles</h2>
         <div className="transparency-strip__grid">
           <div className="transparency-card">
-            <Zap size={16} aria-hidden="true" />
+            <span className="transparency-card__icon" aria-hidden="true">
+              <Zap size={15} />
+            </span>
             <h3>Speed is not one number</h3>
             <p>
               {(() => {
@@ -1363,7 +1776,9 @@ export function Leaderboard({
             </a>
           </div>
           <div className="transparency-card">
-            <ShieldCheck size={16} aria-hidden="true" />
+            <span className="transparency-card__icon" aria-hidden="true">
+              <ShieldCheck size={15} />
+            </span>
             <h3>Missing is not zero</h3>
             <p>
               {scoreSet.results.filter((result) => result.coverage < 0.65).length} models have
@@ -1374,7 +1789,9 @@ export function Leaderboard({
             </a>
           </div>
           <div className="transparency-card">
-            <Gauge size={16} aria-hidden="true" />
+            <span className="transparency-card__icon" aria-hidden="true">
+              <Gauge size={15} />
+            </span>
             <h3>Human votes are not tests</h3>
             <p>
               {scoreSet.results.filter((result) => result.model.arena).length} of{' '}
@@ -1386,7 +1803,9 @@ export function Leaderboard({
             </a>
           </div>
           <div className="transparency-card">
-            <CircleDollarSign size={16} aria-hidden="true" />
+            <span className="transparency-card__icon" aria-hidden="true">
+              <CircleDollarSign size={15} />
+            </span>
             <h3>Weights stay editable</h3>
             <div className="transparency-weights">
               {Object.entries(scoringWeights(profile))

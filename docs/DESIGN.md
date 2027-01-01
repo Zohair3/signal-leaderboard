@@ -6,8 +6,9 @@ Product truth is unchanged: same 154-configuration cohort, 15 dimensions, 92 sig
 
 ## Design principles
 
-- **Board first:** the live leaderboard table and inline interactive lens switcher appear above the fold on `/`. The 3-step guide (`LensGate`) opens on demand from "How it works".
-- **Anti-slop discipline:** no serif italic accent headlines, no numbered `01/02` eyebrow badges, no decorative glows/spotlights, no scrolling logo marquee, no card tilt, no `CountUp` number animations, and no `transition: all`.
+- **Guided opening stage (`SignalStage`):** `/` opens with a two-column stage pairing the product thesis, primary actions (`Build custom lens`, `Explore the board`, `Walkthrough`), and snapshot KPIs against a live interactive **Podium Card** (`#1` Gold `ScoreDial`, `#2` Silver, `#3` Bronze, contribution bars, `Private only` toggle, and quick preset switcher).
+- **Feature guidance strip:** directly below the opening stage, a 4-card interactive strip directs visitors into **Custom Lens Studio**, **Direct Benchmark Mix**, **Private Benchmarks Only**, and **Compare & Harnesses** before the full cohort table.
+- **Anti-slop discipline:** no serif italic accent headlines, no numbered `01/02` eyebrow badges, no decorative cursor spotlights/wave/marquee/tilt/CountUp loops, and no `transition: all`.
 - **Tabular precision:** all scores, ranks, deltas, costs, times, and percentages use `font-variant-numeric: tabular-nums` in JetBrains Mono Variable.
 - **Hairline structure:** 1px crisp borders and stepped surface luminance define hierarchy instead of stacked drop shadows or nested cards.
 

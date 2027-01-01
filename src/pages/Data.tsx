@@ -87,12 +87,12 @@ function downloadCsv(filename: string, rows: Array<Array<unknown>>) {
 const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string }> = {
   'Artificial Analysis Intelligence Index v5.1': {
     role: 'Capability, agentic, science and professional-domain results',
-    covers: `${MODELS.length} models ? 40+ benchmark signals`,
+    covers: `${MODELS.length} models · 40+ benchmark signals`,
     note: 'Refreshed 22 December 2026 with Claude Opus 5.6, Claude Sonnet 5.6, Gemini Helium, Kimi K3.2 Flash, Muse Glimmer 1.5, SubQ Savant 1.5 and the remaining Muse Ember 1.1 efforts. v5.1 adds FrontierPhysics, upgrades AutomationBench-AA to 1.5 and GDP.pdf to v1.1, and moves Terminal-Bench from 4.0 to 4.1. It is a third-party composite and evaluation suite; normalised here, never re-labelled as our own test. AA retired earlier models from the index, so those rows carry no index and stay unrated on this metric rather than carrying a v5.0 score forward.',
   },
   'Artificial Analysis expanded benchmark suite': {
     role: 'Additional AA evaluations outside the Intelligence Index',
-    covers: `10?${MODELS.length} models depending on evaluation`,
+    covers: `10–${MODELS.length} models depending on evaluation`,
     note: 'HealthBench, MLCR-AA, VIALS-AA and MKA are scored. IFBench, Global-MMLU-Lite, MMLU-Pro, LiveCodeBench and AIME are display-only or modeled elsewhere; AA publishes no rows for this cohort on several of them. FrontierPhysics is inside the v5.1 index; ATLAS-Finance-AA and AA-CalendarBench have their own source entries.',
   },
   'Artificial Analysis Cyber Index v1': {
@@ -117,17 +117,17 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   },
   'LiveBench 2.0': {
     role: 'Agentic, coding, reasoning, browser, data-analysis, research and design suites',
-    covers: `${MODELS.filter((model) => model.scores.livebench.overall != null).length} models ? 7 suites`,
-    note: '16 December 2026 release, table refreshed 22 December 2026 with Claude Opus 5.6, Claude Sonnet 5.6 and Gemini Helium. Overall is the LiveBench 2.0 weighted mean: long agentic 2?, coding and design 1.5?, the rest 1?. Exact configurations are mapped including GPT-6.3 Astra, Mistral 5 Flash and Nano, DeepSeek V4.1 Flash 1214, Muse Ember 1.1, Qwen4 35B and Gemini 4 Neon. Earlier release values remain where a model was not re-run.',
+    covers: `${MODELS.filter((model) => model.scores.livebench.overall != null).length} models · 7 suites`,
+    note: '16 December 2026 release, table refreshed 22 December 2026 with Claude Opus 5.6, Claude Sonnet 5.6 and Gemini Helium. Overall is the LiveBench 2.0 weighted mean: long agentic 2×, coding and design 1.5×, the rest 1×. Exact configurations are mapped including GPT-6.3 Astra, Mistral 5 Flash and Nano, DeepSeek V4.1 Flash 1214, Muse Ember 1.1, Qwen4 35B and Gemini 4 Neon. Earlier release values remain where a model was not re-run.',
   },
   'FrontierMemory v1.1': {
     role: 'Memory generation from past agent trajectories, scored by downstream task solve rate',
-    covers: `${MODELS.filter((model) => model.scores.frontierMemory != null).length} models ? 15 tasks ? 3 runs`,
+    covers: `${MODELS.filter((model) => model.scores.frontierMemory != null).length} models · 15 tasks × 3 runs`,
     note: 'Letta-run benchmark read 18 December 2026. Only the Letta Dream rows are mapped; exact configurations include GPT-6.3 Astra Max, DeepSeek V4.1 Flash 1214 Max, Fable 5.2 Max and GLM-5.4 Max. Grok 4.7 is attached to High; the old Xhigh value is cleared.',
   },
   'Xplore RWE-bench': {
     role: 'Real-world mechanical, electrical and aerospace engineering tasks',
-    covers: `${MODELS.filter((model) => model.scores.rweBench != null).length} models ? 20 tasks ? 3 domains`,
+    covers: `${MODELS.filter((model) => model.scores.rweBench != null).length} models · 20 tasks · 3 domains`,
     note: 'Published 12 December 2026. Native harness at the model\'s stated effort, graded by deterministic verifiers with no LLM judge. GPT-6.3 Astra Max leads at 76%. Effort matches are exact: Gemini 4 Neon, 4 Hydrogen and 4 Argon use their High rows.',
   },
   'PromptArmor FrontierBreach': {
@@ -157,7 +157,7 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   },
   'DesignArena (Intelligence.ai)': {
     role: 'Human preference for generated websites, web apps, full-stack builds, games and 3D scenes',
-    covers: `${SNAPSHOT.coverage.design} configurations ? 6 leaderboards`,
+    covers: `${SNAPSHOT.coverage.design} configurations · 6 leaderboards`,
     note: 'Read 22 December 2026. Blind pairwise votes with a Bradley-Terry Elo. One family-level entry is attached to the highest effort row (Gemini 4 Carbon, Hydrogen, Neon and Argon at their top variant; GPT-6.2 Astra and Sol at Max; Claude Opus 5.6 and Sonnet 5.6 on Game Dev only). Gemini Helium and Muse Glimmer 1.5 were added; Mistral 5 Flash and Nano now appear on Overall, Website, Game Dev and 3D. Muse Wonder Full and Muse Wonder have separate entries.',
   },
   'Anthropic Claude Fable 5.2 and Mythos 5.2': {
@@ -182,17 +182,17 @@ const SOURCE_DETAIL: Record<string, { role: string; covers: string; note: string
   },
   'BenchFlow FrontierPhysics': {
     role: 'End-to-end physics research with literature review, simulations and a manuscript',
-    covers: `${MODELS.filter((model) => model.scores.frontierPhysics != null).length} models ? 54 tasks ? 3 runs`,
+    covers: `${MODELS.filter((model) => model.scores.frontierPhysics != null).length} models · 54 tasks × 3 runs`,
     note: 'New in AA Intelligence Index v5.1 at 10% weight, replacing CritPt v2 Hard. AA runs 54 of the 56 BenchFlow tasks (excluding two GPU-dependent tasks) across nine domains, three times each, and grades manuscripts with three GPT-6 Luna reviewers. A run scores zero unless the verifier and every blocking criterion pass.',
   },
   'Handshake AI ATLAS-Finance-AA': {
     role: 'Investment-banking Excel modeling inside a simulated firm',
-    covers: `${MODELS.filter((model) => model.scores.atlasFinance != null).length} models ? 100 tasks ? 3 attempts`,
+    covers: `${MODELS.filter((model) => model.scores.atlasFinance != null).length} models · 100 tasks × 3 attempts`,
     note: 'Launched 14 December 2026. Pass Rate is the share of attempts meeting every critical rubric check with no penalty; 50 public and 50 held-out tasks. The best score is 29.3% while the same model earns 73.6% of rubric weight, so failures are often real analysis errors rather than total misses.',
   },
   'AA-CalendarBench v0.1': {
     role: 'Calendar management and email follow-ups across a busy working day',
-    covers: `${MODELS.filter((model) => model.scores.calendarBench != null).length} models ? 13 scenarios ? 5 runs`,
+    covers: `${MODELS.filter((model) => model.scores.calendarBench != null).length} models · 13 scenarios × 5 runs`,
     note: 'Published 10 December 2026. The model works as an assistant in a calendar/email sandbox and must resolve clashes, moved meetings and other changes. Pass^5 counts a scenario only when all five runs score at least 90% of its points with no hard fail.',
   },
   'GDPx (SemiAnalysis)': {
