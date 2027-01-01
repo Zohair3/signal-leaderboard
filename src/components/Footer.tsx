@@ -93,7 +93,7 @@ export function Footer() {
             Signal is an independent project. Not affiliated with Artificial Analysis, LMArena,
             DesignArena, or any model provider. Rankings are cohort-relative and depend on your lens.
           </p>
-          <span className="mono">v2.0.0 · MIT License</span>
+          <span className="mono">v2.0.1 · MIT License</span>
         </div>
       </div>
     </footer>

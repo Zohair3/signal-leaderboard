@@ -1,7 +1,7 @@
 {
   "name": "signal-leaderboard",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "module",
   "description": "Signal - an independent, tunable AI model leaderboard that shows its formula, sources and gaps.",
   "homepage": "https://signal-leaderboard.vercel.app/",

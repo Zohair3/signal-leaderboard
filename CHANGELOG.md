@@ -2,6 +2,18 @@
 
 All notable changes to Signal are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Snapshot dates and source dates are recorded separately from repository release dates.
 
+## [2.0.1] - 2027-01-01
+
+### Changed
+
+- **Generous architectural margins:** tightened `--shell-max` to `1240px` with `clamp(20px, 4.2vw, 48px)` outer horizontal padding so content stays cleanly framed away from viewport edges.
+- **Atmospheric Dark Opening Stage:** layered sapphire-cobalt/emerald ambient mesh, subtle radial-masked precision dot matrix, luminous gradient display typography, elevated dark-glass Podium card with cobalt halo, pillar-tinted Feature Guidance cards with `38×38` gradient-framed icon containers, and tactile gradient primary CTA depth.
+- **Authentic Lab Emblems:** upgraded `CreatorGlyph` with iconic geometric SVG brand marks (Anthropic double-slant `A\`, OpenAI 6-lobe knot, Google Gemini 4-point star, DeepSeek whale/wave, Meta infinity, Mistral stepped M, xAI slash, Alibaba/Qwen faceted prism, Kimi crescent+star, MiniMax waveform, NVIDIA eye-arc, Z AI bolt, AWS cube, Thinking Machines rings) paired with curated signature brand hues per lab.
+
+### Fixed
+
+- **Complete `/compare` visual overhaul:** compact `ModelCombobox` button width, aligned empty slots (`03 + Add a model`), non-wrapping inline `↗` arrows across cards/matchup/radar legend, framed `HeadToHead` fighter cards, 3-column `head-to-head__edges` summary cards, equal-height radar section, separated swatch dots, 2-line stacked dimension headers, aligned single-row score bar + trophy cells, and emerald `BEST` pills with subtle highlight wash.
+
 ## [2.0.0] - 2027-01-01
 
 ### Added

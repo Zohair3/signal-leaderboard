@@ -5,6 +5,27 @@ import { confidenceLabel } from '../lib/scoring'
 import type { Creator } from '../lib/types'
 import { formatPct } from '../lib/format'
 
+const CREATOR_BRAND_ACCENT: Record<string, string> = {
+  anthropic: '#e08b67',
+  openai: '#34d399',
+  google: '#60a5fa',
+  deepseek: '#818cf8',
+  meta: '#38bdf8',
+  mistral: '#fb923c',
+  xai: '#e2e8f0',
+  alibaba: '#a78bfa',
+  kimi: '#22d3ee',
+  minimax: '#f472b6',
+  nvidia: '#4ade80',
+  zai: '#f59e0b',
+  aws: '#fbbf24',
+  'thinking-machines': '#c084fc',
+  tencent: '#3b82f6',
+  baidu: '#60a5fa',
+  xiaomi: '#fb923c',
+  upstage: '#a78bfa',
+}
+
 function creatorMonogram(name: string): string {
   const words = name.replace(/[^a-zA-Z0-9\s]/g, ' ').trim().split(/\s+/).filter(Boolean)
   if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase()
@@ -14,118 +35,120 @@ function creatorMonogram(name: string): string {
 function CreatorSymbol({ slug, name }: { slug: string; name: string }) {
   switch (slug) {
     case 'anthropic':
-      // Stylized geometric A-peak mark
+      // Iconic Anthropic slanted A + angled parallel right stroke
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 4.5 19 19.5M12 4.5 5 19.5M7.8 14.2h8.4" />
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.9 5h2.55l4.55 14h-2.55L13.9 5Z" />
+          <path d="M7.55 5h2.6l4.55 14h-2.58l-.92-3.05H6.48L5.55 19H3l4.55-14Zm-.37 8.75h3.3l-1.65-5.4-1.65 5.4Z" />
         </svg>
       )
     case 'openai':
-      // Minimalist hexagonal aperture
+      // 6-petal interwoven geometric blossom
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="7.5" />
-          <path d="M12 4.5 15.2 10 20.5 12M12 19.5 8.8 14 3.5 12M6.2 7.2 12 8.2M17.8 16.8 12 15.8" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 4.2a3.6 3.6 0 0 1 3.12 1.8l2.58 4.46a3.6 3.6 0 0 1-1.32 4.92l-4.46 2.58a3.6 3.6 0 0 1-4.92-1.32L4.42 12.18A3.6 3.6 0 0 1 5.74 7.26l4.46-2.58A3.6 3.6 0 0 1 12 4.2Z" />
+          <path d="M12 8.2 15.3 10.1v3.8L12 15.8l-3.3-1.9v-3.8L12 8.2Z" />
+          <path d="M12 4.2v4M18.7 8.1l-3.4 2M18.7 15.9l-3.4-2M12 19.8v-4M5.3 15.9l3.4-2M5.3 8.1l3.4 2" />
         </svg>
       )
     case 'google':
-      // Clean 4-point star sparkle
+      // Smooth 4-pointed Gemini concave star
       return (
         <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 3.2c.6 4.7 4.1 8.2 8.8 8.8-4.7.6-8.2 4.1-8.8 8.8-.6-4.7-4.1-8.2-8.8-8.8 4.7-.6 8.2-4.1 8.8-8.8Z" />
+          <path d="M12 2.5c.85 5.1 4.4 8.65 9.5 9.5-5.1.85-8.65 4.4-9.5 9.5-.85-5.1-4.4-8.65-9.5-9.5 5.1-.85 8.65-4.4 9.5-9.5Z" />
         </svg>
       )
     case 'deepseek':
-      // Crisp wave crest mark
+      // Crisp whale/wave silhouette crest
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3.5 14c2.4-4 5.2-6 8.5-6 3.5 0 6.1 2.4 8.5 6" />
-          <path d="M5.5 17c2.1-2.2 4.3-3.2 6.5-3.2s4.4 1 6.5 3.2" />
-          <circle cx="16.5" cy="9.2" r="1.2" fill="currentColor" stroke="none" />
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.2 9.4c-1.4-2.1-4.2-3.4-7.4-3.4-4.7 0-8.3 2.9-8.8 6.8-.1.9.4 1.8 1.2 2.2 1.8.9 4.2 1.4 6.8 1.4 3.4 0 6.5-1.1 8.4-3.1.5-.5.6-1.3.2-2l-.4-1.9Zm-4.9 1.9a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z" />
+          <path d="M4.2 17.5c2.2 1.1 4.9 1.6 7.8 1.6 2.9 0 5.6-.6 7.8-1.6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
         </svg>
       )
     case 'meta':
-      // Clean infinity loop
+      // Smooth Meta Mobius infinity mark
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M7.5 16c-2.2 0-3.8-1.8-3.8-4s1.6-4 3.8-4c3 0 6 8 9 8 2.2 0 3.8-1.8 3.8-4s-1.6-4-3.8-4c-3 0-6 8-9 8Z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.15" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7.3 16.2c-2.3 0-3.8-1.9-3.8-4.2s1.6-4.2 3.8-4.2c3.2 0 6.2 8.4 9.4 8.4 2.2 0 3.8-1.9 3.8-4.2s-1.5-4.2-3.8-4.2c-3.2 0-6.2 8.4-9.4 8.4Z" />
         </svg>
       )
     case 'mistral':
-      // Minimalist stacked pixel bars
+      // Authentic Mistral stepped pixel M mark
       return (
         <svg viewBox="0 0 24 24" fill="currentColor">
-          <rect x="4" y="5" width="4" height="3.5" rx="0.6" />
-          <rect x="16" y="5" width="4" height="3.5" rx="0.6" />
-          <rect x="4" y="10.25" width="16" height="3.5" rx="0.6" />
-          <rect x="4" y="15.5" width="4" height="3.5" rx="0.6" />
-          <rect x="10" y="15.5" width="4" height="3.5" rx="0.6" />
-          <rect x="16" y="15.5" width="4" height="3.5" rx="0.6" />
+          <rect x="3.5" y="4.5" width="3.8" height="3.2" rx="0.5" />
+          <rect x="16.7" y="4.5" width="3.8" height="3.2" rx="0.5" />
+          <rect x="3.5" y="8.6" width="7.2" height="3.2" rx="0.5" />
+          <rect x="13.3" y="8.6" width="7.2" height="3.2" rx="0.5" />
+          <rect x="3.5" y="12.7" width="17" height="3.2" rx="0.5" />
+          <rect x="3.5" y="16.8" width="3.8" height="3.2" rx="0.5" />
+          <rect x="10.1" y="16.8" width="3.8" height="3.2" rx="0.5" />
+          <rect x="16.7" y="16.8" width="3.8" height="3.2" rx="0.5" />
         </svg>
       )
     case 'xai':
-      // Clean diagonal slash mark
+      // Iconic bold diagonal xAI slash mark
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
-          <path d="M5.5 18.5 18.5 5.5" />
-          <path d="M6.5 6.5 10.5 10.5M13.5 13.5 17.5 17.5" />
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16.9 4h2.9L13.1 13.3 19.6 20h-2.9l-5-5.3L6.6 20H3.7l7.2-10.1L4.7 4h2.9l4.6 4.8L16.9 4Z" />
         </svg>
       )
     case 'alibaba':
-      // Clean geometric diamond bracket
+      // Faceted hexagonal Qwen prism
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <polygon points="12,4 19.5,12 12,20 4.5,12" />
-          <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round">
+          <polygon points="12,3.2 19.8,7.6 19.8,16.4 12,20.8 4.2,16.4 4.2,7.6" />
+          <polygon points="12,7.4 16.1,9.8 16.1,14.2 12,16.6 7.9,14.2 7.9,9.8" fill="currentColor" stroke="none" opacity="0.85" />
         </svg>
       )
     case 'kimi':
-      // Crescent moon + orbital dot
+      // Crescent moon & star
       return (
         <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M14.8 4.4A8 8 0 1 0 19.6 15a6.5 6.5 0 0 1-4.8-10.6Z" />
-          <circle cx="17.8" cy="7.2" r="1.5" />
+          <path d="M14.7 4.2A8.1 8.1 0 1 0 19.8 15a6.6 6.6 0 0 1-5.1-10.8Z" />
+          <path d="M18 5.2l.65 1.85L20.5 7.7l-1.85.65L18 10.2l-.65-1.85-1.85-.65 1.85-.65L18 5.2Z" />
         </svg>
       )
     case 'minimax':
-      // Audio/wave vertical bars
+      // Dynamic acoustic pulse bars
       return (
         <svg viewBox="0 0 24 24" fill="currentColor">
-          <rect x="4" y="10" width="2.4" height="4" rx="1.2" />
-          <rect x="8.2" y="6.5" width="2.4" height="11" rx="1.2" />
-          <rect x="12.4" y="4" width="2.4" height="16" rx="1.2" />
-          <rect x="16.6" y="7.5" width="2.4" height="9" rx="1.2" />
+          <rect x="3.5" y="9.5" width="2.5" height="5" rx="1.25" />
+          <rect x="7.8" y="6" width="2.5" height="12" rx="1.25" />
+          <rect x="12.1" y="3.5" width="2.5" height="17" rx="1.25" />
+          <rect x="16.4" y="7" width="2.5" height="10" rx="1.25" />
         </svg>
       )
     case 'nvidia':
-      // Precision eye-arc geometry
+      // Spiral precision eye mark
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3.5 12s3.5-5.5 8.5-5.5S20.5 12 20.5 12s-3.5 5.5-8.5 5.5S3.5 12 3.5 12Z" />
-          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 12c2.2-4 5.4-6 9-6s6.8 2 9 6c-2.2 4-5.4 6-9 6s-6.8-2-9-6Z" />
+          <circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none" />
         </svg>
       )
     case 'zai':
-      // Clean precision Z bolt
+      // Sharp precision Z lightning mark
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M6 6.5h12l-12 11h12" />
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 5.5h14v2.6L9.2 15.9H19v2.6H5v-2.6l9.8-7.8H5V5.5Z" />
         </svg>
       )
     case 'aws':
-      // Clean isometric cube
+      // Precision isometric cube
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 3.8 19 7.8v8.4L12 20.2 5 16.2V7.8L12 3.8Z" />
-          <path d="M12 12 19 7.8M12 12 5 7.8M12 12v8.2" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3.5 19.2 7.6v8.8L12 20.5 4.8 16.4V7.6L12 3.5Z" />
+          <path d="M12 12 19.2 7.6M12 12 4.8 7.6M12 12v8.5" />
         </svg>
       )
     case 'thinking-machines':
-      // Concentric precision rings
+      // Concentric orbital rings
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-          <circle cx="12" cy="12" r="7.5" />
-          <circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85">
+          <circle cx="12" cy="12" r="7.8" />
+          <circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none" />
         </svg>
       )
     default:
@@ -142,8 +165,9 @@ export function CreatorGlyph({
   size?: 'sm' | 'md' | 'lg' | 'xl'
   muted?: boolean
 }) {
+  const accent = CREATOR_BRAND_ACCENT[creator.slug] ?? creator.color
   const style = {
-    '--creator-color': creator.color,
+    '--creator-color': accent,
   } as CSSProperties
   return (
     <span
