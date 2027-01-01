@@ -29,9 +29,14 @@
   --accent-soft: rgba(59, 130, 246, 0.14);
   --on-accent: #ffffff;
 
-  /* Leader gold */
+  /* Leader medals */
   --gold: #e5b54a;
   --gold-soft: rgba(229, 181, 74, 0.14);
+  --silver: #cbd5e1;
+  --silver-soft: rgba(203, 213, 225, 0.13);
+  --bronze: #d99160;
+  --bronze-soft: rgba(217, 145, 96, 0.14);
+  --stage-glow: radial-gradient(62% 82% at 72% 18%, rgba(59, 130, 246, 0.15), transparent 72%);
 
   /* Lens pillars */
   --pillar-capability: #60a5fa;
@@ -71,6 +76,7 @@
   /* Motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* Legacy token bridge (charts.tsx & inline styles) */
   --paper: var(--bg);
@@ -151,9 +157,14 @@
   --accent-soft: rgba(29, 78, 216, 0.08);
   --on-accent: #ffffff;
 
-  /* Leader gold */
+  /* Leader medals */
   --gold: #9a5d06;
   --gold-soft: rgba(154, 93, 6, 0.1);
+  --silver: #475569;
+  --silver-soft: rgba(71, 85, 105, 0.11);
+  --bronze: #9a5022;
+  --bronze-soft: rgba(154, 80, 34, 0.11);
+  --stage-glow: radial-gradient(62% 82% at 72% 18%, rgba(29, 78, 216, 0.08), transparent 72%);
 
   /* Lens pillars */
   --pillar-capability: #1d4ed8;

@@ -898,6 +898,7 @@
   background: var(--surface-elevated);
   color: var(--ink);
   box-shadow: var(--shadow-lg);
+  animation: toast-in 200ms var(--ease-out);
 }
 
 .toast--success {
@@ -1050,6 +1051,7 @@
   justify-content: flex-end;
   background: rgba(5, 7, 10, 0.65);
   backdrop-filter: blur(4px);
+  animation: backdrop-in 160ms var(--ease-out);
 }
 
 .profile-modal {
@@ -1062,6 +1064,7 @@
   box-shadow: var(--shadow-lg);
   overflow: hidden;
   overscroll-behavior: contain;
+  animation: drawer-in 240ms var(--ease-drawer);
 }
 
 .profile-modal__head {
@@ -1608,6 +1611,7 @@
   box-shadow: var(--shadow-lg);
   overflow: hidden;
   overscroll-behavior: contain;
+  animation: modal-in 220ms var(--ease-out);
 }
 
 .lens-gate__top {
@@ -1862,4 +1866,73 @@
 
 .mini-profile-button:hover {
   border-color: var(--accent);
+}
+
+/* ── GPU-only motion keyframes (Emil Kowalski timing discipline) ───────── */
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0.9;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes live-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+}
+
+.live-dot {
+  animation: live-pulse 2.4s ease-in-out infinite;
 }

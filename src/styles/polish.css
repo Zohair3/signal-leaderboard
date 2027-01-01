@@ -1741,9 +1741,23 @@
 
 .lens-cover__private-switch-copy {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: flex-start;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lens-cover__private-switch-copy > span {
+  display: flex;
+  flex-direction: column;
   gap: 2px;
+  min-width: 0;
+}
+
+.lens-cover__private-switch-copy > svg {
+  margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .allocation-group__head {
@@ -1804,10 +1818,24 @@
   background: var(--bg);
 }
 
+.compare-card__stats > span,
 .compare-card__stats > div {
-  gap: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: var(--ink-3);
 }
 
+.compare-card__stats > span b,
+.compare-card__stats > div b {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.compare-card__stats > span small,
 .compare-card__stats > div small {
   color: var(--ink-3);
   font-size: 0.7rem;
