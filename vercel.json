@@ -639,7 +639,7 @@
       "destination": "/model/step-5.html"
     },
     {
-      "source": "/((?!assets/|favicon\\.svg|og-cover\\.png|robots\\.txt|sitemap\\.xml|site\\.webmanifest|vercel\\.json|.*\\.html$).*)",
+      "source": "/((?!assets/|favicon\\.svg|favicon-32x32\\.png|apple-touch-icon\\.png|og-cover\\.png|robots\\.txt|sitemap\\.xml|site\\.webmanifest|vercel\\.json|.*\\.html$).*)",
       "destination": "/index.html"
     }
   ]
