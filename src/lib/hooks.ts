@@ -4,6 +4,7 @@ import { mirrorCacheWrite, readCacheBackup } from './storage'
 
 export type Route =
   | { name: 'leaderboard' }
+  | { name: 'live'; tab?: string }
   | { name: 'lens'; mode?: 'benchmarks' }
   | { name: 'compare'; slugs: string[] }
   | { name: 'model'; slug: string }
@@ -40,6 +41,10 @@ function parseRoute(input: string): Route {
     const dataQuery = query.get('q')
     return dataQuery ? { name: 'data', query: dataQuery } : { name: 'data' }
   }
+  if (parts[0] === 'live') {
+    const tab = query.get('tab')
+    return tab ? { name: 'live', tab } : { name: 'live' }
+  }
   if (parts[0] === 'lens') {
     return query.get('mode') === 'benchmarks'
       ? { name: 'lens', mode: 'benchmarks' }
@@ -69,6 +74,8 @@ export function routeHref(route: Route): string {
       return '/harnesses'
     case 'data':
       return route.query ? `/data?q=${encodeURIComponent(route.query)}` : '/data'
+    case 'live':
+      return route.tab ? `/live?tab=${encodeURIComponent(route.tab)}` : '/live'
     case 'lens':
       return route.mode === 'benchmarks' ? '/lens?mode=benchmarks' : '/lens'
     default:

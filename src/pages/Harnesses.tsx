@@ -28,6 +28,7 @@ import {
 } from '../lib/harnesses'
 import { MODELS, MODEL_BY_SLUG } from '../lib/models'
 import { taskCost } from '../lib/operations'
+import { LiveSubsidiesPanel } from '../components/PriorsPanels'
 
 const CONFIDENCE_LABEL: Record<ValueConfidence, string> = {
   published: 'Published credit',
@@ -417,6 +418,8 @@ export function Harnesses() {
       </section>
 
       <CodingAgentStacks />
+
+      <LiveSubsidiesPanel />
 
       <section className="harness-section harness-method" aria-labelledby="harness-method-title">
         <div className="data-section__head">

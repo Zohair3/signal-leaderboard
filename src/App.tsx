@@ -30,6 +30,7 @@ import { DIMENSIONS } from './lib/benchmarks'
 import { MODELS, MODEL_BY_SLUG } from './lib/models'
 import { computeScores } from './lib/scoring'
 import { Leaderboard } from './pages/Leaderboard'
+import { LivePriors } from './pages/LivePriors'
 import { Lens } from './pages/Lens'
 import { ModelPage } from './pages/ModelPage'
 import { Compare } from './pages/Compare'
@@ -477,6 +478,8 @@ function App() {
         onToggleCompare={toggleCompare}
         onOpenStudio={() => openStudio()}
       />
+    ) : route.name === 'live' ? (
+      <LivePriors initialTab={route.tab} />
     ) : route.name === 'lens' ? (
       <Lens
         key={route.mode ?? 'lens'}

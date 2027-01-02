@@ -15,6 +15,14 @@ const TODAY = new Date().toISOString().slice(0, 10)
 
 const STATIC_ROUTES = [
   {
+    path: '/live',
+    file: 'live.html',
+    label: 'Live 576-benchmark hub',
+    title: 'Live 576-Benchmark Hub (MyPriors) — Signal',
+    description:
+      'Live AI rankings across 576 benchmarks and 756 models updated every 15 minutes via the official MyPriors API: multi-field standings, Pareto frontiers, rank history, and reverse weight fitting.',
+  },
+  {
     path: '/lens',
     file: 'lens.html',
     label: 'Lens & benchmarks',

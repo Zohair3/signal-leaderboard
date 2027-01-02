@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/live",
+      "destination": "/live.html"
+    },
+    {
       "source": "/lens",
       "destination": "/lens.html"
     },
