@@ -191,6 +191,10 @@ function SignalStage({
               Explore the board
               <ArrowDown size={14} aria-hidden="true" />
             </button>
+            <a href="/live" className="button button--ghost">
+              Live 576 Hub
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
             <button type="button" className="text-button" onClick={onReplayIntro}>
               <HelpCircle size={13} aria-hidden="true" />
               Walkthrough

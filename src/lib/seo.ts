@@ -20,6 +20,12 @@ const STATIC_SEO: Record<Exclude<Route['name'], 'model'>, SeoEntry> = {
       'Rank 154 AI model configurations with a tunable lens across 15 dimensions, 92 signals, human preference, speed, and cost. Every Signal score shows its formula, sources, and gaps.',
     path: '/',
   },
+  live: {
+    title: 'Live 576-Benchmark Hub (MyPriors) — Signal',
+    description:
+      'Live AI rankings across 576 benchmarks and 756 models updated every 15 minutes via the official MyPriors API: multi-field standings, Pareto frontiers, rank history, and reverse weight fitting.',
+    path: '/live',
+  },
   lens: {
     title: 'Lens & benchmarks — Signal',
     description:

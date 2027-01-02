@@ -59,6 +59,7 @@ import { scoringWeights, type Profile } from '../lib/profiles'
 import type { ScoreSet, ScoredModel } from '../lib/scoring'
 import type { Model, ProviderRow } from '../lib/types'
 import { ProviderLottery, RadarChart } from '../components/charts'
+import { LiveModelPriorsPanel } from '../components/PriorsPanels'
 import {
   CreatorGlyph,
   EmptyState,
@@ -1458,6 +1459,8 @@ export function ModelPage({
         </div>
 
         <ProviderSection result={result} scoreSet={scoreSet} />
+
+        <LiveModelPriorsPanel modelName={model.name} modelSlug={model.slug} />
 
         <section className="detail-section">
           <div className="section-heading">

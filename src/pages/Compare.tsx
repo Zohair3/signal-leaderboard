@@ -39,6 +39,7 @@ import {
 import type { Profile } from '../lib/profiles'
 import type { ScoreSet, ScoredModel } from '../lib/scoring'
 import { RadarChart, type RadarSeries } from '../components/charts'
+import { LiveComparePriorsPanel } from '../components/PriorsPanels'
 import { ModelCombobox } from '../components/ModelCombobox'
 import { useToast } from '../lib/toast'
 import {
@@ -1122,6 +1123,11 @@ export function Compare({
       {results.length >= 2 && (
         <>
           <HeadToHead results={results} profile={profile} />
+
+          <LiveComparePriorsPanel
+            modelA={{ name: results[0].model.name, slug: results[0].model.slug }}
+            modelB={{ name: results[1].model.name, slug: results[1].model.slug }}
+          />
 
           <section className="compare-radar-section">
             <div className="compare-radar-copy">
