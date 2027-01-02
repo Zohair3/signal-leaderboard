@@ -16,7 +16,7 @@ import { BrandMark } from './Brand'
 
 const NAV = [
   { route: 'leaderboard' as const, label: 'Leaderboard', href: '/' },
-  { route: 'live' as const, label: 'Live 576', href: '/live' },
+  { route: 'live' as const, label: 'Atlas', href: '/atlas' },
   { route: 'lens' as const, label: 'Lens', href: '/lens' },
   { route: 'compare' as const, label: 'Compare', href: '/compare' },
   { route: 'harnesses' as const, label: 'Harnesses', href: '/harnesses' },

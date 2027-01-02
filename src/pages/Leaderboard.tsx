@@ -191,8 +191,8 @@ function SignalStage({
               Explore the board
               <ArrowDown size={14} aria-hidden="true" />
             </button>
-            <a href="/live" className="button button--ghost">
-              Live 576 Hub
+            <a href="/atlas" className="button button--ghost">
+              Benchmark Atlas
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
             <button type="button" className="text-button" onClick={onReplayIntro}>
@@ -1196,11 +1196,11 @@ export function Leaderboard({
           label: 'Cost frontier',
           title: 'Better vs cheaper per task',
           copy:
-            'Capability against cost per task on a log scale. The dotted edge marks the efficient frontier where no model is both cheaper and stronger.',
+            'Capability against cost per task on a linear dollar scale. The dotted edge marks the efficient frontier where no model is both cheaper and stronger.',
           notes: [
             'Bubble size reflects context reach; hollow dots are open weights.',
-            'Costs are modelled task costs from Artificial Analysis.',
-            'Log axes widen low-cost differences relative to linear dollars.',
+            'Costs are modelled task costs sourced from MyPriors.',
+            'Linear dollar spacing shows true cost multiples at a glance.',
           ],
         }
       case 'time':

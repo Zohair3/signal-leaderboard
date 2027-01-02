@@ -21,10 +21,10 @@ const STATIC_SEO: Record<Exclude<Route['name'], 'model'>, SeoEntry> = {
     path: '/',
   },
   live: {
-    title: 'Live 576-Benchmark Hub (MyPriors) — Signal',
+    title: 'Benchmark Atlas — Signal',
     description:
-      'Live AI rankings across 576 benchmarks and 756 models updated every 15 minutes via the official MyPriors API: multi-field standings, Pareto frontiers, rank history, and reverse weight fitting.',
-    path: '/live',
+      'Explore live AI rankings across 581 benchmarks and 776 models via the official MyPriors API: multi-field standings, linear Pareto frontiers, rank history, and reverse weight fitting.',
+    path: '/atlas',
   },
   lens: {
     title: 'Lens & benchmarks — Signal',

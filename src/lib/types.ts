@@ -124,6 +124,7 @@ export interface ModelScores {
   lisanBench: number | null
   designArena: DesignArenaScores
   livebench: LiveBenchScores
+  priors?: Record<string, number | null>
 }
 
 export interface CyberDetail {
