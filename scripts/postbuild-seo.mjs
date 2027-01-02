@@ -199,14 +199,25 @@ const rewrites = [
   })),
   {
     source:
-      '/((?!assets/|favicon\\.svg|favicon-32x32\\.png|apple-touch-icon\\.png|og-cover\\.png|robots\\.txt|sitemap\\.xml|site\\.webmanifest|vercel\\.json|.*\\.html$).*)',
+      '/((?!assets/|favicon\\.svg|favicon-32x32\\.png|apple-touch-icon\\.png|og-cover\\.png|og-signal-v3\\.png|robots\\.txt|sitemap\\.xml|site\\.webmanifest|vercel\\.json|.*\\.html$).*)',
     destination: '/index.html',
+  },
+]
+const headers = [
+  {
+    source: '/og-signal-v3.png',
+    headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+  },
+  {
+    source: '/((?!assets/|.*\\.(?:js|css|woff2|png|svg|ico|xml|webmanifest)$).*)',
+    headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
   },
 ]
 const vercelConfig = `${JSON.stringify(
   {
     $schema: 'https://openapi.vercel.sh/vercel.json',
     trailingSlash: false,
+    headers,
     rewrites,
   },
   null,

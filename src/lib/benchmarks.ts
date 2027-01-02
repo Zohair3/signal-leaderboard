@@ -311,21 +311,23 @@ export const METRICS: Record<string, MetricDef> = {
     shortLabel: 'SWE-bench',
     benchmark: 'SWE-bench Verified',
     description:
-      'Human-validated GitHub issue resolution. A high-quality coding-agent signal, but it rewards repository-specific tooling and can be contaminated by training data.',
-    path: 'scores.sweBenchVerified',
-    kind: 'modeled',
-    source: 'Signal modeled proxy · SWE-bench',
+      'Human-validated GitHub issue resolution. Uses official MyPriors SWE-bench Verified results whenever measured, falling back to a directional proxy for unmeasured configs.',
+    path: 'scores.priors.swe-bench-verified',
+    kind: 'independent',
+    source: 'MyPriors · SWE-bench',
     sourceUrl: 'https://www.swebench.com/',
     unit: 'percent',
     better: 'higher',
-    sample: 'Modeled from FrontierCode 2.0 and Terminal-Bench 4.1',
+    sample: 'Official SWE-bench Verified via MyPriors',
     weight: 0.4,
     tier: 'flagship',
     released: '2026',
     isNew: true,
     caveat:
-      'Modeled for this frozen snapshot from FrontierCode 2.0 and Terminal-Bench 4.1. Not an official SWE-bench Verified run; use it as a directional coding comparison.',
+      'Direct official SWE-bench Verified results from MyPriors where measured; unmeasured models fall back to a directional proxy from FrontierCode 2.0 and Terminal-Bench 4.1.',
     derive: (model) => {
+      const real = model.scores.priors?.['swe-bench-verified']
+      if (typeof real === 'number' && Number.isFinite(real)) return clamp01(real)
       const value = weightedAvailable([
         { value: model.scores.frontierCode20, weight: 0.55 },
         { value: model.scores.terminalBench41, weight: 0.45 },
@@ -489,21 +491,23 @@ export const METRICS: Record<string, MetricDef> = {
     shortLabel: 'OSWorld',
     benchmark: 'OSWorld',
     description:
-      'Real desktop tasks in a live OS: files, apps, browsers and multi-step computer use. Closer to an agent’s actual working environment than a scripted tool call.',
-    path: 'scores.osworld',
-    kind: 'modeled',
-    source: 'Signal modeled proxy · OSWorld',
+      'Real desktop tasks in a live OS: files, apps, browsers and multi-step computer use. Uses official MyPriors OSWorld results when measured, falling back to an agentic proxy for unmeasured configs.',
+    path: 'scores.priors.osworld',
+    kind: 'independent',
+    source: 'MyPriors · OSWorld',
     sourceUrl: 'https://os-world.github.io/',
     unit: 'percent',
     better: 'higher',
-    sample: 'Modeled from AutomationBench, EnterpriseOps-Gym and Analyst Agent',
+    sample: 'Official OSWorld via MyPriors',
     weight: 0.2,
     tier: 'flagship',
     released: '2026',
     isNew: true,
     caveat:
-      'Modeled for this frozen snapshot from available AutomationBench, EnterpriseOps-Gym and AA Analyst Agent inputs. Missing inputs are removed from the denominator. Not an official OSWorld run; desktop harnesses differ materially.',
+      'Direct official OSWorld 2.0 / Verified results from MyPriors where measured; unmeasured models fall back to a directional proxy from AutomationBench, EnterpriseOps-Gym and AA Analyst Agent.',
     derive: (model) => {
+      const real = model.scores.priors?.osworld
+      if (typeof real === 'number' && Number.isFinite(real)) return clamp01(real)
       const value = weightedAvailable([
         { value: model.scores.automationBench, weight: 0.4 },
         { value: model.scores.enterpriseOpsGym, weight: 0.3 },
@@ -1067,18 +1071,16 @@ export const METRICS: Record<string, MetricDef> = {
     shortLabel: 'MMLU-Pro',
     benchmark: 'MMLU-Pro',
     description:
-      'A broad, harder successor to MMLU. No model in this snapshot reports it, so it is shown for completeness and not scored by default.',
+      'A broad, harder successor to MMLU across 14 academic subjects, sourced via MyPriors from Artificial Analysis and Vals AI.',
     path: 'scores.mmluPro',
     kind: 'public',
-    source: 'MMLU-Pro / Artificial Analysis',
+    source: 'MyPriors · MMLU-Pro',
     sourceUrl: AA,
     unit: 'percent',
     better: 'higher',
-    sample: 'Public test set',
-    weight: 0,
-    scored: false,
+    sample: 'Public test set via MyPriors',
+    weight: 0.1,
     tier: 'core',
-    caveat: '0/154 coverage in this snapshot. Do not assign weight until results exist.',
   },
   'omniscience-accuracy': {
     id: 'omniscience-accuracy',
@@ -1100,32 +1102,34 @@ export const METRICS: Record<string, MetricDef> = {
   simpleqa: {
     id: 'simpleqa',
     dimension: 'knowledge',
-    label: 'SimpleQA',
+    label: 'SimpleQA Verified',
     shortLabel: 'SimpleQA',
-    benchmark: 'SimpleQA',
+    benchmark: 'SimpleQA Verified',
     description:
-      'Short, fact-seeking questions with unambiguous answers, scored for accuracy and calibration. A direct read on factual reliability rather than broad knowledge.',
-    path: 'scores.simpleqa',
-    kind: 'modeled',
-    source: 'Signal modeled proxy · OpenAI SimpleQA',
-    sourceUrl: 'https://openai.com/index/introducing-simpleqa/',
+      'Short, fact-seeking questions with human-verified answers. Uses official SimpleQA Verified scores from MyPriors whenever measured, falling back to an Omniscience proxy for unmeasured configs.',
+    path: 'scores.priors.simpleqa-verified',
+    kind: 'independent',
+    source: 'MyPriors · SimpleQA Verified',
+    sourceUrl: 'https://www.kaggle.com/benchmarks/deepmind/simpleqa-verified',
     unit: 'percent',
     better: 'higher',
-    sample: 'Modeled from AA Omniscience accuracy and hallucination',
+    sample: 'Official SimpleQA Verified via MyPriors',
     weight: 0.18,
     tier: 'core',
     released: '2026',
     isNew: true,
     caveat:
-      'Modeled for this frozen snapshot from AA Omniscience accuracy and hallucination rate. Missing inputs are removed from the denominator. Not an official SimpleQA run; calibration is not modelled.',
+      'Direct official SimpleQA Verified results from MyPriors where measured; unmeasured models fall back to a directional proxy from AA Omniscience accuracy and hallucination rate.',
     derive: (model) => {
+      const real = model.scores.priors?.['simpleqa-verified']
+      if (typeof real === 'number' && Number.isFinite(real)) return clamp01(real)
       const accuracy = model.scores.omniscienceAccuracy
       const hallucination = model.scores.omniscienceHallucination
       const value = weightedAvailable([
         { value: accuracy, weight: 0.7 },
         { value: hallucination == null ? null : 1 - hallucination, weight: 0.3 },
       ])
-      return value == null ? null : 80 * clamp01(value)
+      return value == null ? null : 0.8 * clamp01(value)
     },
   },
   'gdp-pdf': {

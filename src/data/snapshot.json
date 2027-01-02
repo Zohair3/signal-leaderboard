@@ -1,21 +1,21 @@
 {
-  "builtAt": "2027-01-02T05:10:48.021Z",
-  "modelCount": 220,
-  "withArena": 84,
+  "builtAt": "2027-01-02T13:08:12.929Z",
+  "modelCount": 260,
+  "withArena": 101,
   "withProviders": 6,
-  "openWeights": 63,
+  "openWeights": 76,
   "coverage": {
-    "arena": 84,
-    "design": 46,
-    "cyber": 34,
-    "spatial": 22,
+    "arena": 101,
+    "design": 51,
+    "cyber": 37,
+    "spatial": 25,
     "providers": 6,
     "cost": 124,
-    "context": 147
+    "context": 256
   },
   "priorsTotalBenchmarks": 581,
-  "priorsTotalModels": 776,
-  "priorsTotalObservations": 47437,
+  "priorsTotalModels": 781,
+  "priorsTotalObservations": 47447,
   "sources": [
     {
       "name": "Priors (mypriors.com)",
@@ -24,7 +24,7 @@
       "license": "Open API · credit required"
     },
     {
-      "name": "aa (14,917 rows)",
+      "name": "aa (14,920 rows)",
       "url": "https://artificialanalysis.ai/evaluations/aa-3d",
       "snapshot": "2027-01-02",
       "license": "Publisher terms via Priors"
@@ -44,7 +44,7 @@
     {
       "name": "boggs (3,211 rows)",
       "url": "https://sakanaai.github.io/ALE-Bench-Leaderboard/",
-      "snapshot": "2027-01-01",
+      "snapshot": "2027-01-02",
       "license": "Publisher terms via Priors"
     },
     {
@@ -74,13 +74,13 @@
     {
       "name": "arcagi (844 rows)",
       "url": "https://arcprize.org/leaderboard",
-      "snapshot": "2027-01-01",
+      "snapshot": "2027-01-02",
       "license": "Publisher terms via Priors"
     },
     {
       "name": "siliconval (592 rows)",
       "url": "https://siliconval.vercel.app/",
-      "snapshot": "2027-01-01",
+      "snapshot": "2027-01-02",
       "license": "Publisher terms via Priors"
     },
     {
@@ -194,7 +194,7 @@
     {
       "name": "llm-chess (191 rows)",
       "url": "https://maxim-saplin.github.io/llm_chess/",
-      "snapshot": "2027-01-01",
+      "snapshot": "2027-01-02",
       "license": "Publisher terms via Priors"
     },
     {
