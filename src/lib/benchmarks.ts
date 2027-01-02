@@ -1,5 +1,6 @@
 import type { Model } from './types'
 import { STANDARD_USAGE, modelTaskClock, monthlyCost } from './operations'
+import priorsMetricsRaw from '../data/priors-metrics.json'
 
 export type DimensionId =
   | 'reasoning'
@@ -255,21 +256,23 @@ export const METRICS: Record<string, MetricDef> = {
     shortLabel: 'ARC-AGI-2',
     benchmark: 'ARC-AGI-2',
     description:
-      'A held-out abstract-reasoning suite designed to resist memorisation. Scores are deliberately low; small differences are meaningful but noisy.',
-    path: 'scores.arcAgi2',
-    kind: 'modeled',
-    source: 'Signal modeled proxy · ARC Prize',
+      'A held-out abstract-reasoning suite designed to resist memorisation. Uses official ARC-AGI-2 scores from MyPriors whenever measured, falling back to a modeled proxy for unmeasured configs.',
+    path: 'scores.priors.arc-agi-2',
+    kind: 'independent',
+    source: 'MyPriors · ARC Prize',
     sourceUrl: 'https://arcprize.org/arc-agi/2/',
     unit: 'percent',
     better: 'higher',
-    sample: 'Modeled from AA Index and HLE Diamond',
+    sample: 'Official ARC-AGI-2 via MyPriors',
     weight: 0.43,
     tier: 'flagship',
     released: '2026',
     isNew: true,
     caveat:
-      'Modeled for this frozen snapshot from the AA Intelligence Index and HLE Diamond. Not an independently run ARC-AGI-2 evaluation; treat it as a directional reasoning comparison.',
+      'Direct official ARC-AGI-2 results from MyPriors where measured; unmeasured models fall back to a directional proxy from AA Index and HLE Diamond.',
     derive: (model) => {
+      const real = model.scores.priors?.['arc-agi-2']
+      if (typeof real === 'number' && Number.isFinite(real)) return clamp01(real)
       const index = model.intelligenceIndex == null ? null : model.intelligenceIndex / 100
       const hle = model.scores.hleDiamond
       const value = weightedAvailable([
@@ -2363,6 +2366,17 @@ export const DIMENSIONS: DimensionDef[] = [
   },
 ]
 
+// Register synced MyPriors domain benchmarks directly into METRICS & DIMENSIONS.
+for (const entry of priorsMetricsRaw as unknown as Array<MetricDef & { priorsId?: string }>) {
+  if (!METRICS[entry.id]) {
+    METRICS[entry.id] = entry
+  }
+  const dim = DIMENSIONS.find((d) => d.id === entry.dimension)
+  if (dim && !dim.metrics.includes(entry.id)) {
+    dim.metrics.push(entry.id)
+  }
+}
+
 export const DIMENSION_BY_ID = Object.fromEntries(
   DIMENSIONS.map((dimension) => [dimension.id, dimension]),
 ) as Record<DimensionId, DimensionDef>
@@ -2396,6 +2410,10 @@ export const SCORED_METRICS = Object.values(METRICS).filter(
 )
 
 function readPath(model: Model, path: string): unknown {
+  if (path.startsWith('scores.priors.')) {
+    const benchId = path.slice('scores.priors.'.length)
+    return model.scores.priors?.[benchId] ?? null
+  }
   const parts = path.split('.')
   let current: unknown = model
   for (const part of parts) {

@@ -15,12 +15,12 @@ const TODAY = new Date().toISOString().slice(0, 10)
 
 const STATIC_ROUTES = [
   {
-    path: '/live',
-    file: 'live.html',
-    label: 'Live 576-benchmark hub',
-    title: 'Live 576-Benchmark Hub (MyPriors) — Signal',
+    path: '/atlas',
+    file: 'atlas.html',
+    label: 'Benchmark Atlas',
+    title: 'Benchmark Atlas — Signal',
     description:
-      'Live AI rankings across 576 benchmarks and 756 models updated every 15 minutes via the official MyPriors API: multi-field standings, Pareto frontiers, rank history, and reverse weight fitting.',
+      'Explore live AI rankings across 581 benchmarks and 776 models via the official MyPriors API: multi-field standings, linear Pareto frontiers, rank history, and reverse weight fitting.',
   },
   {
     path: '/lens',
@@ -189,6 +189,10 @@ const rewrites = [
     source: route.path,
     destination: `/${route.file}`,
   })),
+  {
+    source: '/live',
+    destination: '/atlas.html',
+  },
   ...models.map((model) => ({
     source: `/model/${model.slug}`,
     destination: `/model/${model.slug}.html`,

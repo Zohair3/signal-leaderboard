@@ -1031,7 +1031,7 @@ export function Data({
           </div>
           <span className="data-freshness">
             <span className="live-dot" />
-            Snapshot frozen 22 Dec 2026
+            Synced from MyPriors · {formatDate(SNAPSHOT.builtAt.slice(0, 10))}
           </span>
         </div>
         <div className="source-grid">
@@ -1379,8 +1379,7 @@ export function Data({
         <span>
           Snapshot built {formatDate(SNAPSHOT.builtAt.slice(0, 10))} · {SNAPSHOT.modelCount} configurations ·
           {' '}{SNAPSHOT.withArena} Arena matches · {' '}{SNAPSHOT.coverage.design} DesignArena
-          matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is displayed for analysis and commentary; consult each source for
-          licensing and reuse terms. Last full source snapshot: 22 December 2026.
+          matches · {' '}{SNAPSHOT.withProviders} models with provider tables. Data is sourced via the official MyPriors API (mypriors.com) and displayed for analysis and commentary; consult each publisher for licensing and reuse terms.
         </span>
       </div>
     </div>

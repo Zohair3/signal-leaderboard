@@ -164,8 +164,8 @@ export function LiveSubsidiesPanel() {
             <RefreshCw size={12} />
             Refresh
           </button>
-          <a href="/live" className="button button--ghost button--tiny">
-            Open Live 576
+          <a href="/atlas" className="button button--ghost button--tiny">
+            Open Atlas
             <ArrowUpRight size={12} />
           </a>
         </div>
@@ -588,8 +588,8 @@ export function LiveComparePriorsPanel({
               Live · {status.date}
             </span>
           )}
-          <a href="/live" className="button button--ghost button--tiny">
-            Explore Live 576
+          <a href="/atlas" className="button button--ghost button--tiny">
+            Open Atlas
             <ArrowUpRight size={12} />
           </a>
         </div>

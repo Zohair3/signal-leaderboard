@@ -72,7 +72,7 @@ function ParetoFrontierChart({
   )
   const xVals = valid.map((p) => p.x)
   const yVals = valid.map((p) => p.score)
-  const minX = Math.min(...xVals, 0)
+  const minX = axis === 'cost' ? 0 : Math.min(...xVals, 0)
   const maxX = Math.max(...xVals, 1)
   const minY = Math.max(0, Math.floor((Math.min(...yVals, 20) - 5) / 5) * 5)
   const maxY = Math.min(100, Math.ceil((Math.max(...yVals, 70) + 5) / 5) * 5)
@@ -88,7 +88,7 @@ function ParetoFrontierChart({
   )
 
   const axisLabel: Record<ParetoAxis, string> = {
-    cost: 'Cost per task (USD)',
+    cost: 'Cost per task (USD, linear)',
     time: 'Task duration (seconds)',
     speed: 'Output speed (tok/s)',
     latency: 'Time to first token (s)',
@@ -96,7 +96,11 @@ function ParetoFrontierChart({
   }
 
   const xAxisTitle =
-    typeof data.x === 'object' && data.x?.name ? data.x.name : axisLabel[axis]
+    axis === 'cost'
+      ? axisLabel.cost
+      : typeof data.x === 'object' && data.x?.name
+        ? data.x.name.replace(/,\s*log\)/i, ', linear)')
+        : axisLabel[axis]
 
   const formatAxisVal = (v: number) => {
     if (axis === 'cost') return `$${v < 1 ? v.toFixed(2) : v.toFixed(1)}`
@@ -645,7 +649,7 @@ export function LivePriors({ initialTab }: { initialTab?: string }) {
         <div className="page-hero__top">
           <div>
             <div className="lens-wb-head__row">
-              <h1>Live 576-Benchmark Hub</h1>
+              <h1>Benchmark Atlas</h1>
               {status && (
                 <span className="priors-badge">
                   <span className="live-dot" />
@@ -654,12 +658,12 @@ export function LivePriors({ initialTab }: { initialTab?: string }) {
               )}
             </div>
             <p className="page-hero__deck">
-              Real-time multi-field rankings, Pareto frontiers, 576-benchmark explorer, reverse
-              weight fitting, and 756-model lookup powered by the official{' '}
+              Deep-dive multi-field rankings, linear cost Pareto frontiers, full 581-benchmark
+              atlas, reverse weight fitting, and 776-model lookup powered directly by{' '}
               <a href={PRIORS_ORIGIN} target="_blank" rel="noreferrer" className="text-link">
-                MyPriors API
+                MyPriors
               </a>
-              . Signal’s curated 154-model snapshot stays intact on the main board.
+              , the same source powering Signal’s main leaderboard and lenses.
             </p>
           </div>
           <div className="page-hero__actions">
@@ -698,7 +702,7 @@ export function LivePriors({ initialTab }: { initialTab?: string }) {
             onClick={() => switchTab('benchmarks')}
           >
             <BookOpen size={14} />
-            576-Benchmark Atlas
+            Benchmark Catalog
           </button>
           <button
             type="button"
@@ -718,7 +722,7 @@ export function LivePriors({ initialTab }: { initialTab?: string }) {
             onClick={() => switchTab('models')}
           >
             <Compass size={14} />
-            756-Model Explorer
+            Model Directory
           </button>
         </div>
       </header>

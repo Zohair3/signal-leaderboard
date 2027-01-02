@@ -146,27 +146,29 @@ export function CapabilityCostMap({
 
   const domains = useMemo(() => {
     if (!points.length) {
-      return { xMin: 0.1, xMax: 10, yMin: 0, yMax: 100 }
+      return { xMin: 0, xMax: 10, yMin: 0, yMax: 100 }
     }
     const costs = points.map((point) => point.cost).sort((a, b) => a - b)
     const scores = points.map((point) => point.result.score)
-    const xMin = Math.max(0.02, costs[0] * 0.72)
-    const xMax = Math.max(costs[costs.length - 1] * 1.35, xMin * 2)
+    const rawMax = costs[costs.length - 1]
+    const xMax = Math.max(1, Math.ceil(rawMax * 1.08))
     const yMin = Math.max(0, Math.floor((Math.min(...scores) - 8) / 10) * 10)
     const yMax = Math.min(100, Math.ceil((Math.max(...scores) + 6) / 10) * 10)
-    return { xMin, xMax, yMin, yMax }
+    return { xMin: 0, xMax, yMin, yMax }
   }, [points])
 
-  const logMin = Math.log10(domains.xMin)
-  const logMax = Math.log10(domains.xMax)
   const xFor = (cost: number) =>
-    margin.left + ((Math.log10(cost) - logMin) / (logMax - logMin)) * innerW
+    margin.left + ((cost - domains.xMin) / Math.max(0.01, domains.xMax - domains.xMin)) * innerW
   const yFor = (score: number) =>
     margin.top + innerH - ((score - domains.yMin) / (domains.yMax - domains.yMin)) * innerH
 
-  const xTicks = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50].filter(
-    (tick) => tick >= domains.xMin && tick <= domains.xMax,
-  )
+  const xTicks = useMemo(() => {
+    const step = domains.xMax <= 5 ? 1 : domains.xMax <= 15 ? 3 : domains.xMax <= 30 ? 5 : Math.ceil(domains.xMax / 5)
+    const ticks: number[] = []
+    for (let v = 0; v <= domains.xMax; v += step) ticks.push(v)
+    if (ticks[ticks.length - 1] < domains.xMax) ticks.push(domains.xMax)
+    return ticks
+  }, [domains.xMax])
   const yTickValues: number[] = []
   for (let tick = domains.yMin; tick <= domains.yMax; tick += 10) yTickValues.push(tick)
 
@@ -237,7 +239,7 @@ export function CapabilityCostMap({
         >
           <title>Capability versus cost</title>
           <desc>
-            Each point is a model. The horizontal axis is logarithmic cost per task. The vertical
+            Each point is a model. The horizontal axis is linear cost per task. The vertical
             axis is the Signal score under your current lens.
           </desc>
           {yTickValues.map((tick) => (
@@ -290,7 +292,7 @@ export function CapabilityCostMap({
             className="chart-axis chart-axis--label"
             textAnchor="end"
           >
-            COST PER TASK → (LOG)
+            COST PER TASK → (LINEAR)
           </text>
 
           <path

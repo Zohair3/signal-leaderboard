@@ -41,7 +41,7 @@ function parseRoute(input: string): Route {
     const dataQuery = query.get('q')
     return dataQuery ? { name: 'data', query: dataQuery } : { name: 'data' }
   }
-  if (parts[0] === 'live') {
+  if (parts[0] === 'atlas' || parts[0] === 'live') {
     const tab = query.get('tab')
     return tab ? { name: 'live', tab } : { name: 'live' }
   }
@@ -75,7 +75,7 @@ export function routeHref(route: Route): string {
     case 'data':
       return route.query ? `/data?q=${encodeURIComponent(route.query)}` : '/data'
     case 'live':
-      return route.tab ? `/live?tab=${encodeURIComponent(route.tab)}` : '/live'
+      return route.tab ? `/atlas?tab=${encodeURIComponent(route.tab)}` : '/atlas'
     case 'lens':
       return route.mode === 'benchmarks' ? '/lens?mode=benchmarks' : '/lens'
     default:

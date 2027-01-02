@@ -165,7 +165,7 @@ function CompareDock({
 function App() {
   const [route] = useHashRoute()
   const [storedProfile, setStoredProfile] = usePersistentState<Profile>(
-    'signal:profile:v2',
+    'signal:profile:v3',
     DEFAULT_PROFILE,
     isProfile,
   )

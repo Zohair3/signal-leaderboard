@@ -1,174 +1,219 @@
 {
-  "builtAt": "2026-12-22T12:00:00.000Z",
-  "modelCount": 154,
-  "withArena": 39,
-  "withProviders": 4,
-  "openWeights": 39,
+  "builtAt": "2027-01-02T05:10:48.021Z",
+  "modelCount": 220,
+  "withArena": 84,
+  "withProviders": 6,
+  "openWeights": 63,
+  "coverage": {
+    "arena": 84,
+    "design": 46,
+    "cyber": 34,
+    "spatial": 22,
+    "providers": 6,
+    "cost": 124,
+    "context": 147
+  },
+  "priorsTotalBenchmarks": 581,
+  "priorsTotalModels": 776,
+  "priorsTotalObservations": 47437,
   "sources": [
     {
-      "name": "PromptArmor FrontierBreach",
-      "url": "https://www.promptarmor.com/frontier-breach",
-      "snapshot": "2026-11-18",
-      "license": "PromptArmor public data"
+      "name": "Priors (mypriors.com)",
+      "url": "https://mypriors.com/docs",
+      "snapshot": "2027-01-02",
+      "license": "Open API · credit required"
     },
     {
-      "name": "Ramp Labs SWE-Bench v2",
-      "url": "https://labs.ramp.com/swebench",
-      "snapshot": "2026-11-18",
-      "license": "Ramp Labs public data"
+      "name": "aa (14,917 rows)",
+      "url": "https://artificialanalysis.ai/evaluations/aa-3d",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "Artificial Analysis Intelligence Index v5.1",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-12-22",
-      "license": "Artificial Analysis data terms"
+      "name": "arena (13,942 rows)",
+      "url": "https://arena.ai/leaderboard/agent",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "Artificial Analysis expanded benchmark suite",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshot": "2026-12-22",
-      "license": "Artificial Analysis data terms"
+      "name": "benchmarkheaven (4,297 rows)",
+      "url": "https://aider.chat/docs/leaderboards/",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "BenchFlow FrontierPhysics",
-      "url": "https://artificialanalysis.ai/evaluations/frontierphysics",
-      "snapshot": "2026-12-22",
-      "license": "BenchFlow / Artificial Analysis terms"
+      "name": "boggs (3,211 rows)",
+      "url": "https://sakanaai.github.io/ALE-Bench-Leaderboard/",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "Handshake AI ATLAS-Finance-AA",
-      "url": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
-      "snapshot": "2026-12-22",
-      "license": "Handshake AI / Artificial Analysis terms"
+      "name": "vals-archived (1,546 rows)",
+      "url": "https://www.vals.ai/benchmarks/aime",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "AA-CalendarBench v0.1",
-      "url": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
-      "snapshot": "2026-12-22",
-      "license": "Artificial Analysis data terms"
+      "name": "epoch-tasks (1,474 rows)",
+      "url": "https://epoch.ai/benchmarks/chess-puzzles",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "Artificial Analysis model pages (gap fill)",
-      "url": "https://artificialanalysis.ai/models",
-      "snapshot": "2026-12-22",
-      "license": "Artificial Analysis data terms"
+      "name": "vals (981 rows)",
+      "url": "https://www.vals.ai/benchmarks/biomysterybench",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "GDPx (SemiAnalysis)",
-      "url": "https://gdpx.semianalysis.com/",
-      "snapshot": "2026-12-22",
-      "license": "SemiAnalysis GDPx terms"
+      "name": "openrouter (956 rows)",
+      "url": "https://openrouter.ai",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "Artificial Analysis Cyber Index v1",
-      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
-      "snapshot": "2026-12-22",
-      "license": "Artificial Analysis data terms"
+      "name": "arcagi (844 rows)",
+      "url": "https://arcprize.org/leaderboard",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "Artificial Analysis provider benchmarks",
-      "url": "https://artificialanalysis.ai/leaderboards/providers",
-      "snapshot": "2026-11-03",
-      "license": "Artificial Analysis data terms"
+      "name": "siliconval (592 rows)",
+      "url": "https://siliconval.vercel.app/",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "Terminal-Bench Science",
-      "url": "https://www.tbench.ai/",
-      "snapshot": "2026-12-22",
-      "license": "Terminal-Bench public benchmark terms"
-    },
-    {
-      "name": "OpenAI HealthBench Professional",
-      "url": "https://openai.com/index/healthbench/",
-      "snapshot": "2026-10-31",
-      "license": "OpenAI HealthBench terms"
-    },
-    {
-      "name": "Arena text leaderboard (style-controlled)",
-      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "snapshot": "2026-12-20",
-      "license": "CC BY 4.0"
-    },
-    {
-      "name": "Anthropic Claude Fable 5.2 and Mythos 5.2",
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-      "snapshot": "2026-11-09",
-      "license": "Anthropic terms"
-    },
-    {
-      "name": "Meta Muse Ember",
-      "url": "https://research.meta.ai/blog/muse-ember",
-      "snapshot": "2026-11-09",
-      "license": "Meta terms"
-    },
-    {
-      "name": "Thinking Machines Inkling 2 Small",
-      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
-      "snapshot": "2026-11-05",
-      "license": "Thinking Machines terms"
-    },
-    {
-      "name": "Moonshot Kimi K3.1 Pro weights",
-      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
-      "snapshot": "2026-11-05",
-      "license": "Moonshot open-weights licence"
-    },
-    {
-      "name": "DesignArena (Intelligence.ai)",
-      "url": "https://www.designarena.ai/leaderboard",
-      "snapshot": "2026-12-22",
-      "license": "DesignArena terms"
-    },
-    {
-      "name": "AfterQuery CrossSearch",
-      "url": "https://www.afterquery.com/blog/crosssearch",
-      "snapshot": "2026-11-28",
-      "license": "AfterQuery terms"
-    },
-    {
-      "name": "GameFeel Benchmark v1.5",
+      "name": "gamefeel (510 rows)",
       "url": "https://kodasdream.github.io/gamefeel-benchmark/",
-      "snapshot": "2026-11-13",
-      "license": "GameFeel public data"
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "LiveBench 2.0",
-      "url": "https://livebench.ai/",
-      "snapshot": "2026-12-16",
-      "license": "LiveBench public data"
+      "name": "gdpx (446 rows)",
+      "url": "https://gdpx.semianalysis.com",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "FrontierMemory v1.1",
-      "url": "https://www.frontiermemory.com/",
-      "snapshot": "2026-12-18",
-      "license": "FrontierMemory public data"
+      "name": "dubesor-chess (410 rows)",
+      "url": "https://dubesor.de/chess/chess-leaderboard",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "Xplore RWE-bench",
-      "url": "https://xplore.ai/rwe-bench",
-      "snapshot": "2026-12-12",
-      "license": "Xplore RWE-bench public data"
+      "name": "duellab (366 rows)",
+      "url": "https://benchmarks.duellab.org/",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
     },
     {
-      "name": "Scale Labs MCP Atlas",
-      "url": "https://labs.scale.com/leaderboard/mcp_atlas",
-      "snapshot": "2026-11-28",
-      "license": "Scale Labs public data"
-    },
-    {
-      "name": "LisanBench",
+      "name": "lisanbench (300 rows)",
       "url": "https://lisanbench.com/",
-      "snapshot": "2026-11-17",
-      "license": "LisanBench public data"
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "epoch-eci (292 rows)",
+      "url": "https://epoch.ai/eci",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "zapier (285 rows)",
+      "url": "https://zapier.com/benchmarks",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "bsbench (274 rows)",
+      "url": "https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "frontiermath (271 rows)",
+      "url": "https://epoch.ai/benchmarks/frontiermath-erdos",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "terminalbench (271 rows)",
+      "url": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2/latest?tab=leaderboard",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "matharena-apex (265 rows)",
+      "url": "https://matharena.ai/",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "t3-telemetry (251 rows)",
+      "url": "https://t3.codes",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "frontiercode (238 rows)",
+      "url": "https://cognition.com/frontiercode",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "scale (237 rows)",
+      "url": "https://labs.scale.com/leaderboard/hil",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "kradlebench (222 rows)",
+      "url": "https://www.kradle.ai/",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "singularity-index (222 rows)",
+      "url": "https://singularityindex.xyz/",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "programbench (213 rows)",
+      "url": "https://www.vals.ai/benchmarks/programbench",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "cursorbench (195 rows)",
+      "url": "https://cursor.com/cursorbench",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "llm-chess (191 rows)",
+      "url": "https://maxim-saplin.github.io/llm_chess/",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "weirdml (189 rows)",
+      "url": "https://htihle.github.io/weirdml_v2.html",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "bughunt (185 rows)",
+      "url": "https://bughunt.productcompass.pm/",
+      "snapshot": "2027-01-01",
+      "license": "Publisher terms via Priors"
+    },
+    {
+      "name": "vals-index (172 rows)",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "snapshot": "2027-01-02",
+      "license": "Publisher terms via Priors"
     }
-  ],
-  "coverage": {
-    "arena": 39,
-    "design": 55,
-    "cyber": 23,
-    "spatial": 31,
-    "providers": 4,
-    "cost": 146,
-    "context": 154
-  }
+  ]
 }
