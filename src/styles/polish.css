@@ -848,11 +848,11 @@
   overflow: hidden;
 }
 
-.receipt-row__bar > span {
+.receipt-row__bar > .score-bar {
   display: block;
+  width: 100%;
   height: 100%;
-  border-radius: 999px;
-  background: var(--accent-text);
+  background: transparent;
 }
 
 .receipt-total__final {
@@ -967,7 +967,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--pillar-ops));
+  background: var(--accent);
 }
 
 .time-bar__fill {
@@ -1476,11 +1476,11 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent) 0%, var(--pillar-ops) 100%);
+  background: var(--accent);
 }
 
 .agent-stack-bar:first-child .agent-stack-bar__track > span {
-  background: linear-gradient(90deg, var(--gold) 0%, var(--pillar-human) 100%);
+  background: var(--gold);
 }
 
 /* ── /method polish ────────────────────────────────────────────────────── */

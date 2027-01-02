@@ -534,7 +534,7 @@ function App() {
       title: next === 'dark' ? 'Dark mode' : 'Light mode',
       description:
         next === 'dark'
-          ? 'Obsidian Precision theme enabled.'
+          ? 'Graphite Precision theme enabled.'
           : 'Swiss Paper theme enabled.',
     })
   }

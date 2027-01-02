@@ -1323,7 +1323,7 @@ export function ModelPage({
         </div>
       </section>
 
-      <main className="model-detail page-shell">
+      <div className="model-detail page-shell">
         <div className="detail-top-grid">
           <section className="detail-panel radar-panel">
             <div className="section-heading section-heading--compact">
@@ -1602,7 +1602,7 @@ export function ModelPage({
             {copied ?? 'Copy link'}
           </button>
         </div>
-      </main>
+      </div>
     </>
   )
 }

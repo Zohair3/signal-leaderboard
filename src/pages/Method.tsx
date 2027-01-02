@@ -841,12 +841,14 @@ export function Method({
                           {tier.inputTokens / 1_000_000}M in / {tier.outputTokens / 1_000_000}M out
                         </small>
                       </span>
-                      <b>
-                        {exampleModel && monthlyCost(exampleModel, tier) != null
-                          ? formatUsd(monthlyCost(exampleModel, tier))
-                          : '—'}
-                      </b>
-                      /mo
+                      <span className="operating-tier__price">
+                        <b>
+                          {exampleModel && monthlyCost(exampleModel, tier) != null
+                            ? formatUsd(monthlyCost(exampleModel, tier))
+                            : '—'}
+                        </b>
+                        <small>/mo</small>
+                      </span>
                     </div>
                   ))}
                 </div>
