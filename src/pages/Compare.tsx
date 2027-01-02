@@ -962,13 +962,8 @@ export function Compare({
   if (!results.length) {
     return (
       <div className="compare-page page-shell">
-        <header className="page-hero compare-hero">
-          
-          <h1>
-            Put the claims
-            <br />
-            side by side.
-          </h1>
+        <header className="page-hero page-hero--compact compare-hero">
+          <h1>Put the claims side by side.</h1>
           <p className="page-hero__deck">
             Select up to four models. Compare their scores, evidence, task time, cost and human
             signal without collapsing the trade-offs into a single number.
@@ -1017,26 +1012,25 @@ export function Compare({
 
   return (
     <div className="compare-page page-shell">
-      <header className="page-hero compare-hero">
-        
-        <h1>
-          Put the claims
-          <br />
-          side by side.
-        </h1>
-        <p className="page-hero__deck">
-          Scores respond to your lens. Evidence, task time, cost and human signal keep their
-          original units so the trade-offs stay visible.
-        </p>
-        <div className="page-hero__actions">
-          <button type="button" className="button button--ghost" onClick={onOpenStudio}>
-            <SlidersHorizontal size={14} />
-            Tune the lens
-          </button>
-          <a href="/method" className="text-link">
-            How to read the comparison
-            <ArrowRight size={12} />
-          </a>
+      <header className="page-hero page-hero--compact compare-hero">
+        <div className="page-hero__top">
+          <div>
+            <h1>Put the claims side by side.</h1>
+            <p className="page-hero__deck">
+              Scores respond to your lens. Evidence, task time, cost and human signal keep their
+              original units so the trade-offs stay visible.
+            </p>
+          </div>
+          <div className="page-hero__actions">
+            <button type="button" className="button button--ghost" onClick={onOpenStudio}>
+              <SlidersHorizontal size={14} />
+              Tune the lens
+            </button>
+            <a href="/method" className="button button--ghost">
+              How to read
+              <ArrowRight size={12} />
+            </a>
+          </div>
         </div>
       </header>
 

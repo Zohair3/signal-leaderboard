@@ -359,40 +359,99 @@
   fill: var(--ink-3);
 }
 
-.volume-chart__legend,
 .volume-scale {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 12px 24px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
   font-size: 0.75rem;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .volume-scale__item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+}
+
+.volume-scale__label {
+  font-weight: 650;
+  color: var(--ink);
 }
 
 .volume-scale__bar {
   display: inline-block;
-  width: 64px;
+  width: 68px;
   height: 6px;
   border-radius: 999px;
   background: var(--surface-3);
   overflow: hidden;
+  flex-shrink: 0;
+}
+
+.volume-scale__bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pillar-capability) 30%, transparent), var(--pillar-capability));
+}
+
+.volume-scale__item:nth-child(2) .volume-scale__bar > span {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pillar-ops) 30%, transparent), var(--pillar-ops));
+}
+
+.volume-scale__item:nth-child(3) .volume-scale__bar > span {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pillar-human) 30%, transparent), var(--pillar-human));
 }
 
 .volume-scale__ticks {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  width: 64px;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
+}
+
+.volume-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.volume-chart__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.volume-chart__legend > span svg {
+  flex-shrink: 0;
+  color: var(--accent-text);
+}
+
+.volume-legend__volume {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--bg) !important;
+  color: var(--ink-2);
+  white-space: normal !important;
 }
 
 .volume-weight-controls,
@@ -636,6 +695,7 @@
 }
 
 .dimension-winner__fill {
+  display: block;
   height: 100%;
   border-radius: 999px;
 }

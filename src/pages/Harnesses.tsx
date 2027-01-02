@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import type { CSSProperties } from 'react'
+import { usePersistentState } from '../lib/hooks'
 import {
   ArrowUpRight,
   Calculator,
@@ -179,8 +180,16 @@ function CodingAgentStacks() {
 }
 
 export function Harnesses() {
-  const [modelSlug, setModelSlug] = useState('deepseek-v4-1-flash-1017')
-  const [multiplier, setMultiplier] = useState(5)
+  const [modelSlug, setModelSlug] = usePersistentState<string>(
+    'signal:harnesses-model:v1',
+    'deepseek-v4-1-flash-1017',
+    (v): v is string => typeof v === 'string' && Boolean(MODEL_BY_SLUG[v]),
+  )
+  const [multiplier, setMultiplier] = usePersistentState<number>(
+    'signal:harnesses-mult:v1',
+    5,
+    (v): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 1 && v <= 20,
+  )
   const model = MODEL_BY_SLUG[modelSlug] ?? MODELS[0]
   const apiCost = taskCost(model)
   const fit = harnessFit(model.slug)
@@ -205,23 +214,19 @@ export function Harnesses() {
 
   return (
     <div className="harnesses-page page-shell">
-      <header className="page-hero harness-hero">
-        <div className="harness-hero__copy">
-          
-          <h1>
-            The model is not
-            <br />
-            the whole bill.
-          </h1>
-          <p className="page-hero__deck">
-            The same model can cost very different amounts depending on the harness and plan. A
-            subscription can turn a $0.60 API task into $0.12 of effective usage — or leave you
-            paying the meter. This page compares the published plans, credits and BYOK paths.
-          </p>
+      <header className="page-hero page-hero--compact harness-hero">
+        <div className="page-hero__top">
+          <div>
+            <h1>The model is not the whole bill.</h1>
+            <p className="page-hero__deck">
+              The same model can cost very different amounts depending on the harness and plan.
+              Compare published credits, modeled quotas, and BYOK paths side by side.
+            </p>
+          </div>
           <div className="page-hero__actions">
             <a href="/method" className="button button--ghost">
               <Info size={14} />
-              How Signal handles costs
+              Cost method
             </a>
             <a href="/data" className="button button--ghost">
               <Server size={14} />
@@ -229,17 +234,12 @@ export function Harnesses() {
             </a>
           </div>
         </div>
-        <div className="harness-hero__card">
-          <span className="eyebrow">The comparison</span>
-          <div className="harness-formula">
-            <span>effective task cost</span>
-            <b>API task cost × plan price ÷ included API value</b>
-          </div>
-          <p>
-            BYOK harnesses have no subscription: effective cost is the API task cost. Published
-            credits use the vendor’s own dollar allowance. Quota plans are modeled and adjustable.
-            List prices checked 3 Nov 2026.
-          </p>
+        <div className="harness-formula-strip">
+          <span className="eyebrow">Formula</span>
+          <code>effective task cost = API task cost × plan price ÷ included API value</code>
+          <span className="harness-formula-strip__note">
+            BYOK uses list API cost · Credits use vendor allowance · Quotas are adjustable below (checked 3 Nov 2026)
+          </span>
         </div>
       </header>
 
@@ -433,19 +433,19 @@ export function Harnesses() {
           <article>
             <Calculator size={17} />
             <h3>Effective task cost</h3>
+            <code>API task cost × plan price ÷ included API value</code>
             <p>
-              <code>API task cost × plan price ÷ included API value</code>. A $20 plan with $100 of
-              included API value makes a $0.60 task cost $0.12. A $10 plan with $15 of credits makes
-              it $0.40.
+              A $20 plan with $100 of included API value makes a $0.60 task cost $0.12. A $10 plan
+              with $15 of credits makes it $0.40.
             </p>
           </article>
           <article>
             <CreditCard size={17} />
             <h3>Break-even volume</h3>
+            <code>included API value ÷ API task cost</code>
             <p>
-              <code>included API value ÷ API task cost</code>. Below that many tasks per month, the
-              subscription can be worse than paying the meter. Above it, the plan can be cheaper —
-              if the quota allows the work.
+              Below that many tasks per month, the subscription can be worse than paying the meter.
+              Above it, the plan can be cheaper — if the quota allows the work.
             </p>
           </article>
           <article>

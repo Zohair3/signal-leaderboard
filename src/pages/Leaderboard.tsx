@@ -1013,12 +1013,49 @@ export function Leaderboard({
   onReplayIntro: () => void
 }) {
   const [query, setQuery] = useState('')
-  const [creator, setCreator] = useState('all')
-  const [humanOnly, setHumanOnly] = useState(false)
-  const [strongOnly, setStrongOnly] = useState(false)
-  const [chartTab, setChartTab] = useState<ChartTab>('volume')
-  const [sortKey, setSortKey] = useState<SortKey>('rank')
-  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
+  const [creator, setCreator] = usePersistentState<string>(
+    'signal:board-creator:v1',
+    'all',
+    (v): v is string => typeof v === 'string',
+  )
+  const [humanOnly, setHumanOnly] = usePersistentState<boolean>(
+    'signal:board-human:v1',
+    false,
+    (v): v is boolean => typeof v === 'boolean',
+  )
+  const [strongOnly, setStrongOnly] = usePersistentState<boolean>(
+    'signal:board-strong:v1',
+    false,
+    (v): v is boolean => typeof v === 'boolean',
+  )
+  const [chartTab, setChartTab] = usePersistentState<ChartTab>(
+    'signal:board-chart:v1',
+    'volume',
+    (v): v is ChartTab =>
+      v === 'volume' ||
+      v === 'ternary' ||
+      v === 'map' ||
+      v === 'time' ||
+      v === 'human' ||
+      v === 'stability' ||
+      v === 'providers',
+  )
+  const [sortKey, setSortKey] = usePersistentState<SortKey>(
+    'signal:board-sort-key:v1',
+    'rank',
+    (v): v is SortKey =>
+      v === 'rank' ||
+      v === 'score' ||
+      v === 'human' ||
+      v === 'speed' ||
+      v === 'cost' ||
+      v === 'context',
+  )
+  const [sortDir, setSortDir] = usePersistentState<'asc' | 'desc'>(
+    'signal:board-sort-dir:v1',
+    'asc',
+    (v): v is 'asc' | 'desc' => v === 'asc' || v === 'desc',
+  )
   const [density, setDensity] = usePersistentState<'comfortable' | 'compact'>(
     'signal:density:v1',
     'comfortable',

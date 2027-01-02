@@ -2726,16 +2726,8 @@
 }
 
 .method-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 32px;
-  align-items: start;
-}
-
-@media (max-width: 1060px) {
-  .method-layout {
-    grid-template-columns: 1fr;
-  }
+  display: block;
+  max-width: 100%;
 }
 
 .method-toc {
@@ -2834,11 +2826,26 @@
 .provenance-grid,
 .preset-method-grid,
 .repro-grid,
-.task-assumptions,
 .operating-tiers,
 .evidence-rules {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.task-assumptions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.task-assumptions__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 10px;
 }
 
@@ -2890,7 +2897,8 @@
 
 .dimension-method-row {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) 80px;
+  grid-template-columns: 170px minmax(0, 1fr) 82px minmax(170px, 230px);
+  align-items: center;
   gap: 12px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
