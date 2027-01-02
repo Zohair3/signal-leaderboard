@@ -187,7 +187,7 @@ const rewrites = [
   })),
   {
     source:
-      '/((?!assets/|favicon\\.svg|og-cover\\.png|robots\\.txt|sitemap\\.xml|site\\.webmanifest|vercel\\.json|.*\\.html$).*)',
+      '/((?!assets/|favicon\\.svg|favicon-32x32\\.png|apple-touch-icon\\.png|og-cover\\.png|robots\\.txt|sitemap\\.xml|site\\.webmanifest|vercel\\.json|.*\\.html$).*)',
     destination: '/index.html',
   },
 ]

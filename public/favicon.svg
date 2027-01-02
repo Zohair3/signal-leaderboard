@@ -1,7 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0b0d11"/>
-  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#222834" stroke-width="2"/>
-  <rect x="15" y="34" width="9" height="16" rx="2.5" fill="#60a5fa"/>
-  <rect x="27.5" y="24" width="9" height="26" rx="2.5" fill="#f59e0b"/>
-  <rect x="40" y="14" width="9" height="36" rx="2.5" fill="#10b981"/>
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eef2f7" />
+    </linearGradient>
+    <linearGradient id="bg-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151b28" />
+      <stop offset="100%" stop-color="#0b0d11" />
+    </linearGradient>
+    <linearGradient id="bar-cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="bar-hum" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="bar-ops" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <style>
+      .tile { fill: url(#bg-light); stroke: #cbd5e1; }
+      .base { fill: #d5dde8; }
+      @media (prefers-color-scheme: dark) {
+        .tile { fill: url(#bg-dark); stroke: #2c3649; }
+        .base { fill: #252e40; }
+      }
+    </style>
+  </defs>
+  <rect class="tile" x="2" y="2" width="60" height="60" rx="15" stroke-width="2" />
+  <rect class="base" x="12" y="51" width="40" height="2.2" rx="1.1" />
+  <rect x="14" y="33" width="10" height="16" rx="3" fill="url(#bar-cap)" />
+  <rect x="27" y="23" width="10" height="26" rx="3" fill="url(#bar-hum)" />
+  <rect x="40" y="13" width="10" height="36" rx="3" fill="url(#bar-ops)" />
 </svg>
