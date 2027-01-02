@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
+import { mirrorCacheWrite, readCacheBackup } from './storage'
 
 export type Route =
   | { name: 'leaderboard' }
@@ -188,9 +189,37 @@ export function usePersistentState<T>(
     }
   })
 
+  const didMirrorHydrate = useRef(false)
+
+  useEffect(() => {
+    if (didMirrorHydrate.current) return
+    didMirrorHydrate.current = true
+    try {
+      if (window.localStorage.getItem(key) != null) return
+    } catch {
+      // Fall through to IndexedDB backup check.
+    }
+    let cancelled = false
+    void readCacheBackup(key).then((backup) => {
+      if (cancelled || !backup) return
+      try {
+        const parsed: unknown = JSON.parse(backup)
+        if (validate && !validate(parsed)) return
+        setValue(parsed as T)
+      } catch {
+        // Ignore malformed backup entry.
+      }
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [key, validate])
+
   useEffect(() => {
     try {
-      window.localStorage.setItem(key, JSON.stringify(value))
+      const serialized = JSON.stringify(value)
+      window.localStorage.setItem(key, serialized)
+      mirrorCacheWrite(key, serialized)
     } catch {
       // Local storage can be unavailable in private browsing. The app still works.
     }

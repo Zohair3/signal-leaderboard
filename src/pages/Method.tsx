@@ -162,10 +162,6 @@ export function Method({
         .sort((a, b) => b.result.finalContribution - a.result.finalContribution)
         .slice(0, 3)
     : []
-  const totalWeight = Object.values(profile.weights).reduce(
-    (sum, value) => sum + Math.max(0, value),
-    0,
-  )
   const ratedCount = scoreSet.results.filter((result) => result.model.arena != null).length
   const designRatedCount = scoreSet.results.filter((result) =>
     Object.values(result.model.scores.designArena).some((value) => value != null),
@@ -196,61 +192,53 @@ export function Method({
 
   return (
     <div className="method-page page-shell">
-      <header className="page-hero method-hero">
-        <div className="method-hero__copy">
-          
-          <h1>
-            The score is a sentence.
-            <br />
-            Here is the grammar.
-          </h1>
-          <p className="page-hero__deck">
-            Signal turns benchmark results and human votes into cohort percentiles, then combines
-            them with weights you control. No hidden scaling, no silent imputation, no single
-            number pretending to be intelligence.
-          </p>
+      <header className="page-hero page-hero--compact method-hero">
+        <div className="page-hero__top">
+          <div>
+            <h1>The score is a sentence. Here is the grammar.</h1>
+            <p className="page-hero__deck">
+              Signal turns benchmark results and human votes into cohort percentiles, then combines
+              them with weights you control. No hidden scaling, no silent imputation.
+            </p>
+          </div>
           <div className="page-hero__actions">
             <button type="button" className="button button--dark" onClick={onOpenStudio}>
               <SlidersHorizontal size={14} />
-              Tune the weights yourself
+              Tune weights
             </button>
             <a href="/data" className="button button--ghost">
               <Database size={14} />
-              Inspect the data
+              Inspect data
             </a>
           </div>
         </div>
-        <div className="method-score-card" aria-label="The score formula">
-          <span className="eyebrow">The whole model, one line</span>
-          <div className="method-formula method-formula--large">
-            <span>S</span>
-            <i>=</i>
-            <span>R</span>
-            <i>−</i>
-            <span>R</span>
-            <i>×</i>
-            <span>P</span>
-            <i>×</i>
-            <span>(1 − C)</span>
+
+        <div className="method-summary-bar" aria-label="Scoring formula and active lens summary">
+          <div className="method-summary-bar__formula">
+            <span className="eyebrow">Formula</span>
+            <code>S = R − R × P × (1 − C)</code>
           </div>
-          <div className="method-score-card__rows">
-            <div>
-              <span>R</span>
-              <p>Weighted score from reported evidence. Missing dimensions are re-normalised away.</p>
-            </div>
-            <div>
-              <span>P</span>
-              <p>Your missing-data penalty, from 0% to 30%. Default: {Math.round(profile.coveragePenalty)}%.</p>
-            </div>
-            <div>
-              <span>C</span>
-              <p>Share of your active weight that has at least one reported result.</p>
-            </div>
-          </div>
-          <div className="method-score-card__live">
-            <span className="live-dot" />
-            Live example · {profile.name}
-            <strong>{leader ? formatScore(leader.score) : '—'}</strong>
+          <div className="method-summary-bar__stats">
+            <span>
+              <b>{scoreSet.cohortSize}</b>
+              <small>configs</small>
+            </span>
+            <span>
+              <b>{activeDimensions.length}</b>
+              <small>active dims</small>
+            </span>
+            <span>
+              <b>{formatPct(summary.averageCoverage * 100)}</b>
+              <small>avg coverage</small>
+            </span>
+            <span>
+              <b>{Math.round(profile.coveragePenalty)}%</b>
+              <small>max penalty</small>
+            </span>
+            <span className="is-leader">
+              <b>{leader ? formatScore(leader.score) : '—'}</b>
+              <small>{profile.name} #1</small>
+            </span>
           </div>
         </div>
       </header>
@@ -280,7 +268,7 @@ export function Method({
       </nav>
 
       <div className="method-layout">
-        <main className="method-main">
+        <div className="method-main">
           <section className="method-section" id="formula">
             <div className="method-section__head">
               
@@ -1194,59 +1182,7 @@ export function Method({
               </p>
             </div>
           </section>
-        </main>
-
-        <aside className="method-aside">
-          <div className="method-aside__sticky">
-            <span className="eyebrow">At a glance</span>
-            <div className="method-aside__stat">
-              <strong>{scoreSet.cohortSize}</strong>
-              <span>configurations in the cohort</span>
-            </div>
-            <div className="method-aside__stat">
-              <strong>{activeDimensions.length}</strong>
-              <span>dimensions active in your lens</span>
-            </div>
-            <div className="method-aside__stat">
-              <strong>{formatPct(summary.averageCoverage * 100)}</strong>
-              <span>average evidence coverage</span>
-            </div>
-            <div className="method-aside__stat">
-              <strong>{Math.round(profile.coveragePenalty)}%</strong>
-              <span>missing-data penalty at full gap</span>
-            </div>
-            <div className="method-aside__note">
-              <span className="eyebrow">Your lens</span>
-              <strong>{profile.name}</strong>
-              <p>
-                {totalWeight.toFixed(0)} raw weight points. {activeDimensions.length} active
-                dimensions. The score recomputes on every change.
-              </p>
-              <button type="button" className="button button--ghost button--wide" onClick={onOpenStudio}>
-                <SlidersHorizontal size={13} />
-                Edit the lens
-              </button>
-            </div>
-            <div className="method-aside__links">
-              <a href="/data">
-                <Database size={13} />
-                Data & sources
-              </a>
-              <a href="/">
-                <Scale size={13} />
-                Back to the board
-              </a>
-              <a href="/compare">
-                <Layers size={13} />
-                Compare models
-              </a>
-            </div>
-            <div className="method-aside__formula">
-              <span>S = R − R·P·(1−C)</span>
-              <small>the formula, again</small>
-            </div>
-          </div>
-        </aside>
+        </div>
       </div>
     </div>
   )

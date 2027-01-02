@@ -23,6 +23,7 @@ import {
   useHashRoute,
   usePersistentState,
 } from './lib/hooks'
+import { decodeProfileFromUrlParam, type SavedLens } from './lib/storage'
 import { applyRouteSeo } from './lib/seo'
 import { trackEvent } from './lib/analytics'
 import { DIMENSIONS } from './lib/benchmarks'
@@ -89,6 +90,21 @@ function isProfile(value: unknown): value is Profile {
   )
 }
 
+function isSavedLenses(value: unknown): value is SavedLens[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item) =>
+        item &&
+        typeof item === 'object' &&
+        typeof (item as SavedLens).id === 'string' &&
+        typeof (item as SavedLens).name === 'string' &&
+        typeof (item as SavedLens).savedAt === 'string' &&
+        isProfile((item as SavedLens).profile),
+    )
+  )
+}
+
 function isCompareList(value: unknown): value is string[] {
   return (
     Array.isArray(value) &&
@@ -152,6 +168,11 @@ function App() {
     DEFAULT_PROFILE,
     isProfile,
   )
+  const [savedLenses, setSavedLenses] = usePersistentState<SavedLens[]>(
+    'signal:saved-lenses:v1',
+    [],
+    isSavedLenses,
+  )
   // Default to true so visitors land directly on the live leaderboard.
   const [introSeen, setIntroSeen] = usePersistentState<boolean>(
     'signal:intro-seen:v3',
@@ -177,6 +198,51 @@ function App() {
   const [studioStartIn, setStudioStartIn] = useState<StudioStart>('auto')
   const [commandOpen, setCommandOpen] = useState(false)
   const { toast } = useToast()
+
+  // Hydrate shared ?lens=... URL parameter once on load and strip it cleanly.
+  const lensParamApplied = useRef(false)
+  useEffect(() => {
+    if (lensParamApplied.current) return
+    lensParamApplied.current = true
+    const params = new URLSearchParams(window.location.search)
+    const encoded = params.get('lens')
+    if (!encoded) return
+    const decoded = decodeProfileFromUrlParam(encoded)
+    if (isProfile(decoded)) {
+      setStoredProfile(decoded)
+      toast({
+        title: 'Shared lens loaded',
+        description: `Applied "${decoded.name}" and saved it to local cache.`,
+      })
+    }
+    params.delete('lens')
+    const nextSearch = params.toString()
+    const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`
+    window.history.replaceState(null, '', cleanUrl)
+  }, [setStoredProfile, toast])
+
+  const handleSaveLens = (name: string, snapshot: Profile) => {
+    const trimmed = name.trim()
+    if (!trimmed) return
+    const next: SavedLens = {
+      id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+      name: trimmed,
+      savedAt: new Date().toISOString(),
+      profile: { ...snapshot, name: trimmed, preset: 'custom' },
+    }
+    setSavedLenses((current) => [
+      next,
+      ...current.filter((item) => item.name.toLowerCase() !== trimmed.toLowerCase()),
+    ].slice(0, 12))
+    toast({
+      title: 'Lens saved locally',
+      description: `"${trimmed}" is cached and ready on future visits.`,
+    })
+  }
+
+  const handleDeleteLens = (id: string) => {
+    setSavedLenses((current) => current.filter((item) => item.id !== id))
+  }
 
   const profile = useMemo<Profile>(() => {
     const weights = {
@@ -415,7 +481,11 @@ function App() {
       <Lens
         key={route.mode ?? 'lens'}
         profile={profile}
+        scoreSet={scoreSet}
+        savedLenses={savedLenses}
         onChange={chooseProfile}
+        onSaveLens={handleSaveLens}
+        onDeleteLens={handleDeleteLens}
         onOpenStudio={openStudio}
         initialMode={route.mode}
       />

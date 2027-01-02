@@ -999,18 +999,16 @@ export function Data({
 
   return (
     <div className="data-page page-shell">
-      <header className="page-hero data-hero">
-        
-        <h1>
-          Show me
-          <br />
-          the evidence.
-        </h1>
-        <p className="page-hero__deck">
-          Every number on Signal comes from a dated source and a named model mapping. Here is the
-          snapshot, the coverage, the missing gaps, and the raw exports. Audit it, download it, or
-          argue with it.
-        </p>
+      <header className="page-hero page-hero--compact data-hero">
+        <div className="page-hero__top">
+          <div>
+            <h1>Show me the evidence.</h1>
+            <p className="page-hero__deck">
+              Every number on Signal comes from a dated source and a named model mapping. Inspect
+              the snapshot, coverage gaps, and raw exports.
+            </p>
+          </div>
+        </div>
         <div className="data-hero__meta">
           <span><b>{SNAPSHOT.modelCount}</b> configurations</span>
           <span><b>{Object.keys(METRICS).length}</b> signals</span>
